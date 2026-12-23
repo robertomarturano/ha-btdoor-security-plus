@@ -24,9 +24,9 @@ The current 1.x line consolidates the stable BTDoor core. Later roadmap series c
 
 ## Current release
 
-**1.1.0-rc.15**
+**1.1.0-rc.16**
 
-This is a release candidate on the road to 1.1.0 Final. See the [RC.15 release notes](docs/release/1.1.0-rc.15.md), the [changelog](CHANGELOG.md), and the [release checklist](docs/release/RELEASE_CHECKLIST.md) for the current status and remaining validation work.
+This is a release candidate on the road to 1.1.0 Final. See the [RC.16 release notes](docs/release/1.1.0-rc.16.md), the [changelog](CHANGELOG.md), and the [release checklist](docs/release/RELEASE_CHECKLIST.md) for the current status and remaining validation work.
 
 ## Implemented entity surface
 
@@ -48,7 +48,7 @@ Gate opening is security-sensitive. Limit exposure to trusted households and ena
 
 Two channels are available ([ADR-0093](docs/adr/ADR-0093-release-channels.md)):
 
-- **Beta** — branch `beta`, pre-releases such as `v1.1.0-rc.15`. Enable pre-releases for this repository in HACS to receive them.
+- **Beta** — branch `beta`, pre-releases such as `v1.1.0-rc.16`. Enable pre-releases for this repository in HACS to receive them.
 - **Stable** — branch `main`. No stable release has been published yet.
 
 Install through HACS as a custom repository, or copy `custom_components/btdoor_security_plus` into the Home Assistant configuration directory and restart Home Assistant.
@@ -60,6 +60,8 @@ The release target is Home Assistant 2026.1.0 up to the current stable release (
 Generate the integration Support Bundle before opening an issue. Sensitive identifiers and credentials are redacted by the integration's privacy controls. Follow the [support and issue-reporting guidance](CONTRIBUTING.md) and the [security policy](SECURITY.md).
 
 ## Project governance and continuity
+
+The commands and paths under `tools`, `tests` and `handoff` named below belong to the maintainer's complete tree and are not in the public repository.
 
 The repository is the source of truth. The Foundation describes how the project is built, while `docs/roadmap` is the only official roadmap and describes what the project may become.
 

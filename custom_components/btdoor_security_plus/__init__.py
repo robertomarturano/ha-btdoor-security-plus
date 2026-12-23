@@ -6,6 +6,7 @@ import asyncio
 import logging
 import shutil
 from datetime import UTC, datetime, timedelta
+from importlib import import_module
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -172,11 +173,34 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     return True
 
 
+# Subsystems used by async_setup_entry, including those they load on first use.
+_RUNTIME_MODULES = (
+    "call_journal",
+    "developer",
+    "device_model.manager",
+    "event_bus",
+    "managers.device_manager",
+    "runtime",
+    "runtime_state",
+    "sip_client",
+    "support_debug",
+)
+
+
+def _import_runtime_modules() -> None:
+    """Load the setup subsystems; runs in the import executor."""
+    for module in _RUNTIME_MODULES:
+        import_module(f"{__package__}.{module}")
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: BticinoConfigEntry) -> bool:
     """Set up BTDoor Security+ from a config entry."""
     # Import integration subsystems only when the config entry is set up.
     # Keeping the package import lightweight avoids expensive crypto, SIP,
     # media and diagnostics module imports in Home Assistant's event loop.
+    # They are read from disk in the import executor; the statements below
+    # then only bind names from modules that are already loaded.
+    await hass.async_add_import_executor_job(_import_runtime_modules)
     from .call_journal import CallJournal
     from .developer import DeveloperTools
     from .event_bus import (
@@ -186,7 +210,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: BticinoConfigEntry) -> b
         RuntimeSource,
         map_client_event,
     )
-    from .managers import async_register_devices
+    from .managers.device_manager import async_register_devices
     from .runtime import BTDoorRuntimeData
     from .runtime_state import BTDoorRuntimeAPI
     from .sip_client import BticinoSipError

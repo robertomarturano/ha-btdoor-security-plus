@@ -190,3 +190,19 @@ The GitHub account was renamed to `robertomarturano`: active links were updated,
 ## Release channels — 2026-12-23
 
 The owner asked for two branches, `beta` and `main`, with `main` reserved for stable releases. Reading the release workflow first showed that it would have published the release candidate as the latest stable version; it now derives the channel from the tag. Decision: [ADR-0093](../adr/ADR-0093-release-channels.md).
+
+The first tag still contained the excluded folders. It was recreated once, before any download, on a clean `beta` history. Published tags stay unchanged from now on.
+
+## Device model migration — 2026-12-23
+
+### Goal
+Remove the device-registry calls with a 2027 deadline and the setup import that blocked the event loop, without changing devices.
+
+### Findings
+- `async_get_or_create` accepts `via_device_id` only in recent releases, but `async_update_device` accepts it in all of them, from 2026.1. Linking after creation avoids version branches.
+- `async_get_device` also ends in 2027.8; earlier notes gave no date.
+- Several tests compared source text and simulated `DeviceInfo` as a dictionary, so they could not reveal the deprecation. The registry tests now use an attribute-only object and refuse `via_device`.
+- The blocking import came from the lazy `managers` package. The other setup subsystems were also read in the event loop, only without a warning.
+
+### Decisions
+Lookups are limited to the configuration entry, because identifiers are no longer unique across entries. All setup subsystems are loaded together in the import executor. Evidence: [report](../validation/DEVICE_MODEL_MIGRATION_2026-12-23.md).

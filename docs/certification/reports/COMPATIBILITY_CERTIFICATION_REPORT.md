@@ -19,7 +19,7 @@ HACS lifecycle: **PENDING**
 - PASS — manifest:iot_class
 - PASS — manifest:requirements
 - PASS — domain_directory_match
-- PASS — version_is_rc15
+- PASS — version_is_rc16
 - PASS — requirements_pinned
 - PASS — config_flow_present
 - PASS — translations_present

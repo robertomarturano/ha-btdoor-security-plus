@@ -14,4 +14,5 @@ Die native Toraktion ist `button.apri_cancello`. Der Sprachschalter ist ein mome
 
 ## Current release
 
+- [1.1.0-rc.16](release/1.1.0-rc.16.md)
 - [1.1.0-rc.14](release/1.1.0-rc.14.md)

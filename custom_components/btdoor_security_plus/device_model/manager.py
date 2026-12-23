@@ -8,8 +8,21 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
 from ..visibility import visibility_for_entry
-from .factory import DeviceKind, device_identifier, device_info_for
+from .factory import ROOT_DEVICE_KINDS, DeviceKind, device_identifier, device_metadata
 from .names import device_name, normalize_language
+
+
+def find_device(registry: dr.DeviceRegistry, entry: Any, kind: DeviceKind) -> dr.DeviceEntry | None:
+    """Return the logical device owned by this entry, if registered.
+
+    Identifiers are unique only within one config entry in current Home Assistant
+    releases. This lookup is available in every supported release.
+    """
+    identifier = device_identifier(entry, kind)
+    for device in dr.async_entries_for_config_entry(registry, entry.entry_id):
+        if identifier in device.identifiers:
+            return device
+    return None
 
 
 async def async_register_devices(hass: Any, entry: Any) -> None:
@@ -21,7 +34,7 @@ async def async_register_devices(hass: Any, entry: Any) -> None:
     for kind in DeviceKind:
         if visibility.is_visible(kind):
             continue
-        device = registry.async_get_device(identifiers={device_identifier(entry, kind)})
+        device = find_device(registry, entry, kind)
         if device is None:
             continue
         for entity in list(
@@ -31,34 +44,40 @@ async def async_register_devices(hass: Any, entry: Any) -> None:
                 entity_registry.async_remove(entity.entity_id)
         registry.async_remove_device(device.id)
 
+    # The gateway is always visible and is the first kind, so it exists before
+    # the devices that link to it.
+    gateway_device_id: str | None = None
     for kind in DeviceKind:
         if not visibility.is_visible(kind):
             continue
-        info = device_info_for(entry, kind)
+        metadata = device_metadata(entry, kind)
         device = registry.async_get_or_create(
             config_entry_id=entry.entry_id,
-            identifiers=info["identifiers"],
-            manufacturer=info.get("manufacturer"),
-            model=info.get("model"),
-            name=info.get("name"),
-            sw_version=info.get("sw_version"),
-            configuration_url=info.get("configuration_url"),
-            via_device=info.get("via_device"),
-            serial_number=info.get("serial_number"),
+            identifiers=metadata["identifiers"],
+            manufacturer=metadata["manufacturer"],
+            model=metadata["model"],
+            name=metadata["name"],
+            sw_version=metadata["sw_version"],
+            configuration_url=metadata["configuration_url"],
+            serial_number=metadata.get("serial_number"),
         )
+        if kind is DeviceKind.GATEWAY:
+            gateway_device_id = device.id
         # Home Assistant preserves the original registry name after creation.
         # Explicitly migrate only integration-managed names. A user-assigned
         # name always wins and is never overwritten.
-        expected_name = info.get("name")
+        expected_name = metadata["name"]
         updates: dict[str, Any] = {}
         if device.name_by_user is None and device.name != expected_name:
             updates["name"] = expected_name
-        if device.manufacturer != info.get("manufacturer"):
-            updates["manufacturer"] = info.get("manufacturer")
-        if device.model != info.get("model"):
-            updates["model"] = info.get("model")
-        if device.sw_version != info.get("sw_version"):
-            updates["sw_version"] = info.get("sw_version")
+        for field in ("manufacturer", "model", "sw_version"):
+            if getattr(device, field) != metadata[field]:
+                updates[field] = metadata[field]
+        # Linking by device id works in every supported release; async_get_or_create
+        # accepts it only in recent ones, which deprecate via_device.
+        parent_id = None if kind in ROOT_DEVICE_KINDS else gateway_device_id
+        if device.via_device_id != parent_id:
+            updates["via_device_id"] = parent_id
         if updates:
             registry.async_update_device(device.id, **updates)
 
@@ -70,10 +89,10 @@ def device_registry_report(hass: Any, entry: Any) -> dict[str, Any]:
     devices: list[dict[str, Any]] = []
 
     for kind in DeviceKind:
-        device = registry.async_get_device(identifiers={device_identifier(entry, kind)})
+        device = find_device(registry, entry, kind)
         if device is None:
             continue
-        expected = device_info_for(entry, kind)
+        expected_name = device_metadata(entry, kind)["name"]
         devices.append(
             {
                 "kind": kind.value,
@@ -81,8 +100,8 @@ def device_registry_report(hass: Any, entry: Any) -> dict[str, Any]:
                 "display_name": device.name_by_user or device.name,
                 "integration_name": device.name,
                 "name_by_user": device.name_by_user,
-                "expected_name": expected.get("name"),
-                "name_matches_expected": device.name == expected.get("name"),
+                "expected_name": expected_name,
+                "name_matches_expected": device.name == expected_name,
                 "manufacturer": device.manufacturer,
                 "model": device.model,
                 "sw_version": device.sw_version,

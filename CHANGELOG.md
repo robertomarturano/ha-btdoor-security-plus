@@ -1,3 +1,9 @@
+## 1.1.0-rc.16 — Beta pre-release (2026-12-23)
+
+- Replaced the device-registry calls that Home Assistant removes in 2027.8 and 2027.12; device identifiers, names and gateway links are unchanged.
+- Device lookups are limited to the devices of the same configuration entry.
+- Integration subsystems are loaded outside the Home Assistant event loop during setup.
+
 ## 1.1.0-rc.15 — Beta pre-release (2026-12-23)
 
 - Published on the new beta channel; `main` is reserved for stable releases (ADR-0093).

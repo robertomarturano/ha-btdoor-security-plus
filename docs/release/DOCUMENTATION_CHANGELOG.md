@@ -27,6 +27,11 @@
 
 - No historical normative document was deleted. Build/cache artifacts are excluded from the release package.
 
+## 1.1.0-rc.16
+
+- Added the release notes in six languages and the validation report of this version.
+- Updated the device model documentation: gateway links are set during device registration.
+
 ## 1.1.0-rc.15
 
 ### Added

@@ -14,4 +14,5 @@ La acción nativa es `button.apri_cancello`. El interruptor de voz es un comando
 
 ## Current release
 
+- [1.1.0-rc.16](release/1.1.0-rc.16.md)
 - [1.1.0-rc.14](release/1.1.0-rc.14.md)

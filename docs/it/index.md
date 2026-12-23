@@ -14,4 +14,5 @@ L’azione nativa del cancello è `button.apri_cancello`. L’interruttore vocal
 
 ## Current release
 
+- [1.1.0-rc.16](release/1.1.0-rc.16.md)
 - [1.1.0-rc.14](release/1.1.0-rc.14.md)

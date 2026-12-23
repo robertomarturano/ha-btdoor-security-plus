@@ -113,4 +113,8 @@ Evidence: [gate command and translations](GATE_COMMAND_AND_TRANSLATIONS_2026-12-
 
 ## Release channels — 2026-12-23
 
-The canonical runner is repeated on the tagged source with the channel tests of ADR-0093. The functional evidence of the gate and translation change still applies. Final remains BLOCKED.
+Evidence: [release channels](RELEASE_CHANNELS_2026-12-23.md), 415 tests, coverage 95.09%. The functional evidence of the gate and translation change still applies. Final remains BLOCKED.
+
+## Device model migration — 2026-12-23
+
+Evidence: [device model migration](DEVICE_MODEL_MIGRATION_2026-12-23.md), 416 tests, coverage 95.15%. Final remains BLOCKED.

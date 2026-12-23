@@ -1,6 +1,6 @@
 project: ha-btdoor-security-plus
 product_name: BTDoor Security+
-current_release: 1.1.0-rc.15
+current_release: 1.1.0-rc.16
 current_phase: phase-7c-release-candidate-approval-local-certification
 integration_domain: btdoor_security_plus
 canonical_history:
@@ -49,13 +49,14 @@ continuity_documents:
 - handoff/HANDOFF_INDEX.md
 - handoff/16_RECOVERY_GUIDE.md
 - docs/roadmap/ROADMAP.md
-- docs/release/1.1.0-rc.15.md
-- docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md
+- docs/release/1.1.0-rc.16.md
+- docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md
 - handoff/80_OCTOBER_VALIDATION_AND_RELOCATION.md
 - handoff/82_LOCAL_RECONCILIATION_COMPLETED.md
 - handoff/83_CURRENT_COMPATIBILITY_POLICY.md
 - handoff/84_GATE_COMMAND_AND_TRANSLATIONS.md
 - handoff/85_RELEASE_CHANNELS.md
+- handoff/86_DEVICE_MODEL_MIGRATION.md
 platform_name: BTDoor Platform
 continuity_framework: '2.1'
 integrity_suite: docs/quality/README.md
@@ -75,4 +76,4 @@ operational_checkpoint:
   local_checkout_matches_deployed_candidate: false
   post_restart_checks: 'PASS: non-actuating diagnostics and SSH file integrity'
   release_decision: BLOCKED
-  handoff: handoff/85_RELEASE_CHANNELS.md
+  handoff: handoff/86_DEVICE_MODEL_MIGRATION.md

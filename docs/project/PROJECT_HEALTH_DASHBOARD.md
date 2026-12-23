@@ -28,10 +28,10 @@
 | Performance and Benchmark | 9% | 45 | BLOCKED | `████░░░░░░` | Establish measured reproducible baselines before Final readiness. |
 | UX and Accessibility | 6% | 65 | NOT STARTED | `██████░░░░` | Create UX and accessibility evidence for dashboards and exposed controls. |
 | Translation | 7% | 82 | PASS WITH CONDITIONS | `████████░░` | Complete Final translation verification and update the review. |
-| Compatibility | 9% | 62 | PASS WITH CONDITIONS | `██████░░░░` | HA 2026.10.4 candidate diagnostics passed; reconcile local source and complete lifecycle/HACS/rollback matrix. |
+| Compatibility | 9% | 62 | PASS WITH CONDITIONS | `██████░░░░` | Current source passes import checks up to 2026.12.3; complete lifecycle/HACS/rollback matrix on the target. |
 | Documentation and Assets | 8% | 94 | PASS | `█████████░` | Maintain October checkpoint and inspect the documentation alignment check results; candidate QA does not certify the local worktree. |
 | Validation | 8% | 94 | PASS | `█████████░` | Regenerate evidence after every package change. |
-| GitHub and HACS Publication | 7% | 30 | NOT STARTED | `███░░░░░░░` | Run complete HACS and GitHub publication validation before Final. |
+| GitHub and HACS Publication | 7% | 30 | NOT STARTED | `███░░░░░░░` | Beta pre-release v1.1.0-rc.15 is public with HACS and Hassfest green. The stable publication is not started and requires APPROVED. |
 | Handoff and Continuity | 4% | 95 | PASS | `██████████` | Replace the handoff after the next meaningful milestone. |
 
 ## Blocking path to 1.1.0 Final
@@ -39,7 +39,7 @@
 - **Security — BLOCKED:** Complete target security review; observed TLS server verification is disabled. Credentials remain outside package inputs.
 - **Performance and Benchmark — BLOCKED:** Establish measured reproducible baselines before Final readiness.
 - **UX and Accessibility — NOT STARTED:** Create UX and accessibility evidence for dashboards and exposed controls.
-- **GitHub and HACS Publication — NOT STARTED:** Run complete HACS and GitHub publication validation before Final.
+- **GitHub and HACS Publication — NOT STARTED:** Beta pre-release v1.1.0-rc.15 is public with HACS and Hassfest green. The stable publication is not started and requires APPROVED.
 
 ## Evidence map
 

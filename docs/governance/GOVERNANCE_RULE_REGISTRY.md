@@ -94,7 +94,7 @@ The canonical workflow, Project Impact Analysis Framework, Document Impact Matri
 
 ### GR-GITHUB-SANDBOX-001 — Mandatory latest-Ruff release validation
 - **Scope:** every RC and Final release.
-- **Requirement:** validate the exact release commit in a clean GitHub-hosted sandbox with the Python line used by the current Home Assistant release (3.14), latest stable official Ruff and every mandatory repository validator.
+- **Requirement:** validate the exact release source in a clean Linux copy of the complete tree, run by the maintainer (ADR-0093), with the Python line used by the current Home Assistant release (3.14), latest stable official Ruff and every mandatory repository validator. HACS, Hassfest and Ruff must also pass on GitHub for the published commit.
 - **Failure handling:** correct all errors and rerun the complete suite.
 - **Forbidden workarounds:** disabling checks, broad ignores, lowering Quality Scale or accepting incomplete evidence.
 - **Minimum Quality Scale:** GOLD until explicitly changed through governance.

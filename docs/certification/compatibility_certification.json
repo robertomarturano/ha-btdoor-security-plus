@@ -34,7 +34,7 @@
       "pass": true
     },
     {
-      "check": "version_is_rc15",
+      "check": "version_is_rc16",
       "pass": true
     },
     {

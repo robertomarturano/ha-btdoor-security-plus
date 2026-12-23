@@ -32,6 +32,10 @@ class DeviceKind(StrEnum):
     VOICE_BRIDGE = "voice_bridge"
 
 
+# Devices without a gateway parent: the gateway itself and the virtual bridge.
+ROOT_DEVICE_KINDS = frozenset({DeviceKind.GATEWAY, DeviceKind.VOICE_BRIDGE})
+
+
 def _root_key(entry: Any) -> str:
     """Return the stable per-entry key used by all identifiers."""
     return str(entry.unique_id or entry.data.get(CONF_ID_DEVICE) or entry.entry_id)
@@ -57,9 +61,8 @@ def _entry_language(entry: Any) -> str:
     return str(getattr(runtime_data, "language", "en"))
 
 
-def device_info_for(entry: Any, kind: DeviceKind) -> DeviceInfo:
-    """Build consistent DeviceInfo for one logical runtime device."""
-    root = device_identifier(entry, DeviceKind.GATEWAY)
+def device_metadata(entry: Any, kind: DeviceKind) -> dict[str, Any]:
+    """Return the registry metadata of one logical runtime device."""
     gateway_name = str(
         entry.data.get(CONF_GATEWAY_NAME) or entry.data.get(CONF_DEVICE_NAME) or "BTDoor Gateway"
     )
@@ -86,17 +89,24 @@ def device_info_for(entry: Any, kind: DeviceKind) -> DeviceInfo:
         if kind is DeviceKind.GATEWAY
         else {device_identifier(entry, kind)}
     )
-    info = DeviceInfo(
-        identifiers=identifiers,
-        name=name,
-        manufacturer=MANUFACTURER,
-        model=model,
-        sw_version=INTEGRATION_VERSION,
-        configuration_url=CONFIGURATION_URL,
-    )
-    if kind not in {DeviceKind.GATEWAY, DeviceKind.VOICE_BRIDGE}:
-        info["via_device"] = root
+    metadata: dict[str, Any] = {
+        "identifiers": identifiers,
+        "name": name,
+        "manufacturer": MANUFACTURER,
+        "model": model,
+        "sw_version": INTEGRATION_VERSION,
+        "configuration_url": CONFIGURATION_URL,
+    }
     gateway_id = entry.data.get(CONF_GATEWAY_ID)
     if kind is DeviceKind.GATEWAY and gateway_id:
-        info["serial_number"] = str(gateway_id)
-    return info
+        metadata["serial_number"] = str(gateway_id)
+    return metadata
+
+
+def device_info_for(entry: Any, kind: DeviceKind) -> DeviceInfo:
+    """Build the DeviceInfo that attaches entities to one logical device.
+
+    The gateway link is not included: async_register_devices sets it on the
+    registry before the platforms are loaded, and entities leave it unchanged.
+    """
+    return DeviceInfo(**device_metadata(entry, kind))

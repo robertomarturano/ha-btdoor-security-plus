@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..device_model.factory import DeviceKind, device_identifier, device_info_for
+from ..device_model.factory import ROOT_DEVICE_KINDS, DeviceKind, device_identifier, device_metadata
 from ..models.device import DeviceTopologyReport
 from .device_name_provider import DeviceNameProvider
 from .language_manager import LanguageManager
@@ -32,6 +32,8 @@ class DeviceManager:
     def validate_topology(self) -> DeviceTopologyReport:
         from homeassistant.helpers import device_registry as dr
 
+        from ..device_model.manager import find_device
+
         registry = dr.async_get(self.hass)
         missing: list[str] = []
         duplicates: list[str] = []
@@ -42,6 +44,7 @@ class DeviceManager:
         devices_without_area: list[str] = []
 
         entry_devices = dr.async_entries_for_config_entry(registry, self.entry.entry_id)
+        gateway = find_device(registry, self.entry, DeviceKind.GATEWAY)
         seen_ids: set[str] = set()
         for kind in DeviceKind:
             identifier = device_identifier(self.entry, kind)
@@ -52,23 +55,23 @@ class DeviceManager:
             actual += len(matches)
             if len(matches) > 1:
                 duplicates.append(kind.value)
-            expected = device_info_for(self.entry, kind)
+            expected = device_metadata(self.entry, kind)
             for device in matches:
                 if device.id in seen_ids:
                     duplicates.append(kind.value)
                 seen_ids.add(device.id)
                 for field in ("manufacturer", "model", "sw_version"):
-                    expected_value = expected.get(field)
+                    expected_value = expected[field]
                     if getattr(device, field, None) != expected_value:
                         mismatches.append(
                             f"{kind.value}.{field}: {getattr(device, field, None)!r} != {expected_value!r}"
                         )
-                if kind not in {DeviceKind.GATEWAY, DeviceKind.VOICE_BRIDGE}:
-                    root = registry.async_get_device(
-                        identifiers={device_identifier(self.entry, DeviceKind.GATEWAY)}
-                    )
-                    if root is not None and device.via_device_id != root.id:
-                        mismatches.append(f"{kind.value}.via_device")
+                if (
+                    kind not in ROOT_DEVICE_KINDS
+                    and gateway is not None
+                    and device.via_device_id != gateway.id
+                ):
+                    mismatches.append(f"{kind.value}.via_device")
                 if getattr(device, "area_id", None) is not None:
                     devices_with_area.append(kind.value)
                 else:

@@ -14,4 +14,5 @@ The native gate action is `button.apri_cancello`. The optional voice switch is a
 
 ## Current release
 
+- [1.1.0-rc.16](release/1.1.0-rc.16.md)
 - [1.1.0-rc.14](release/1.1.0-rc.14.md)

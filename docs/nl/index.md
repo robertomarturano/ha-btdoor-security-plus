@@ -14,4 +14,5 @@ De native poortactie is `button.apri_cancello`. De spraakschakelaar is een korts
 
 ## Current release
 
+- [1.1.0-rc.16](release/1.1.0-rc.16.md)
 - [1.1.0-rc.14](release/1.1.0-rc.14.md)

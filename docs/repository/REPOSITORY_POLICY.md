@@ -12,7 +12,7 @@ This is the canonical policy for repository structure, source-of-truth handling,
 4. Generated reports carry a release identifier and are evidence, never architecture or governance authority.
 5. Cache, build residue, editor files, temporary output and nested release archives are not release artifacts.
 6. Secrets, tokens, certificates, personal data and unsanitized diagnostics must never be committed or packaged.
-7. Release packages must be reproducible, include the complete Continuation Package and exclude transient artifacts.
+7. Release packages must be reproducible, exclude transient artifacts and omit development tools, tests and handoffs (ADR-0093). The Continuation Package stays in the maintainer's complete tree.
 8. Git branches, tags, manifests, release assets, checksums and documentation must remain mutually consistent.
 9. Every Final Release requires documented GitHub and HACS validation before publication.
 

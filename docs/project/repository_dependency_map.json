@@ -311,6 +311,7 @@
     "docs/de/index.md",
     "docs/de/release/1.1.0-rc.14.md",
     "docs/de/release/1.1.0-rc.15.md",
+    "docs/de/release/1.1.0-rc.16.md",
     "docs/de/release/compatibility.md",
     "docs/de/tests/test-strategy.md",
     "docs/de/translations/style-guide.md",
@@ -342,6 +343,7 @@
     "docs/en/index.md",
     "docs/en/release/1.1.0-rc.14.md",
     "docs/en/release/1.1.0-rc.15.md",
+    "docs/en/release/1.1.0-rc.16.md",
     "docs/en/release/compatibility.md",
     "docs/en/tests/test-strategy.md",
     "docs/en/translations/style-guide.md",
@@ -359,6 +361,7 @@
     "docs/es/index.md",
     "docs/es/release/1.1.0-rc.14.md",
     "docs/es/release/1.1.0-rc.15.md",
+    "docs/es/release/1.1.0-rc.16.md",
     "docs/es/release/compatibility.md",
     "docs/es/tests/test-strategy.md",
     "docs/es/translations/style-guide.md",
@@ -372,6 +375,7 @@
     "docs/fr/index.md",
     "docs/fr/release/1.1.0-rc.14.md",
     "docs/fr/release/1.1.0-rc.15.md",
+    "docs/fr/release/1.1.0-rc.16.md",
     "docs/fr/release/compatibility.md",
     "docs/fr/tests/test-strategy.md",
     "docs/fr/translations/style-guide.md",
@@ -399,6 +403,7 @@
     "docs/i18n/TRANSLATION_REVIEW.md",
     "docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.11.md",
     "docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.15-governance.md",
+    "docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.15-interface.md",
     "docs/i18n/language_registry.json",
     "docs/index.md",
     "docs/install/README.md",
@@ -409,6 +414,7 @@
     "docs/it/index.md",
     "docs/it/release/1.1.0-rc.14.md",
     "docs/it/release/1.1.0-rc.15.md",
+    "docs/it/release/1.1.0-rc.16.md",
     "docs/it/release/compatibility.md",
     "docs/it/tests/test-strategy.md",
     "docs/it/translations/style-guide.md",
@@ -422,6 +428,7 @@
     "docs/nl/index.md",
     "docs/nl/release/1.1.0-rc.14.md",
     "docs/nl/release/1.1.0-rc.15.md",
+    "docs/nl/release/1.1.0-rc.16.md",
     "docs/nl/release/compatibility.md",
     "docs/nl/tests/test-strategy.md",
     "docs/nl/translations/style-guide.md",
@@ -522,6 +529,7 @@
     "docs/release/1.1.0-rc.13.md",
     "docs/release/1.1.0-rc.14.md",
     "docs/release/1.1.0-rc.15.md",
+    "docs/release/1.1.0-rc.16.md",
     "docs/release/DOCUMENTATION_CHANGELOG.md",
     "docs/release/DOCUMENT_INVENTORY_1.1.0-rc.14.md",
     "docs/release/HISTORICAL_PROVENANCE.md",
@@ -582,6 +590,7 @@
     "docs/target-validation/schema/target_validation_result.schema.json",
     "docs/target-validation/target_validation_plan.json",
     "docs/validation/CURRENT_RELEASE_VALIDATION_2026-12-23.md",
+    "docs/validation/DEVICE_MODEL_MIGRATION_2026-12-23.md",
     "docs/validation/DOCUMENTATION_ALIGNMENT_2026-10-30.md",
     "docs/validation/GATE_COMMAND_AND_TRANSLATIONS_2026-12-23.md",
     "docs/validation/GITHUB_ACTIONS_VALIDATION.md",
@@ -595,10 +604,12 @@
     "docs/validation/OCTOBER_2026_VALIDATION_STATUS.md",
     "docs/validation/POST_RESTART_VALIDATION_2026-10-30.md",
     "docs/validation/README.md",
+    "docs/validation/RELEASE_CHANNELS_2026-12-23.md",
     "docs/validation/RUFF_RESIDUAL_REMEDIATION_2026-10-27.md",
     "docs/validation/VALIDATION_MAINTENANCE_POLICY.md",
     "docs/validation/VALIDATION_REGISTER.md",
     "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md",
+    "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md",
     "docs/validation/documentation_alignment_checks.json",
     "docs/validation/governance-automation-report.json",
     "docs/validation/local_checkout_scope.json",
@@ -695,6 +706,7 @@
     "handoff/83_CURRENT_COMPATIBILITY_POLICY.md",
     "handoff/84_GATE_COMMAND_AND_TRANSLATIONS.md",
     "handoff/85_RELEASE_CHANNELS.md",
+    "handoff/86_DEVICE_MODEL_MIGRATION.md",
     "handoff/CONTINUITY_CHECKLIST.md",
     "handoff/HANDOFF_INDEX.md",
     "handoff/README.md",
@@ -943,6 +955,10 @@
     },
     {
       "source": "PROJECT_MANIFEST.md",
+      "target": "docs/adr/ADR-0093-release-channels.md"
+    },
+    {
+      "source": "PROJECT_MANIFEST.md",
       "target": "docs/ai/README.md"
     },
     {
@@ -1035,7 +1051,7 @@
     },
     {
       "source": "PROJECT_MANIFEST.yaml",
-      "target": "docs/release/1.1.0-rc.15.md"
+      "target": "docs/release/1.1.0-rc.16.md"
     },
     {
       "source": "PROJECT_MANIFEST.yaml",
@@ -1051,7 +1067,7 @@
     },
     {
       "source": "PROJECT_MANIFEST.yaml",
-      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md"
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
     },
     {
       "source": "PROJECT_MANIFEST.yaml",
@@ -1092,6 +1108,10 @@
     {
       "source": "PROJECT_MANIFEST.yaml",
       "target": "handoff/85_RELEASE_CHANNELS.md"
+    },
+    {
+      "source": "PROJECT_MANIFEST.yaml",
+      "target": "handoff/86_DEVICE_MODEL_MIGRATION.md"
     },
     {
       "source": "PROJECT_MANIFEST.yaml",
@@ -1151,7 +1171,7 @@
     },
     {
       "source": "README.md",
-      "target": "docs/release/1.1.0-rc.15.md"
+      "target": "docs/release/1.1.0-rc.16.md"
     },
     {
       "source": "README.md",
@@ -1300,6 +1320,10 @@
     {
       "source": "docs/adr/ADR-0091-github-sandbox-validation-gate.md",
       "target": "docs/adr/ADR-0092-current-release-compatibility-and-latest-tools.md"
+    },
+    {
+      "source": "docs/adr/ADR-0091-github-sandbox-validation-gate.md",
+      "target": "docs/adr/ADR-0093-release-channels.md"
     },
     {
       "source": "docs/adr/ADR-0092-current-release-compatibility-and-latest-tools.md",
@@ -1758,6 +1782,10 @@
       "target": "docs/de/release/1.1.0-rc.14.md"
     },
     {
+      "source": "docs/de/index.md",
+      "target": "docs/de/release/1.1.0-rc.16.md"
+    },
+    {
       "source": "docs/de/release/compatibility.md",
       "target": "docs/validation/OCTOBER_2026_VALIDATION_STATUS.md"
     },
@@ -2158,6 +2186,10 @@
       "target": "docs/en/release/1.1.0-rc.14.md"
     },
     {
+      "source": "docs/en/index.md",
+      "target": "docs/en/release/1.1.0-rc.16.md"
+    },
+    {
       "source": "docs/en/release/compatibility.md",
       "target": "docs/validation/OCTOBER_2026_VALIDATION_STATUS.md"
     },
@@ -2176,6 +2208,10 @@
     {
       "source": "docs/engineering/ENGINEERING_NOTEBOOK.md",
       "target": "docs/validation/CURRENT_RELEASE_VALIDATION_2026-12-23.md"
+    },
+    {
+      "source": "docs/engineering/ENGINEERING_NOTEBOOK.md",
+      "target": "docs/validation/DEVICE_MODEL_MIGRATION_2026-12-23.md"
     },
     {
       "source": "docs/engineering/ENGINEERING_NOTEBOOK.md",
@@ -2198,12 +2234,20 @@
       "target": "docs/es/release/1.1.0-rc.14.md"
     },
     {
+      "source": "docs/es/index.md",
+      "target": "docs/es/release/1.1.0-rc.16.md"
+    },
+    {
       "source": "docs/es/release/compatibility.md",
       "target": "docs/validation/OCTOBER_2026_VALIDATION_STATUS.md"
     },
     {
       "source": "docs/fr/index.md",
       "target": "docs/fr/release/1.1.0-rc.14.md"
+    },
+    {
+      "source": "docs/fr/index.md",
+      "target": "docs/fr/release/1.1.0-rc.16.md"
     },
     {
       "source": "docs/fr/release/compatibility.md",
@@ -2379,7 +2423,15 @@
     },
     {
       "source": "docs/i18n/TRANSLATION_REVIEW.md",
+      "target": "docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.15-interface.md"
+    },
+    {
+      "source": "docs/i18n/TRANSLATION_REVIEW.md",
       "target": "docs/validation/OCTOBER_2026_VALIDATION_STATUS.md"
+    },
+    {
+      "source": "docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.15-interface.md",
+      "target": "docs/validation/GATE_COMMAND_AND_TRANSLATIONS_2026-12-23.md"
     },
     {
       "source": "docs/i18n/language_registry.json",
@@ -2462,6 +2514,10 @@
       "target": "docs/it/release/1.1.0-rc.14.md"
     },
     {
+      "source": "docs/it/index.md",
+      "target": "docs/it/release/1.1.0-rc.16.md"
+    },
+    {
       "source": "docs/it/release/compatibility.md",
       "target": "docs/validation/OCTOBER_2026_VALIDATION_STATUS.md"
     },
@@ -2472,6 +2528,10 @@
     {
       "source": "docs/nl/index.md",
       "target": "docs/nl/release/1.1.0-rc.14.md"
+    },
+    {
+      "source": "docs/nl/index.md",
+      "target": "docs/nl/release/1.1.0-rc.16.md"
     },
     {
       "source": "docs/nl/release/compatibility.md",
@@ -2875,6 +2935,10 @@
     },
     {
       "source": "docs/project/CANONICAL_DOCUMENTS.md",
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
+    },
+    {
+      "source": "docs/project/CANONICAL_DOCUMENTS.md",
       "target": "docs/validation/governance-automation-report.json"
     },
     {
@@ -2912,6 +2976,10 @@
     {
       "source": "docs/project/CANONICAL_DOCUMENTS.md",
       "target": "handoff/85_RELEASE_CHANNELS.md"
+    },
+    {
+      "source": "docs/project/CANONICAL_DOCUMENTS.md",
+      "target": "handoff/86_DEVICE_MODEL_MIGRATION.md"
     },
     {
       "source": "docs/project/CANONICAL_DOCUMENTS.md",
@@ -4379,6 +4447,10 @@
     },
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
+      "target": "docs/de/release/1.1.0-rc.16.md"
+    },
+    {
+      "source": "docs/project/REPOSITORY_INVENTORY.md",
       "target": "docs/de/release/compatibility.md"
     },
     {
@@ -4503,6 +4575,10 @@
     },
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
+      "target": "docs/en/release/1.1.0-rc.16.md"
+    },
+    {
+      "source": "docs/project/REPOSITORY_INVENTORY.md",
       "target": "docs/en/release/compatibility.md"
     },
     {
@@ -4571,6 +4647,10 @@
     },
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
+      "target": "docs/es/release/1.1.0-rc.16.md"
+    },
+    {
+      "source": "docs/project/REPOSITORY_INVENTORY.md",
       "target": "docs/es/release/compatibility.md"
     },
     {
@@ -4620,6 +4700,10 @@
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
       "target": "docs/fr/release/1.1.0-rc.15.md"
+    },
+    {
+      "source": "docs/project/REPOSITORY_INVENTORY.md",
+      "target": "docs/fr/release/1.1.0-rc.16.md"
     },
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
@@ -4731,6 +4815,10 @@
     },
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
+      "target": "docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.15-interface.md"
+    },
+    {
+      "source": "docs/project/REPOSITORY_INVENTORY.md",
       "target": "docs/i18n/language_registry.json"
     },
     {
@@ -4768,6 +4856,10 @@
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
       "target": "docs/it/release/1.1.0-rc.15.md"
+    },
+    {
+      "source": "docs/project/REPOSITORY_INVENTORY.md",
+      "target": "docs/it/release/1.1.0-rc.16.md"
     },
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
@@ -4820,6 +4912,10 @@
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
       "target": "docs/nl/release/1.1.0-rc.15.md"
+    },
+    {
+      "source": "docs/project/REPOSITORY_INVENTORY.md",
+      "target": "docs/nl/release/1.1.0-rc.16.md"
     },
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
@@ -5219,6 +5315,10 @@
     },
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
+      "target": "docs/release/1.1.0-rc.16.md"
+    },
+    {
+      "source": "docs/project/REPOSITORY_INVENTORY.md",
       "target": "docs/release/DOCUMENTATION_CHANGELOG.md"
     },
     {
@@ -5455,6 +5555,10 @@
     },
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
+      "target": "docs/validation/DEVICE_MODEL_MIGRATION_2026-12-23.md"
+    },
+    {
+      "source": "docs/project/REPOSITORY_INVENTORY.md",
       "target": "docs/validation/DOCUMENTATION_ALIGNMENT_2026-10-30.md"
     },
     {
@@ -5507,6 +5611,10 @@
     },
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
+      "target": "docs/validation/RELEASE_CHANNELS_2026-12-23.md"
+    },
+    {
+      "source": "docs/project/REPOSITORY_INVENTORY.md",
       "target": "docs/validation/RUFF_RESIDUAL_REMEDIATION_2026-10-27.md"
     },
     {
@@ -5520,6 +5628,10 @@
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
       "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md"
+    },
+    {
+      "source": "docs/project/REPOSITORY_INVENTORY.md",
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
     },
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
@@ -5900,6 +6012,10 @@
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
       "target": "handoff/85_RELEASE_CHANNELS.md"
+    },
+    {
+      "source": "docs/project/REPOSITORY_INVENTORY.md",
+      "target": "handoff/86_DEVICE_MODEL_MIGRATION.md"
     },
     {
       "source": "docs/project/REPOSITORY_INVENTORY.md",
@@ -6947,6 +7063,10 @@
     },
     {
       "source": "docs/project/canonical_documents.json",
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
+    },
+    {
+      "source": "docs/project/canonical_documents.json",
       "target": "docs/validation/governance-automation-report.json"
     },
     {
@@ -6984,6 +7104,10 @@
     {
       "source": "docs/project/canonical_documents.json",
       "target": "handoff/85_RELEASE_CHANNELS.md"
+    },
+    {
+      "source": "docs/project/canonical_documents.json",
+      "target": "handoff/86_DEVICE_MODEL_MIGRATION.md"
     },
     {
       "source": "docs/project/canonical_documents.json",
@@ -8399,6 +8523,10 @@
     },
     {
       "source": "docs/project/repository_dependency_map.json",
+      "target": "docs/de/release/1.1.0-rc.16.md"
+    },
+    {
+      "source": "docs/project/repository_dependency_map.json",
       "target": "docs/de/release/compatibility.md"
     },
     {
@@ -8523,6 +8651,10 @@
     },
     {
       "source": "docs/project/repository_dependency_map.json",
+      "target": "docs/en/release/1.1.0-rc.16.md"
+    },
+    {
+      "source": "docs/project/repository_dependency_map.json",
       "target": "docs/en/release/compatibility.md"
     },
     {
@@ -8591,6 +8723,10 @@
     },
     {
       "source": "docs/project/repository_dependency_map.json",
+      "target": "docs/es/release/1.1.0-rc.16.md"
+    },
+    {
+      "source": "docs/project/repository_dependency_map.json",
       "target": "docs/es/release/compatibility.md"
     },
     {
@@ -8640,6 +8776,10 @@
     {
       "source": "docs/project/repository_dependency_map.json",
       "target": "docs/fr/release/1.1.0-rc.15.md"
+    },
+    {
+      "source": "docs/project/repository_dependency_map.json",
+      "target": "docs/fr/release/1.1.0-rc.16.md"
     },
     {
       "source": "docs/project/repository_dependency_map.json",
@@ -8751,6 +8891,10 @@
     },
     {
       "source": "docs/project/repository_dependency_map.json",
+      "target": "docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.15-interface.md"
+    },
+    {
+      "source": "docs/project/repository_dependency_map.json",
       "target": "docs/i18n/language_registry.json"
     },
     {
@@ -8788,6 +8932,10 @@
     {
       "source": "docs/project/repository_dependency_map.json",
       "target": "docs/it/release/1.1.0-rc.15.md"
+    },
+    {
+      "source": "docs/project/repository_dependency_map.json",
+      "target": "docs/it/release/1.1.0-rc.16.md"
     },
     {
       "source": "docs/project/repository_dependency_map.json",
@@ -8840,6 +8988,10 @@
     {
       "source": "docs/project/repository_dependency_map.json",
       "target": "docs/nl/release/1.1.0-rc.15.md"
+    },
+    {
+      "source": "docs/project/repository_dependency_map.json",
+      "target": "docs/nl/release/1.1.0-rc.16.md"
     },
     {
       "source": "docs/project/repository_dependency_map.json",
@@ -9239,6 +9391,10 @@
     },
     {
       "source": "docs/project/repository_dependency_map.json",
+      "target": "docs/release/1.1.0-rc.16.md"
+    },
+    {
+      "source": "docs/project/repository_dependency_map.json",
       "target": "docs/release/DOCUMENTATION_CHANGELOG.md"
     },
     {
@@ -9475,6 +9631,10 @@
     },
     {
       "source": "docs/project/repository_dependency_map.json",
+      "target": "docs/validation/DEVICE_MODEL_MIGRATION_2026-12-23.md"
+    },
+    {
+      "source": "docs/project/repository_dependency_map.json",
       "target": "docs/validation/DOCUMENTATION_ALIGNMENT_2026-10-30.md"
     },
     {
@@ -9527,6 +9687,10 @@
     },
     {
       "source": "docs/project/repository_dependency_map.json",
+      "target": "docs/validation/RELEASE_CHANNELS_2026-12-23.md"
+    },
+    {
+      "source": "docs/project/repository_dependency_map.json",
       "target": "docs/validation/RUFF_RESIDUAL_REMEDIATION_2026-10-27.md"
     },
     {
@@ -9540,6 +9704,10 @@
     {
       "source": "docs/project/repository_dependency_map.json",
       "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md"
+    },
+    {
+      "source": "docs/project/repository_dependency_map.json",
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
     },
     {
       "source": "docs/project/repository_dependency_map.json",
@@ -9920,6 +10088,10 @@
     {
       "source": "docs/project/repository_dependency_map.json",
       "target": "handoff/85_RELEASE_CHANNELS.md"
+    },
+    {
+      "source": "docs/project/repository_dependency_map.json",
+      "target": "handoff/86_DEVICE_MODEL_MIGRATION.md"
     },
     {
       "source": "docs/project/repository_dependency_map.json",
@@ -11266,6 +11438,10 @@
       "target": "tools/check_repository_integrity.py"
     },
     {
+      "source": "docs/release/1.1.0-rc.16.md",
+      "target": "docs/release/1.1.0-rc.15.md"
+    },
+    {
       "source": "docs/release/DOCUMENTATION_CHANGELOG.md",
       "target": "docs/index.md"
     },
@@ -11427,6 +11603,10 @@
     },
     {
       "source": "docs/validation/GITHUB_ACTIONS_VALIDATION.md",
+      "target": "docs/adr/ADR-0093-release-channels.md"
+    },
+    {
+      "source": "docs/validation/GITHUB_ACTIONS_VALIDATION.md",
       "target": "tools/compatibility/release_matrix.py"
     },
     {
@@ -11498,6 +11678,14 @@
       "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md"
     },
     {
+      "source": "docs/validation/README.md",
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
+    },
+    {
+      "source": "docs/validation/RELEASE_CHANNELS_2026-12-23.md",
+      "target": "docs/adr/ADR-0093-release-channels.md"
+    },
+    {
       "source": "docs/validation/VALIDATION_MAINTENANCE_POLICY.md",
       "target": "docs/validation/VALIDATION_REGISTER.md"
     },
@@ -11523,6 +11711,10 @@
     },
     {
       "source": "docs/validation/VALIDATION_REGISTER.md",
+      "target": "docs/validation/DEVICE_MODEL_MIGRATION_2026-12-23.md"
+    },
+    {
+      "source": "docs/validation/VALIDATION_REGISTER.md",
       "target": "docs/validation/GATE_COMMAND_AND_TRANSLATIONS_2026-12-23.md"
     },
     {
@@ -11536,6 +11728,10 @@
     {
       "source": "docs/validation/VALIDATION_REGISTER.md",
       "target": "docs/validation/OCTOBER_2026_VALIDATION_STATUS.md"
+    },
+    {
+      "source": "docs/validation/VALIDATION_REGISTER.md",
+      "target": "docs/validation/RELEASE_CHANNELS_2026-12-23.md"
     },
     {
       "source": "docs/validation/VALIDATION_REGISTER.md",
@@ -11594,6 +11790,18 @@
       "target": "tools/check_repository_integrity.py"
     },
     {
+      "source": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md",
+      "target": "docs/validation/DEVICE_MODEL_MIGRATION_2026-12-23.md"
+    },
+    {
+      "source": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md",
+      "target": "docs/validation/GATE_COMMAND_AND_TRANSLATIONS_2026-12-23.md"
+    },
+    {
+      "source": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md",
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md"
+    },
+    {
       "source": "docs/validation/governance-automation-report.json",
       "target": "custom_components/btdoor_security_plus/strings.json"
     },
@@ -11647,7 +11855,7 @@
     },
     {
       "source": "docs/validation/governance-automation-report.json",
-      "target": "docs/release/1.1.0-rc.15.md"
+      "target": "docs/release/1.1.0-rc.16.md"
     },
     {
       "source": "docs/validation/governance-automation-report.json",
@@ -11671,7 +11879,7 @@
     },
     {
       "source": "docs/validation/governance-automation-report.json",
-      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md"
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
     },
     {
       "source": "docs/validation/governance-automation-report.json",
@@ -15547,11 +15755,19 @@
     },
     {
       "source": "handoff/03_PROJECT_STATE.md",
-      "target": "handoff/85_RELEASE_CHANNELS.md"
+      "target": "handoff/86_DEVICE_MODEL_MIGRATION.md"
     },
     {
       "source": "handoff/07_DOCUMENTATION_STATUS.md",
       "target": "docs/engineering/REPOSITORY_CLEANUP_AUDIT_2026-07-22.md"
+    },
+    {
+      "source": "handoff/08_TRANSLATION_STATUS.md",
+      "target": "docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.15-interface.md"
+    },
+    {
+      "source": "handoff/09_TEST_STATUS.md",
+      "target": "docs/validation/DEVICE_MODEL_MIGRATION_2026-12-23.md"
     },
     {
       "source": "handoff/09_TEST_STATUS.md",
@@ -15564,6 +15780,10 @@
     {
       "source": "handoff/09_TEST_STATUS.md",
       "target": "tools/validation/check_github_workflows.py"
+    },
+    {
+      "source": "handoff/13_NEXT_RELEASE_PLAN.md",
+      "target": "handoff/86_DEVICE_MODEL_MIGRATION.md"
     },
     {
       "source": "handoff/14_BUILD_INFORMATION.md",
@@ -15579,7 +15799,7 @@
     },
     {
       "source": "handoff/14_BUILD_INFORMATION.md",
-      "target": "handoff/85_RELEASE_CHANNELS.md"
+      "target": "handoff/86_DEVICE_MODEL_MIGRATION.md"
     },
     {
       "source": "handoff/16_RECOVERY_GUIDE.md",
@@ -15591,7 +15811,7 @@
     },
     {
       "source": "handoff/16_RECOVERY_GUIDE.md",
-      "target": "handoff/85_RELEASE_CHANNELS.md"
+      "target": "handoff/86_DEVICE_MODEL_MIGRATION.md"
     },
     {
       "source": "handoff/17_CONTINUITY_STATUS.md",
@@ -15603,11 +15823,15 @@
     },
     {
       "source": "handoff/17_CONTINUITY_STATUS.md",
-      "target": "handoff/85_RELEASE_CHANNELS.md"
+      "target": "handoff/86_DEVICE_MODEL_MIGRATION.md"
     },
     {
       "source": "handoff/18_INTEGRITY_SUITE_RESULTS.md",
       "target": "docs/validation/OCTOBER_2026_VALIDATION_STATUS.md"
+    },
+    {
+      "source": "handoff/18_INTEGRITY_SUITE_RESULTS.md",
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
     },
     {
       "source": "handoff/19_GOVERNANCE_STATUS.md",
@@ -15632,6 +15856,10 @@
     {
       "source": "handoff/19_GOVERNANCE_STATUS.md",
       "target": "docs/validation/GITHUB_ACTIONS_VALIDATION.md"
+    },
+    {
+      "source": "handoff/19_GOVERNANCE_STATUS.md",
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
     },
     {
       "source": "handoff/19_GOVERNANCE_STATUS.md",
@@ -15675,7 +15903,7 @@
     },
     {
       "source": "handoff/28_IMMEDIATE_RESUME_POINT.md",
-      "target": "handoff/85_RELEASE_CHANNELS.md"
+      "target": "handoff/86_DEVICE_MODEL_MIGRATION.md"
     },
     {
       "source": "handoff/29_PROJECT_HEALTH_DASHBOARD.md",
@@ -16126,6 +16354,14 @@
       "target": "handoff/84_GATE_COMMAND_AND_TRANSLATIONS.md"
     },
     {
+      "source": "handoff/86_DEVICE_MODEL_MIGRATION.md",
+      "target": "docs/validation/DEVICE_MODEL_MIGRATION_2026-12-23.md"
+    },
+    {
+      "source": "handoff/86_DEVICE_MODEL_MIGRATION.md",
+      "target": "handoff/85_RELEASE_CHANNELS.md"
+    },
+    {
       "source": "handoff/HANDOFF_INDEX.md",
       "target": "docs/governance/GOVERNANCE_RULE_REGISTRY.md"
     },
@@ -16483,6 +16719,10 @@
     },
     {
       "source": "handoff/HANDOFF_INDEX.md",
+      "target": "handoff/86_DEVICE_MODEL_MIGRATION.md"
+    },
+    {
+      "source": "handoff/HANDOFF_INDEX.md",
       "target": "handoff/CONTINUITY_CHECKLIST.md"
     },
     {
@@ -16831,7 +17071,7 @@
     },
     {
       "source": "tests/test_rc14_documentation_foundation.py",
-      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md"
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
     },
     {
       "source": "tests/test_rc14_documentation_foundation.py",
@@ -16959,7 +17199,7 @@
     },
     {
       "source": "tests/test_rc8_project_continuity.py",
-      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md"
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
     },
     {
       "source": "tests/test_rc8_project_continuity.py",
@@ -17043,7 +17283,7 @@
     },
     {
       "source": "tests/test_repository_production_audit.py",
-      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md"
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
     },
     {
       "source": "tests/test_repository_production_audit.py",
@@ -17231,7 +17471,7 @@
     },
     {
       "source": "tools/check_orphans.py",
-      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md"
+      "target": "docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md"
     },
     {
       "source": "tools/check_repository_integrity.py",
@@ -17427,7 +17667,7 @@
     },
     {
       "source": "tools/documentation/check_document_consistency.py",
-      "target": "docs/release/1.1.0-rc.15.md"
+      "target": "docs/release/1.1.0-rc.16.md"
     },
     {
       "source": "tools/documentation/check_document_consistency.py",

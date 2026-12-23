@@ -108,7 +108,7 @@
         "docs/validation/VALIDATION_REGISTER.md",
         "docs/validation/OCTOBER_2026_VALIDATION_STATUS.md"
       ],
-      "next_action": "HA 2026.10.4 candidate diagnostics passed; reconcile local source and complete lifecycle/HACS/rollback matrix."
+      "next_action": "Current source passes import checks up to 2026.12.3; complete lifecycle/HACS/rollback matrix on the target."
     },
     {
       "id": "documentation",
@@ -147,7 +147,7 @@
       "evidence": [
         "docs/repository/validations/1.1.0-final.md"
       ],
-      "next_action": "Run complete HACS and GitHub publication validation before Final."
+      "next_action": "Beta pre-release v1.1.0-rc.15 is public with HACS and Hassfest green. The stable publication is not started and requires APPROVED."
     },
     {
       "id": "continuity",

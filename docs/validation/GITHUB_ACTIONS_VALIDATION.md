@@ -1,5 +1,7 @@
 # GitHub Actions Validation Contract
 
+> **Since 23 December 2026 ([ADR-0093](../adr/ADR-0093-release-channels.md)):** the public repository runs HACS, Hassfest, Ruff and the release workflow. The canonical runner, governance and the Home Assistant matrix described below run in the maintainer's complete tree before every publication.
+
 **Status:** Canonical and blocking for RC and Final packages  
 **Applies to:** `.github/workflows/*.yml`, validation tooling, release packaging and evidence
 

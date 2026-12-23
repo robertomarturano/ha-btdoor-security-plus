@@ -15,7 +15,7 @@ The authoritative scope, provenance, current workspace and next steps are in the
 | Repository | `ha-btdoor-security-plus` |
 | Umbrella platform | BTDoor Platform |
 | Active product | BTDoor Security+ |
-| Current release | `1.1.0-rc.15` |
+| Current release | `1.1.0-rc.16` |
 | Current package | `1.1.0-rc.15-phase7c-github-publication-ready` |
 | Phase | Phase 7C — Release Candidate Approval (cold audit complete; blocked) |
 | Home Assistant target | 2026.1.0 up to the current stable release; primary validation 2026.12.x |
@@ -24,6 +24,8 @@ The authoritative scope, provenance, current workspace and next steps are in the
 | Source of truth | Repository |
 
 ## Canonical entry points
+
+The `handoff`, `tests` and `tools` paths named in this document belong to the maintainer's complete tree and are not in the public repository ([ADR-0093](docs/adr/ADR-0093-release-channels.md)).
 
 1. `handoff/00_PROJECT_EXECUTION_CONTRACT.md`
 2. `handoff/01_PROJECT_MEMORY.md`
@@ -85,7 +87,7 @@ Home Assistant certification enablement is implemented. Live-target execution re
 
 ## Pre-Phase 7C documentation consolidation
 
-The current canonical package is `1.1.0-rc.15-phase7c-github-publication-ready`. Runtime lifecycle cleanup and SIP shutdown hardening are included; no feature was added. Repository-local certification passes with 332/332 tests and all available local gates. Ruff and mypy remain pending in CI because the local package service was unavailable. Active handoffs, generated health artifacts, repository inventory, localization support levels and documentation consistency validators are synchronized during Phase 7C — Release Candidate Approval.
+The integration version is `1.1.0-rc.16`. The canonical governance package keeps its phase name, `1.1.0-rc.15-phase7c-github-publication-ready`. Runtime lifecycle cleanup and SIP shutdown hardening are included; no feature was added. On 23 December 2026 the complete tree passes 416 tests with coverage 95.15%, Ruff, mypy and governance. Active handoffs, generated health artifacts, repository inventory, localization support levels and documentation consistency validators are synchronized during Phase 7C — Release Candidate Approval.
 
 ## Release Candidate Dossier
 

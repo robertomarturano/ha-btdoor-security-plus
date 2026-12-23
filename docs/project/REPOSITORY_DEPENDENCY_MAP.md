@@ -2,9 +2,9 @@
 
 **Generated:** 2026-12-23
 
-- Files: **845**
-- Dependency edges: **4265**
-- Referenced files: **837**
+- Files: **857**
+- Dependency edges: **4322**
+- Referenced files: **849**
 - Reference coverage: **99.1%**
 - Broken Markdown links: **0**
 - Exact duplicate groups: **0**
@@ -70,7 +70,7 @@ Outbound dependencies: **0**
 ### Translation review
 Canonical: `docs/i18n/TRANSLATION_REVIEW.md`
 Inbound references: **12**
-Outbound dependencies: **1**
+Outbound dependencies: **2**
 
 ### Compatibility evidence
 Canonical: `docs/project/FEATURE_AND_VALIDATION_MATRIX.md`
@@ -100,7 +100,7 @@ Outbound dependencies: **26**
 ### Continuation package
 Canonical: `handoff/HANDOFF_INDEX.md`
 Inbound references: **22**
-Outbound dependencies: **90**
+Outbound dependencies: **91**
 
 ### Automation assets policy
 Canonical: `docs/automation-assets/AUTOMATION_ASSETS_POLICY.md`

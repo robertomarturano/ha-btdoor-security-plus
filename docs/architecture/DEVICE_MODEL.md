@@ -30,7 +30,8 @@ classDiagram
 - Identifiers use the integration domain plus stable remote IDs.
 - Display names never participate in identity.
 - Firmware is descriptive metadata and must reflect the loaded integration/device evidence, not a stale constant.
-- Child devices use `via_device` only when a real registry hierarchy exists.
+- Child devices link to the gateway only when a real registry hierarchy exists. The link is the registry `via_device_id`, set by `async_register_devices` before the platforms load; entity `DeviceInfo` does not carry it.
+- Devices are looked up only among those of the same configuration entry.
 
 ## Device kinds
 

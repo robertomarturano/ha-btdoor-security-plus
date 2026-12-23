@@ -1,7 +1,9 @@
 # ADR-0091 — GitHub Sandbox Validation Gate
 
 ## Status
-Accepted — permanent release governance rule. Python and tool version policy updated by [ADR-0092](ADR-0092-current-release-compatibility-and-latest-tools.md).
+Accepted — permanent release governance rule. Python and tool version policy updated by [ADR-0092](ADR-0092-current-release-compatibility-and-latest-tools.md). Place of execution updated by [ADR-0093](ADR-0093-release-channels.md): the canonical runner is executed by the maintainer before publication.
+
+> The decision and consequences below describe the original GitHub-hosted execution. Since ADR-0093 the same gates, unchanged in strictness, run in a clean copy before publication.
 
 ## Decision
 Every Release Candidate and Final release must be validated in a clean GitHub-hosted sandbox using the Python line used by the current Home Assistant release (3.14), the latest stable Ruff release available from the official Python package channel, and every repository validation tool required by the release pipeline.

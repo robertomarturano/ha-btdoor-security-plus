@@ -4,7 +4,7 @@
 **Package:** `1.1.0-rc.15-phase7c-github-publication-ready`  
 **Purpose:** canonical inventory of every active file in the exact package during Phase 7C assessment.
 
-**Active file count:** 845
+**Active file count:** 857
 
 ## Active files
 
@@ -317,6 +317,7 @@
 - `docs/de/index.md`
 - `docs/de/release/1.1.0-rc.14.md`
 - `docs/de/release/1.1.0-rc.15.md`
+- `docs/de/release/1.1.0-rc.16.md`
 - `docs/de/release/compatibility.md`
 - `docs/de/tests/test-strategy.md`
 - `docs/de/translations/style-guide.md`
@@ -348,6 +349,7 @@
 - `docs/en/index.md`
 - `docs/en/release/1.1.0-rc.14.md`
 - `docs/en/release/1.1.0-rc.15.md`
+- `docs/en/release/1.1.0-rc.16.md`
 - `docs/en/release/compatibility.md`
 - `docs/en/tests/test-strategy.md`
 - `docs/en/translations/style-guide.md`
@@ -365,6 +367,7 @@
 - `docs/es/index.md`
 - `docs/es/release/1.1.0-rc.14.md`
 - `docs/es/release/1.1.0-rc.15.md`
+- `docs/es/release/1.1.0-rc.16.md`
 - `docs/es/release/compatibility.md`
 - `docs/es/tests/test-strategy.md`
 - `docs/es/translations/style-guide.md`
@@ -378,6 +381,7 @@
 - `docs/fr/index.md`
 - `docs/fr/release/1.1.0-rc.14.md`
 - `docs/fr/release/1.1.0-rc.15.md`
+- `docs/fr/release/1.1.0-rc.16.md`
 - `docs/fr/release/compatibility.md`
 - `docs/fr/tests/test-strategy.md`
 - `docs/fr/translations/style-guide.md`
@@ -405,6 +409,7 @@
 - `docs/i18n/TRANSLATION_REVIEW.md`
 - `docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.11.md`
 - `docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.15-governance.md`
+- `docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.15-interface.md`
 - `docs/i18n/language_registry.json`
 - `docs/index.md`
 - `docs/install/README.md`
@@ -415,6 +420,7 @@
 - `docs/it/index.md`
 - `docs/it/release/1.1.0-rc.14.md`
 - `docs/it/release/1.1.0-rc.15.md`
+- `docs/it/release/1.1.0-rc.16.md`
 - `docs/it/release/compatibility.md`
 - `docs/it/tests/test-strategy.md`
 - `docs/it/translations/style-guide.md`
@@ -428,6 +434,7 @@
 - `docs/nl/index.md`
 - `docs/nl/release/1.1.0-rc.14.md`
 - `docs/nl/release/1.1.0-rc.15.md`
+- `docs/nl/release/1.1.0-rc.16.md`
 - `docs/nl/release/compatibility.md`
 - `docs/nl/tests/test-strategy.md`
 - `docs/nl/translations/style-guide.md`
@@ -528,6 +535,7 @@
 - `docs/release/1.1.0-rc.13.md`
 - `docs/release/1.1.0-rc.14.md`
 - `docs/release/1.1.0-rc.15.md`
+- `docs/release/1.1.0-rc.16.md`
 - `docs/release/DOCUMENTATION_CHANGELOG.md`
 - `docs/release/DOCUMENT_INVENTORY_1.1.0-rc.14.md`
 - `docs/release/HISTORICAL_PROVENANCE.md`
@@ -588,6 +596,7 @@
 - `docs/target-validation/schema/target_validation_result.schema.json`
 - `docs/target-validation/target_validation_plan.json`
 - `docs/validation/CURRENT_RELEASE_VALIDATION_2026-12-23.md`
+- `docs/validation/DEVICE_MODEL_MIGRATION_2026-12-23.md`
 - `docs/validation/DOCUMENTATION_ALIGNMENT_2026-10-30.md`
 - `docs/validation/GATE_COMMAND_AND_TRANSLATIONS_2026-12-23.md`
 - `docs/validation/GITHUB_ACTIONS_VALIDATION.md`
@@ -601,10 +610,12 @@
 - `docs/validation/OCTOBER_2026_VALIDATION_STATUS.md`
 - `docs/validation/POST_RESTART_VALIDATION_2026-10-30.md`
 - `docs/validation/README.md`
+- `docs/validation/RELEASE_CHANNELS_2026-12-23.md`
 - `docs/validation/RUFF_RESIDUAL_REMEDIATION_2026-10-27.md`
 - `docs/validation/VALIDATION_MAINTENANCE_POLICY.md`
 - `docs/validation/VALIDATION_REGISTER.md`
 - `docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md`
+- `docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md`
 - `docs/validation/documentation_alignment_checks.json`
 - `docs/validation/governance-automation-report.json`
 - `docs/validation/local_checkout_scope.json`
@@ -701,6 +712,7 @@
 - `handoff/83_CURRENT_COMPATIBILITY_POLICY.md`
 - `handoff/84_GATE_COMMAND_AND_TRANSLATIONS.md`
 - `handoff/85_RELEASE_CHANNELS.md`
+- `handoff/86_DEVICE_MODEL_MIGRATION.md`
 - `handoff/CONTINUITY_CHECKLIST.md`
 - `handoff/HANDOFF_INDEX.md`
 - `handoff/README.md`

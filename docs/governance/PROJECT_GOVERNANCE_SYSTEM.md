@@ -36,4 +36,4 @@ Handoff is a generated operational view, not a normative authority. Every comple
 
 ## Permanent GitHub validation rule
 
-The release governance system includes the GitHub Sandbox Validation Gate defined by ADR-0091. Every RC and Final release decision requires evidence from a clean GitHub-hosted sandbox running the latest stable official Ruff release and the complete validation toolchain. Any error blocks release and must be corrected. Validation configuration may not be weakened and the required Home Assistant Integration Quality Scale level may not be reduced as a workaround.
+The release governance system includes the GitHub Sandbox Validation Gate defined by ADR-0091. Every RC and Final release decision requires evidence from the complete validation toolchain with the latest stable official Ruff release, run by the maintainer on a clean copy, plus green HACS, Hassfest and Ruff jobs on GitHub (ADR-0093). Any error blocks release and must be corrected. Validation configuration may not be weakened and the required Home Assistant Integration Quality Scale level may not be reduced as a workaround.
