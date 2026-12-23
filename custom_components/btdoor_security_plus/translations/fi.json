@@ -1,0 +1,382 @@
+{
+  "title": "BTDoor Security+",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Yhdistä BTDoor Security+",
+        "description": "Anna samat MyHomeWeb-kirjautumistiedot, joita käytät virallisessa Door Entry -sovelluksessa. SIP-tunnistetiedot ja asiakasvarmenteet luodaan automaattisesti.",
+        "data": {
+          "email": "MyHomeWeb-sähköposti",
+          "password": "MyHomeWeb-salasana",
+          "device_name": "Rekisteröity laitteen nimi (DeviceName)",
+          "server": "SIP-palvelin",
+          "verify_server": "Tarkista SIP-palvelimen varmenne"
+        },
+        "data_description": {
+          "device_name": "BTicinon pilveen tälle Home Assistantin SIP-asiakkaalle rekisteröity nimi.",
+          "verify_server": "Kun tämä on käytössä, Home Assistant tarkistaa SIP-palvelimen varmenteen luotettujen CA-varmenteiden säilöä vasten. BTicino käyttää joissakin järjestelmissä yksityistä varmenneketjua, joten asetuksen ottaminen käyttöön voi estää SIP-yhteyden. Asiakasvarmenteella tehtävä todennus pysyy käytössä, vaikka tämä tarkistus olisi poistettu käytöstä."
+        }
+      },
+      "select_gateway": {
+        "title": "Valitse Door Entry -yhdyskäytävä",
+        "description": "Valitse yhdistettävä BTicino-järjestelmä/-yhdyskäytävä.",
+        "data": {
+          "gateway_id": "Yhdyskäytävä"
+        }
+      },
+      "reconfigure": {
+        "title": "Määritä BTDoor Security+ uudelleen",
+        "description": "Päivitä MyHomeWeb-kirjautumistiedot, DeviceName ja SIP-yhteyden asetukset. SIP-varmenne luodaan uudelleen.",
+        "data": {
+          "email": "MyHomeWeb-sähköposti",
+          "password": "MyHomeWeb-salasana",
+          "device_name": "Rekisteröity laitteen nimi (DeviceName)",
+          "server": "SIP-palvelin",
+          "verify_server": "Tarkista SIP-palvelimen varmenne"
+        },
+        "data_description": {
+          "verify_server": "Kun tämä on käytössä, Home Assistant tarkistaa SIP-palvelimen varmenteen luotettujen CA-varmenteiden säilöä vasten. BTicino käyttää joissakin järjestelmissä yksityistä varmenneketjua, joten asetuksen ottaminen käyttöön voi estää SIP-yhteyden. Asiakasvarmenteella tehtävä todennus pysyy käytössä, vaikka tämä tarkistus olisi poistettu käytöstä."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Yhdistä BTDoor Security+ uudelleen",
+        "description": "BTicinon pilvi hylkäsi tallennetut kirjautumistiedot. Anna ne uudelleen.",
+        "data": {
+          "email": "MyHomeWeb-sähköposti",
+          "password": "MyHomeWeb-salasana"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect_cloud": "Yhteyttä MyHomeWebiin ei voida muodostaa.",
+      "invalid_cloud_auth": "Virheellinen MyHomeWeb-sähköposti tai -salasana. Tarkista BTicino Door Entry -sovelluksessa käytetyt kirjautumistiedot.",
+      "cloud_error": "BTicinon pilvi palautti odottamattoman vastauksen.",
+      "no_gateways": "Yhteensopivaa Door Entry -yhdyskäytävää ei löytynyt.",
+      "cannot_connect": "Yhteyttä BTicinon SIP-palvelimeen ei voida muodostaa.",
+      "invalid_auth": "Luodut SIP-tunnistetiedot tai varmenne hylättiin.",
+      "provisioning_error": "BTicinon SIP-laitetta ei voida ottaa käyttöön tai tarkistaa.",
+      "unknown": "Odottamaton virhe. Tarkista Home Assistantin loki."
+    },
+    "abort": {
+      "already_configured": "Tämä yhdyskäytävä on jo määritetty.",
+      "wrong_gateway": "Valittu tili ei sisällä määritettyä yhdyskäytävää."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "sip_registered": {
+        "name": "SIP rekisteröity"
+      },
+      "ringing": {
+        "name": "Saapuva puhelu"
+      },
+      "media_ready": {
+        "name": "Media valmis"
+      },
+      "last_call_missed": {
+        "name": "Viimeisin puhelu vastaamaton"
+      },
+      "runtime_healthy": {
+        "name": "Ajoympäristö kunnossa"
+      },
+      "cloud_connected": {
+        "name": "Pilvi yhdistetty"
+      },
+      "dialog_call_active": {
+        "name": "Puhelu aktiivinen"
+      }
+    },
+    "sensor": {
+      "last_sip_status": {
+        "name": "Viimeisin SIP-tila"
+      },
+      "last_gate_open": {
+        "name": "Viimeisin portin avaus"
+      },
+      "last_event": {
+        "name": "Viimeisin tapahtuma"
+      },
+      "last_caller": {
+        "name": "Viimeisin soittaja"
+      },
+      "last_message": {
+        "name": "Viimeisimmän saapuneen SIP MESSAGE -viestin sisältö"
+      },
+      "call_state": {
+        "name": "Puhelun tila"
+      },
+      "last_call_duration": {
+        "name": "Viimeisimmän puhelun kesto"
+      },
+      "call_count": {
+        "name": "Saapuneiden puhelujen määrä"
+      },
+      "last_call_started": {
+        "name": "Viimeisimmän puhelun alku"
+      },
+      "last_call_ended": {
+        "name": "Viimeisimmän puhelun loppu"
+      },
+      "missed_call_count": {
+        "name": "Vastaamattomien puhelujen määrä"
+      },
+      "message_count": {
+        "name": "Saapuneet SIP MESSAGE -pyynnöt"
+      },
+      "last_message_time": {
+        "name": "Viimeisimmän saapuneen SIP MESSAGE -viestin aika"
+      },
+      "last_event_time": {
+        "name": "Viimeisimmän tapahtuman aika"
+      },
+      "reconnect_count": {
+        "name": "Todelliset SIP-uudelleenyhdistämiset"
+      },
+      "last_error": {
+        "name": "Viimeisin SIP-virhe"
+      },
+      "connection_uptime": {
+        "name": "SIP-yhteyden käyttöaika"
+      },
+      "last_command_duration": {
+        "name": "Viimeisimmän komennon kesto"
+      },
+      "last_command_time": {
+        "name": "Viimeisimmän komennon aika"
+      },
+      "connection_quality": {
+        "name": "SIP-yhteyden laatu"
+      },
+      "dialog_state": {
+        "name": "SIP-dialogin tila"
+      },
+      "last_sip_method": {
+        "name": "Viimeisin SIP-metodi"
+      },
+      "last_sdp_offer": {
+        "name": "Viimeisin SDP-tarjous"
+      },
+      "sdp_summary": {
+        "name": "SDP-median yhteenveto"
+      },
+      "audio_offer": {
+        "name": "Äänen RTP-tarjous"
+      },
+      "video_offer": {
+        "name": "Videon RTP-tarjous"
+      },
+      "last_developer_test": {
+        "name": "Viimeisin kehittäjätesti"
+      },
+      "last_support_report": {
+        "name": "Viimeisin tukiraportti"
+      },
+      "media_preparation": {
+        "name": "Median valmistelu"
+      },
+      "selected_audio_codec": {
+        "name": "Valittu äänikoodekki"
+      },
+      "selected_video_codec": {
+        "name": "Valittu videokoodekki"
+      },
+      "srtp_suite": {
+        "name": "SRTP-salausprofiili"
+      },
+      "last_call_summary": {
+        "name": "Viimeisimmän puhelun yhteenveto"
+      },
+      "last_media_close_reason": {
+        "name": "Viimeisin median sulkemisen syy"
+      },
+      "runtime_health": {
+        "name": "Ajoympäristön kunto"
+      },
+      "runtime_score": {
+        "name": "Ajoympäristön pisteet"
+      },
+      "retained_media_sessions": {
+        "name": "Säilytetyt mediaistunnot"
+      },
+      "cloud_state": {
+        "name": "Pilven tila"
+      },
+      "cloud_endpoint": {
+        "name": "Pilven päätepiste"
+      },
+      "cloud_last_error": {
+        "name": "Viimeisin pilvivirhe"
+      },
+      "dialog_call_id": {
+        "name": "Dialogin puhelutunnus"
+      },
+      "operations_summary": {
+        "name": "Toiminnan yhteenveto"
+      },
+      "call_journal_last_call": {
+        "name": "Puhelulokin viimeisin puhelu"
+      },
+      "call_journal_count": {
+        "name": "Puhelulokin puhelujen määrä"
+      },
+      "call_journal_missed_count": {
+        "name": "Puhelulokin vastaamattomat puhelut"
+      },
+      "call_journal_average_duration": {
+        "name": "Puhelulokin puhelujen keskikesto"
+      },
+      "call_journal_answered_today": {
+        "name": "Puhelulokin tänään vastatut puhelut"
+      },
+      "call_journal_missed_today": {
+        "name": "Puhelulokin tänään vastaamatta jääneet puhelut"
+      },
+      "developer_runtime_inspector": {
+        "name": "Kehittäjän ajoympäristön tarkastelu"
+      },
+      "developer_event_monitor": {
+        "name": "Kehittäjän tapahtumavalvonta"
+      },
+      "developer_event_metrics": {
+        "name": "Kehittäjän tapahtumamittarit"
+      }
+    },
+    "event": {
+      "door_entry_event": {
+        "name": "Door Entry -tapahtumat"
+      }
+    },
+    "button": {
+      "run_developer_test": {
+        "name": "Suorita kehittäjätesti"
+      },
+      "generate_support_report": {
+        "name": "Luo tukiraportti"
+      },
+      "clean_debug_environment": {
+        "name": "Siivoa virheenkorjausympäristö"
+      },
+      "open_gate": {
+        "name": "Portti"
+      }
+    },
+    "cover": {
+      "gate": {
+        "name": "Portti"
+      }
+    },
+    "switch": {
+      "open_gate_voice_bridge": {
+        "name": "Avaa portti – ääniavustajat"
+      }
+    }
+  },
+  "services": {
+    "open_gate": {
+      "name": "Avaa portti",
+      "description": "Avaa BTicino-portin SIP-yhteydellä."
+    },
+    "reset_statistics": {
+      "name": "Nollaa tilastot",
+      "description": "Nollaa tallennetut puhelujen ja SIP-tapahtumien laskurit."
+    },
+    "test_connection": {
+      "name": "Testaa yhteys",
+      "description": "Tarkistaa TLS:n ja SIP-rekisteröinnin avaamatta porttia."
+    },
+    "reject_call": {
+      "name": "Hylkää puhelu",
+      "description": "Hylkää parhaillaan soivan BTicino-puhelun vastauksella SIP 486 Busy Here."
+    },
+    "developer_test": {
+      "name": "Kehittäjätesti",
+      "description": "Suorittaa edistyneen diagnostiikan avaamatta porttia."
+    },
+    "generate_support_report": {
+      "name": "Luo tukiraportti",
+      "description": "Luo teknistä tukea varten Markdown-raportin ja ZIP-paketin, joista arkaluonteiset tiedot on peitetty."
+    },
+    "export_debug_bundle": {
+      "name": "Vie virheenkorjauspaketti",
+      "description": "Vie saman tukipaketin, josta arkaluonteiset tiedot on peitetty, kehittäjien työnkulkuja varten."
+    },
+    "clean_debug_environment": {
+      "name": "Siivoa virheenkorjausympäristö",
+      "description": "Poistaa lokit ja tukiraportit mutta säilyttää määritykset ja varmenteet."
+    }
+  },
+  "issues": {
+    "missing_certificate": {
+      "title": "BTicino-varmenne puuttuu",
+      "description": "Kohteen {entry_title} varmenne tai yksityinen avain puuttuu. Avaa Määritä uudelleen ja viimeistele MyHomeWeb-käyttöönotto."
+    },
+    "assist_sentences_restart_required": {
+      "title": "BTDoorin Assist-lauseet edellyttävät uudelleenkäynnistystä",
+      "description": "BTDoor Security+ asensi tai päivitti paikalliset Assist-lauseensa. Käynnistä Home Assistant kerran uudelleen, jotta Keskustelu-integraatio lataa uudet lausetiedostot."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Käyttöliittymä ja diagnostiikkamoduulit",
+        "description": "Mukauta, mitkä valvontamoduulit näkyvät Home Assistantissa. Moduulin piilottaminen poistaa sen laitteen ja entiteetit käyttöliittymästä vaikuttamatta integraation sisäiseen toimintaan. Edistynyt diagnostiikka näytetään vain, kun sekä sen näkyvyysasetus että kehittäjätila ovat käytössä.",
+        "data": {
+          "show_cloud_status": "Näytä pilven tila",
+          "show_sip_monitor": "Näytä SIP-valvonta",
+          "show_call_monitor": "Näytä puhelunhallinta",
+          "show_media_monitor": "Näytä multimediavalvonta",
+          "show_advanced_diagnostics": "Näytä edistynyt diagnostiikka",
+          "developer_mode": "Ota kehittäjätila käyttöön",
+          "debug_mode": "Tuen virheenkorjaustila",
+          "quick_voice_gate": "Ota nopea äänikomento käyttöön avustajille"
+        },
+        "data_description": {
+          "show_cloud_status": "Näyttää pilviyhteyden, yhdyskäytävän synkronoinnin ja todennuksen entiteetit.",
+          "show_sip_monitor": "Näyttää SIP-rekisteröinnin, linjan tilan ja viestinnän entiteetit.",
+          "show_call_monitor": "Näyttää puhelun tilan, puheluhistorian, tilastot ja viimeisimmän puhelun yhteenvedon.",
+          "show_media_monitor": "Näyttää mediaistunnon tilan, neuvotellut koodekit ja RTP/SRTP-tiedot.",
+          "show_advanced_diagnostics": "Sallii Edistynyt diagnostiikka -laitteen ja sen vianmääritysentiteettien näyttämisen. Myös kehittäjätilan on oltava käytössä.",
+          "developer_mode": "Ottaa käyttöön edistyneet kehittäjätyökalut, kuten tapahtumavalvonnan, ajoympäristön tarkastelun, kuntomittarit, itsetestauksen ohjaimet ja tukiraportit.",
+          "debug_mode": "Pidä poissa käytöstä normaalikäytössä. Ota Tuki tai Syvä virheenkorjaus käyttöön vain ongelman toistamisen ajaksi ja lataa sitten integraation diagnostiikka.",
+          "quick_voice_gate": "Luo hetkellisen kytkinlaitteen, joka näkyy Alexa-sovelluksessa ja Google Assistantissa. Sen kytkeminen päälle avaa portin välittömästi, ja kytkin palaa pois päältä -tilaan."
+        }
+      },
+      "confirm_quick_voice": {
+        "title": "Vahvista nopea äänikomento",
+        "description": "Tämän ominaisuuden käyttöönotto voi sallia ääniavustajan avata portin ilman, että koodia vaaditaan. Kuka tahansa, joka pystyy antamaan komentoja valtuutetulle laitteelle, voisi avata portin. Ota se käyttöön vain valvotuissa ympäristöissä ja jos hyväksyt tämän riskin."
+      }
+    },
+    "error": {
+      "advanced_diagnostics_requires_developer_mode": "Edistynyt diagnostiikka edellyttää, että kehittäjätila on käytössä."
+    }
+  },
+  "selector": {
+    "debug_mode": {
+      "options": {
+        "off": "Pois käytöstä",
+        "support": "Tuki",
+        "deep": "Syvä virheenkorjaus"
+      }
+    }
+  },
+  "exceptions": {
+    "no_matching_config": {
+      "message": "Vastaavaa ladattua BTDoor Security+ -määritystä ei löytynyt."
+    },
+    "multiple_gates": {
+      "message": "Useita BTDoor-portteja on määritetty. Anna määritysmerkinnän tunnus tai entiteettitunnus."
+    },
+    "sip_connection_test_failed": {
+      "message": "BTicinon SIP-yhteyden testi epäonnistui: {error}"
+    },
+    "call_rejection_failed": {
+      "message": "BTicino-puhelua ei voitu hylätä: {error}"
+    },
+    "developer_mode_disabled": {
+      "message": "Kehittäjätoiminto ei ole käytettävissä: {error}"
+    },
+    "gate_open_failed": {
+      "message": "BTicino-porttia ei voitu avata: {error}"
+    }
+  }
+}

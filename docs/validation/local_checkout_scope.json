@@ -1,0 +1,484 @@
+{
+  "updated": "2026-10-30",
+  "head": "d3b20bcc75ed3f822587fc346f1160e5a8517bec",
+  "candidate": "f6489f092280b2d358200602adb4dccdecec1742",
+  "component_comparison": [
+    {
+      "path": "custom_components/btdoor_security_plus/__init__.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/adapters/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/adapters/base.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/analysis/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/analysis/runtime_summary.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/binary_sensor.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/brand/icon.png",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/brand/icon@2x.png",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/button.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/call_journal/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/call_journal/journal.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/cloud.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/config_flow.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/const.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/core/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/core/dispatcher.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/core/lifecycle.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/core/runtime.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/cs/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/da/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/de/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/en/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/es/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/fi/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/fr/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/it/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/ja/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/ko/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/nb/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/nl/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/pl/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/pt/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/sv/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/zh-Hans/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/custom_sentences/zh-Hant/btdoor_security_plus.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/developer.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/device_model/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/device_model/factory.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/device_model/manager.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/device_model/names.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/diagnostic_framework/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/diagnostic_framework/bundle.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/diagnostic_framework/engine.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/diagnostic_framework/health.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/diagnostic_framework/models.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/diagnostic_framework/provider.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/diagnostic_framework/providers/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/diagnostic_framework/providers/test_result.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/diagnostics.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/dialog/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/dialog/dialog_engine.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/dialog/dialog_session.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/dialog/dialog_state.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/entity.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/entity_metrics.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/event.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/event_bus/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/event_bus/bus.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/event_bus/events.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/event_bus/mapper.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/icons.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/managers/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/managers/dashboard_manager.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/managers/device_manager.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/managers/device_name_provider.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/managers/language_manager.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/managers/visibility_manager.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/manifest.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/media.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/models/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/models/call.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/models/cloud.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/models/device.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/models/media.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/models/runtime.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/models/sip.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/quality_scale.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/runtime.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/runtime_state/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/runtime_state/api.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/runtime_state/models.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/runtime_state/provider.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/sensor.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/sentence_manager.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/service_models.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/services.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/services.yaml",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/sip_client.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/sip_identity.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/sip_timeline.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/strings.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/support_debug.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/support_models.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/support_naming.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/support_sanitizer.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/switch.py",
+      "matches_deployed_candidate": false
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/cs.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/da.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/de.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/en.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/es.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/fi.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/fr.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/it.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/ja.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/ko.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/nb.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/nl.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/pl.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/pt.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/sv.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/zh-Hans.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/translations/zh-Hant.json",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/ux/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/ux/dashboard_builder.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/ux/entity_resolver.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/visibility/__init__.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/visibility/manager.py",
+      "matches_deployed_candidate": true
+    },
+    {
+      "path": "custom_components/btdoor_security_plus/voice.py",
+      "matches_deployed_candidate": false
+    }
+  ],
+  "python_sources_changed_by_documentation_task": false
+}

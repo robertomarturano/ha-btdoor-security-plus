@@ -1,0 +1,382 @@
+{
+  "title": "BTDoor Security+",
+  "config": {
+    "step": {
+      "user": {
+        "title": "BTDoor Security+を接続",
+        "description": "公式のDoor Entryアプリで使用しているものと同じMyHomeWebの認証情報を入力してください。SIPの認証情報とクライアント証明書は自動的にプロビジョニングされます。",
+        "data": {
+          "email": "MyHomeWebのメールアドレス",
+          "password": "MyHomeWebのパスワード",
+          "device_name": "登録済みデバイス名(DeviceName)",
+          "server": "SIPサーバー",
+          "verify_server": "SIPサーバー証明書を検証する"
+        },
+        "data_description": {
+          "device_name": "このHome Assistant SIPクライアント用にBTicinoクラウドに登録された名前。",
+          "verify_server": "有効にすると、Home AssistantはSIPサーバー証明書を信頼されたCAストアに照らして検証します。BTicinoは一部のシステムでプライベート証明書チェーンを使用しているため、このオプションを有効にするとSIP接続ができなくなる場合があります。この検証が無効の場合でも、クライアント証明書認証は有効なままです。"
+        }
+      },
+      "select_gateway": {
+        "title": "Door Entryゲートウェイを選択",
+        "description": "接続するBTicinoのシステム/ゲートウェイを選択してください。",
+        "data": {
+          "gateway_id": "ゲートウェイ"
+        }
+      },
+      "reconfigure": {
+        "title": "BTDoor Security+を再設定",
+        "description": "MyHomeWebの認証情報、DeviceName、SIP接続設定を更新します。SIP証明書は再度プロビジョニングされます。",
+        "data": {
+          "email": "MyHomeWebのメールアドレス",
+          "password": "MyHomeWebのパスワード",
+          "device_name": "登録済みデバイス名(DeviceName)",
+          "server": "SIPサーバー",
+          "verify_server": "SIPサーバー証明書を検証する"
+        },
+        "data_description": {
+          "verify_server": "有効にすると、Home AssistantはSIPサーバー証明書を信頼されたCAストアに照らして検証します。BTicinoは一部のシステムでプライベート証明書チェーンを使用しているため、このオプションを有効にするとSIP接続ができなくなる場合があります。この検証が無効の場合でも、クライアント証明書認証は有効なままです。"
+        }
+      },
+      "reauth_confirm": {
+        "title": "BTDoor Security+を再接続",
+        "description": "保存されている認証情報がBTicinoクラウドに拒否されました。もう一度入力してください。",
+        "data": {
+          "email": "MyHomeWebのメールアドレス",
+          "password": "MyHomeWebのパスワード"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect_cloud": "MyHomeWebに接続できません。",
+      "invalid_cloud_auth": "MyHomeWebのメールアドレスまたはパスワードが正しくありません。BTicino Door Entryアプリで使用している認証情報を確認してください。",
+      "cloud_error": "BTicinoクラウドから予期しない応答が返されました。",
+      "no_gateways": "対応するDoor Entryゲートウェイが見つかりませんでした。",
+      "cannot_connect": "BTicino SIPサーバーに接続できません。",
+      "invalid_auth": "プロビジョニングされたSIPの認証情報または証明書が拒否されました。",
+      "provisioning_error": "BTicino SIPデバイスをプロビジョニングまたは検証できません。",
+      "unknown": "予期しないエラーが発生しました。Home Assistantのログを確認してください。"
+    },
+    "abort": {
+      "already_configured": "このゲートウェイはすでに設定されています。",
+      "wrong_gateway": "選択したアカウントには、設定済みのゲートウェイが含まれていません。"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "sip_registered": {
+        "name": "SIP登録済み"
+      },
+      "ringing": {
+        "name": "着信"
+      },
+      "media_ready": {
+        "name": "メディア準備完了"
+      },
+      "last_call_missed": {
+        "name": "最後の通話は不在着信"
+      },
+      "runtime_healthy": {
+        "name": "ランタイム正常"
+      },
+      "cloud_connected": {
+        "name": "クラウド接続済み"
+      },
+      "dialog_call_active": {
+        "name": "通話中"
+      }
+    },
+    "sensor": {
+      "last_sip_status": {
+        "name": "最後のSIPステータス"
+      },
+      "last_gate_open": {
+        "name": "最後にゲートを開いた日時"
+      },
+      "last_event": {
+        "name": "最後のイベント"
+      },
+      "last_caller": {
+        "name": "最後の発信者"
+      },
+      "last_message": {
+        "name": "最後に受信したSIP MESSAGEのペイロード"
+      },
+      "call_state": {
+        "name": "通話状態"
+      },
+      "last_call_duration": {
+        "name": "最後の通話時間"
+      },
+      "call_count": {
+        "name": "着信回数"
+      },
+      "last_call_started": {
+        "name": "最後の通話の開始日時"
+      },
+      "last_call_ended": {
+        "name": "最後の通話の終了日時"
+      },
+      "missed_call_count": {
+        "name": "不在着信回数"
+      },
+      "message_count": {
+        "name": "受信したSIP MESSAGEリクエスト"
+      },
+      "last_message_time": {
+        "name": "最後のSIP MESSAGE受信日時"
+      },
+      "last_event_time": {
+        "name": "最後のイベントの日時"
+      },
+      "reconnect_count": {
+        "name": "実際のSIP再接続回数"
+      },
+      "last_error": {
+        "name": "最後のSIPエラー"
+      },
+      "connection_uptime": {
+        "name": "SIP接続の稼働時間"
+      },
+      "last_command_duration": {
+        "name": "最後のコマンドの所要時間"
+      },
+      "last_command_time": {
+        "name": "最後のコマンドの日時"
+      },
+      "connection_quality": {
+        "name": "SIP接続品質"
+      },
+      "dialog_state": {
+        "name": "SIPダイアログの状態"
+      },
+      "last_sip_method": {
+        "name": "最後のSIPメソッド"
+      },
+      "last_sdp_offer": {
+        "name": "最後のSDPオファー"
+      },
+      "sdp_summary": {
+        "name": "SDPメディアの概要"
+      },
+      "audio_offer": {
+        "name": "音声RTPオファー"
+      },
+      "video_offer": {
+        "name": "映像RTPオファー"
+      },
+      "last_developer_test": {
+        "name": "最後の開発者テスト"
+      },
+      "last_support_report": {
+        "name": "最後のサポートレポート"
+      },
+      "media_preparation": {
+        "name": "メディアの準備"
+      },
+      "selected_audio_codec": {
+        "name": "選択された音声コーデック"
+      },
+      "selected_video_codec": {
+        "name": "選択された映像コーデック"
+      },
+      "srtp_suite": {
+        "name": "SRTPスイート"
+      },
+      "last_call_summary": {
+        "name": "最後の通話の概要"
+      },
+      "last_media_close_reason": {
+        "name": "最後のメディア終了理由"
+      },
+      "runtime_health": {
+        "name": "ランタイムの健全性"
+      },
+      "runtime_score": {
+        "name": "ランタイムスコア"
+      },
+      "retained_media_sessions": {
+        "name": "保持されているメディアセッション"
+      },
+      "cloud_state": {
+        "name": "クラウドの状態"
+      },
+      "cloud_endpoint": {
+        "name": "クラウドエンドポイント"
+      },
+      "cloud_last_error": {
+        "name": "最後のクラウドエラー"
+      },
+      "dialog_call_id": {
+        "name": "ダイアログの通話ID"
+      },
+      "operations_summary": {
+        "name": "動作の概要"
+      },
+      "call_journal_last_call": {
+        "name": "通話履歴の最後の通話"
+      },
+      "call_journal_count": {
+        "name": "通話履歴の通話数"
+      },
+      "call_journal_missed_count": {
+        "name": "通話履歴の不在着信"
+      },
+      "call_journal_average_duration": {
+        "name": "通話履歴の平均通話時間"
+      },
+      "call_journal_answered_today": {
+        "name": "通話履歴の今日の応答済み通話"
+      },
+      "call_journal_missed_today": {
+        "name": "通話履歴の今日の不在着信"
+      },
+      "developer_runtime_inspector": {
+        "name": "開発者ランタイムインスペクター"
+      },
+      "developer_event_monitor": {
+        "name": "開発者イベントモニター"
+      },
+      "developer_event_metrics": {
+        "name": "開発者イベントメトリクス"
+      }
+    },
+    "event": {
+      "door_entry_event": {
+        "name": "Door Entryイベント"
+      }
+    },
+    "button": {
+      "run_developer_test": {
+        "name": "開発者テストを実行"
+      },
+      "generate_support_report": {
+        "name": "サポートレポートを生成"
+      },
+      "clean_debug_environment": {
+        "name": "デバッグ環境をクリーンアップ"
+      },
+      "open_gate": {
+        "name": "ゲート"
+      }
+    },
+    "cover": {
+      "gate": {
+        "name": "ゲート"
+      }
+    },
+    "switch": {
+      "open_gate_voice_bridge": {
+        "name": "ゲートを開く - 音声アシスタント"
+      }
+    }
+  },
+  "services": {
+    "open_gate": {
+      "name": "ゲートを開く",
+      "description": "SIPを使用してBTicinoのゲートを開きます。"
+    },
+    "reset_statistics": {
+      "name": "統計をリセット",
+      "description": "保存されている通話とSIPイベントのカウンターをリセットします。"
+    },
+    "test_connection": {
+      "name": "接続をテスト",
+      "description": "ゲートを開かずに、TLSとSIP登録を検証します。"
+    },
+    "reject_call": {
+      "name": "着信を拒否",
+      "description": "現在呼び出し中のBTicinoの着信をSIP 486 Busy Hereで拒否します。"
+    },
+    "developer_test": {
+      "name": "開発者テスト",
+      "description": "ゲートを開かずに、高度な診断を実行します。"
+    },
+    "generate_support_report": {
+      "name": "サポートレポートを生成",
+      "description": "テクニカルサポート用に、機密情報を伏せたMarkdownレポートとZIPバンドルを作成します。"
+    },
+    "export_debug_bundle": {
+      "name": "デバッグバンドルをエクスポート",
+      "description": "機密情報を伏せた同じサポートバンドルを、開発者のワークフロー用にエクスポートします。"
+    },
+    "clean_debug_environment": {
+      "name": "デバッグ環境をクリーンアップ",
+      "description": "設定と証明書を保持したまま、ログとサポートレポートを削除します。"
+    }
+  },
+  "issues": {
+    "missing_certificate": {
+      "title": "BTicino証明書がありません",
+      "description": "{entry_title}の証明書または秘密鍵がありません。「再設定」を開き、MyHomeWebのプロビジョニングを完了してください。"
+    },
+    "assist_sentences_restart_required": {
+      "title": "BTDoorのAssist用文章を使用するには再起動が必要です",
+      "description": "BTDoor Security+がローカルのAssist用文章をインストールまたは更新しました。Conversationが新しい文章ファイルを読み込むように、Home Assistantを一度再起動してください。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "インターフェースと診断モジュール",
+        "description": "Home Assistantに表示する監視モジュールをカスタマイズします。モジュールを非表示にすると、そのデバイスとエンティティがインターフェースから削除されますが、統合の内部動作には影響しません。「高度な診断」は、その表示オプションと開発者モードの両方が有効な場合にのみ表示されます。",
+        "data": {
+          "show_cloud_status": "クラウドステータスを表示",
+          "show_sip_monitor": "SIPモニターを表示",
+          "show_call_monitor": "通話マネージャーを表示",
+          "show_media_monitor": "マルチメディアモニターを表示",
+          "show_advanced_diagnostics": "高度な診断を表示",
+          "developer_mode": "開発者モードを有効にする",
+          "debug_mode": "サポートデバッグモード",
+          "quick_voice_gate": "アシスタント用のクイック音声コマンドを有効にする"
+        },
+        "data_description": {
+          "show_cloud_status": "クラウド接続、ゲートウェイの同期、認証のエンティティを表示します。",
+          "show_sip_monitor": "SIP登録、回線状態、通信のエンティティを表示します。",
+          "show_call_monitor": "通話状態、通話履歴、統計、最後の通話の概要を表示します。",
+          "show_media_monitor": "メディアセッションの状態、ネゴシエートされたコーデック、RTP/SRTPの情報を表示します。",
+          "show_advanced_diagnostics": "「高度な診断」デバイスとそのトラブルシューティング用エンティティを表示できるようにします。開発者モードも有効にする必要があります。",
+          "developer_mode": "イベントモニター、ランタイムインスペクター、健全性メトリクス、セルフテストのコントロール、サポートレポートなどの高度な開発者ツールを有効にします。",
+          "debug_mode": "通常の使用時は無効のままにしてください。問題を再現する間だけ「サポート」または「詳細デバッグ」を有効にし、その後、統合の診断情報をダウンロードしてください。",
+          "quick_voice_gate": "AlexaアプリとGoogle Assistantに表示されるモーメンタリースイッチデバイスを作成します。オンにするとゲートが直ちに開き、コントロールはオフに戻ります。"
+        }
+      },
+      "confirm_quick_voice": {
+        "title": "クイック音声コマンドの確認",
+        "description": "この機能を有効にすると、音声アシスタントがコードを要求せずにゲートを開けるようになる可能性があります。許可されたデバイスに指示できる人なら誰でも、ゲートを開けられる可能性があります。管理された環境で、かつこのリスクを受け入れる場合にのみ有効にしてください。"
+      }
+    },
+    "error": {
+      "advanced_diagnostics_requires_developer_mode": "高度な診断を使用するには、開発者モードを有効にする必要があります。"
+    }
+  },
+  "selector": {
+    "debug_mode": {
+      "options": {
+        "off": "無効",
+        "support": "サポート",
+        "deep": "詳細デバッグ"
+      }
+    }
+  },
+  "exceptions": {
+    "no_matching_config": {
+      "message": "読み込み済みのBTDoor Security+の設定に一致するものが見つかりませんでした。"
+    },
+    "multiple_gates": {
+      "message": "複数のBTDoorゲートが設定されています。エントリIDまたはエンティティIDを指定してください。"
+    },
+    "sip_connection_test_failed": {
+      "message": "BTicinoのSIP接続テストに失敗しました: {error}"
+    },
+    "call_rejection_failed": {
+      "message": "BTicinoの着信を拒否できませんでした: {error}"
+    },
+    "developer_mode_disabled": {
+      "message": "開発者向け操作は利用できません: {error}"
+    },
+    "gate_open_failed": {
+      "message": "BTicinoのゲートを開けませんでした: {error}"
+    }
+  }
+}

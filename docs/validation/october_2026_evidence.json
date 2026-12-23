@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "updated": "2026-10-30",
+  "scope": "supporting evidence, not Final certification",
+  "candidate_commit": "f6489f092280b2d358200602adb4dccdecec1742",
+  "source_zip_sha256": "1d5777b665b831a5c592b10431c094ce4b572c33975ab7a0709149a1bd62b916",
+  "ha_version": "2026.10.4",
+  "loaded_after_user_restart": true,
+  "diagnostic_tests": {
+    "cloud": {
+      "ok": true,
+      "duration_ms": 1050.5,
+      "authenticated": true,
+      "gateway_count": 1,
+      "configured_gateway_found": true
+    },
+    "certificates": {
+      "ok": true,
+      "duration_ms": 7.6,
+      "certificate_exists": true,
+      "private_key_exists": true,
+      "not_before": "2026-07-26T08:10:17+00:00",
+      "not_after": "2028-07-16T08:10:17+00:00"
+    },
+    "tls": {
+      "ok": true,
+      "duration_ms": 119.8,
+      "connected": true,
+      "tls_version": "TLSv1.3",
+      "verify_server": false
+    },
+    "sip": {
+      "ok": true,
+      "duration_ms": 0.1,
+      "status": "SIP/2.0 200 Ok",
+      "code": 200
+    }
+  },
+  "runtime_registered": true,
+  "runtime_last_error": null,
+  "configuration_valid": true,
+  "component_file_count": 119,
+  "file_mismatches": [],
+  "pem_file_count": 4,
+  "pem_hashes_unchanged": true,
+  "ssh_blocker_resolved": true,
+  "physical_actions_executed": false,
+  "automatic_restart_executed": false,
+  "local_checkout_head": "d3b20bcc75ed3f822587fc346f1160e5a8517bec",
+  "local_component_files_matching_candidate": 103,
+  "local_component_differences": [
+    "custom_components/btdoor_security_plus/__init__.py",
+    "custom_components/btdoor_security_plus/binary_sensor.py",
+    "custom_components/btdoor_security_plus/button.py",
+    "custom_components/btdoor_security_plus/call_journal/journal.py",
+    "custom_components/btdoor_security_plus/config_flow.py",
+    "custom_components/btdoor_security_plus/developer.py",
+    "custom_components/btdoor_security_plus/diagnostic_framework/health.py",
+    "custom_components/btdoor_security_plus/entity_metrics.py",
+    "custom_components/btdoor_security_plus/event.py",
+    "custom_components/btdoor_security_plus/media.py",
+    "custom_components/btdoor_security_plus/sensor.py",
+    "custom_components/btdoor_security_plus/service_models.py",
+    "custom_components/btdoor_security_plus/sip_client.py",
+    "custom_components/btdoor_security_plus/support_models.py",
+    "custom_components/btdoor_security_plus/switch.py",
+    "custom_components/btdoor_security_plus/voice.py"
+  ],
+  "local_checkout_certified_by_candidate_results": false,
+  "final_release_decision": "BLOCKED"
+}

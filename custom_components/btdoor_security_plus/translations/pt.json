@@ -1,0 +1,382 @@
+{
+  "title": "BTDoor Security+",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ligar o BTDoor Security+",
+        "description": "Introduza as mesmas credenciais MyHomeWeb utilizadas na aplicação oficial Door Entry. As credenciais SIP e os certificados de cliente são aprovisionados automaticamente.",
+        "data": {
+          "email": "E-mail MyHomeWeb",
+          "password": "Palavra-passe MyHomeWeb",
+          "device_name": "Nome do dispositivo registado (DeviceName)",
+          "server": "Servidor SIP",
+          "verify_server": "Verificar o certificado do servidor SIP"
+        },
+        "data_description": {
+          "device_name": "Nome registado na cloud BTicino para este cliente SIP do Home Assistant.",
+          "verify_server": "Quando esta opção está ativada, o Home Assistant valida o certificado do servidor SIP com base no repositório de CA fidedignas. A BTicino utiliza uma cadeia de certificados privada em alguns sistemas, pelo que ativar esta opção pode impedir a ligação SIP. A autenticação por certificado de cliente permanece ativa mesmo quando esta verificação está desativada."
+        }
+      },
+      "select_gateway": {
+        "title": "Selecionar o gateway Door Entry",
+        "description": "Escolha a instalação/gateway BTicino a ligar.",
+        "data": {
+          "gateway_id": "Gateway"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigurar o BTDoor Security+",
+        "description": "Atualize as credenciais MyHomeWeb, o DeviceName e as definições da ligação SIP. O certificado SIP é aprovisionado novamente.",
+        "data": {
+          "email": "E-mail MyHomeWeb",
+          "password": "Palavra-passe MyHomeWeb",
+          "device_name": "Nome do dispositivo registado (DeviceName)",
+          "server": "Servidor SIP",
+          "verify_server": "Verificar o certificado do servidor SIP"
+        },
+        "data_description": {
+          "verify_server": "Quando esta opção está ativada, o Home Assistant valida o certificado do servidor SIP com base no repositório de CA fidedignas. A BTicino utiliza uma cadeia de certificados privada em alguns sistemas, pelo que ativar esta opção pode impedir a ligação SIP. A autenticação por certificado de cliente permanece ativa mesmo quando esta verificação está desativada."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Voltar a ligar o BTDoor Security+",
+        "description": "A cloud BTicino rejeitou as credenciais guardadas. Introduza-as novamente.",
+        "data": {
+          "email": "E-mail MyHomeWeb",
+          "password": "Palavra-passe MyHomeWeb"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect_cloud": "Não foi possível ligar ao MyHomeWeb.",
+      "invalid_cloud_auth": "E-mail ou palavra-passe MyHomeWeb incorretos. Verifique as credenciais utilizadas na aplicação BTicino Door Entry.",
+      "cloud_error": "A cloud BTicino devolveu uma resposta inesperada.",
+      "no_gateways": "Não foi encontrado nenhum gateway Door Entry compatível.",
+      "cannot_connect": "Não foi possível ligar ao servidor SIP BTicino.",
+      "invalid_auth": "As credenciais ou o certificado SIP aprovisionados foram rejeitados.",
+      "provisioning_error": "Não foi possível aprovisionar ou validar o dispositivo SIP BTicino.",
+      "unknown": "Erro inesperado. Consulte o registo do Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Este gateway já está configurado.",
+      "wrong_gateway": "A conta selecionada não contém o gateway configurado."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "sip_registered": {
+        "name": "SIP registado"
+      },
+      "ringing": {
+        "name": "Chamada recebida"
+      },
+      "media_ready": {
+        "name": "Multimédia pronto"
+      },
+      "last_call_missed": {
+        "name": "Última chamada perdida"
+      },
+      "runtime_healthy": {
+        "name": "Runtime em bom estado"
+      },
+      "cloud_connected": {
+        "name": "Cloud ligada"
+      },
+      "dialog_call_active": {
+        "name": "Chamada ativa"
+      }
+    },
+    "sensor": {
+      "last_sip_status": {
+        "name": "Último estado SIP"
+      },
+      "last_gate_open": {
+        "name": "Última abertura do portão"
+      },
+      "last_event": {
+        "name": "Último evento"
+      },
+      "last_caller": {
+        "name": "Autor da última chamada"
+      },
+      "last_message": {
+        "name": "Conteúdo do último SIP MESSAGE recebido"
+      },
+      "call_state": {
+        "name": "Estado da chamada"
+      },
+      "last_call_duration": {
+        "name": "Duração da última chamada"
+      },
+      "call_count": {
+        "name": "Número de chamadas recebidas"
+      },
+      "last_call_started": {
+        "name": "Início da última chamada"
+      },
+      "last_call_ended": {
+        "name": "Fim da última chamada"
+      },
+      "missed_call_count": {
+        "name": "Número de chamadas perdidas"
+      },
+      "message_count": {
+        "name": "Pedidos SIP MESSAGE recebidos"
+      },
+      "last_message_time": {
+        "name": "Hora do último SIP MESSAGE recebido"
+      },
+      "last_event_time": {
+        "name": "Hora do último evento"
+      },
+      "reconnect_count": {
+        "name": "Religações SIP efetivas"
+      },
+      "last_error": {
+        "name": "Último erro SIP"
+      },
+      "connection_uptime": {
+        "name": "Tempo de atividade da ligação SIP"
+      },
+      "last_command_duration": {
+        "name": "Duração do último comando"
+      },
+      "last_command_time": {
+        "name": "Hora do último comando"
+      },
+      "connection_quality": {
+        "name": "Qualidade da ligação SIP"
+      },
+      "dialog_state": {
+        "name": "Estado do diálogo SIP"
+      },
+      "last_sip_method": {
+        "name": "Último método SIP"
+      },
+      "last_sdp_offer": {
+        "name": "Última oferta SDP"
+      },
+      "sdp_summary": {
+        "name": "Resumo multimédia SDP"
+      },
+      "audio_offer": {
+        "name": "Oferta RTP de áudio"
+      },
+      "video_offer": {
+        "name": "Oferta RTP de vídeo"
+      },
+      "last_developer_test": {
+        "name": "Último teste de programador"
+      },
+      "last_support_report": {
+        "name": "Último relatório de suporte"
+      },
+      "media_preparation": {
+        "name": "Preparação multimédia"
+      },
+      "selected_audio_codec": {
+        "name": "Codec de áudio selecionado"
+      },
+      "selected_video_codec": {
+        "name": "Codec de vídeo selecionado"
+      },
+      "srtp_suite": {
+        "name": "Suite SRTP"
+      },
+      "last_call_summary": {
+        "name": "Resumo da última chamada"
+      },
+      "last_media_close_reason": {
+        "name": "Motivo do último fecho multimédia"
+      },
+      "runtime_health": {
+        "name": "Estado de saúde do runtime"
+      },
+      "runtime_score": {
+        "name": "Pontuação do runtime"
+      },
+      "retained_media_sessions": {
+        "name": "Sessões multimédia retidas"
+      },
+      "cloud_state": {
+        "name": "Estado da cloud"
+      },
+      "cloud_endpoint": {
+        "name": "Endpoint da cloud"
+      },
+      "cloud_last_error": {
+        "name": "Último erro da cloud"
+      },
+      "dialog_call_id": {
+        "name": "ID de chamada do diálogo"
+      },
+      "operations_summary": {
+        "name": "Resumo das operações"
+      },
+      "call_journal_last_call": {
+        "name": "Última chamada do histórico"
+      },
+      "call_journal_count": {
+        "name": "Número de chamadas do histórico"
+      },
+      "call_journal_missed_count": {
+        "name": "Chamadas perdidas do histórico"
+      },
+      "call_journal_average_duration": {
+        "name": "Duração média das chamadas do histórico"
+      },
+      "call_journal_answered_today": {
+        "name": "Chamadas atendidas hoje no histórico"
+      },
+      "call_journal_missed_today": {
+        "name": "Chamadas perdidas hoje no histórico"
+      },
+      "developer_runtime_inspector": {
+        "name": "Inspetor de runtime do programador"
+      },
+      "developer_event_monitor": {
+        "name": "Monitor de eventos do programador"
+      },
+      "developer_event_metrics": {
+        "name": "Métricas de eventos do programador"
+      }
+    },
+    "event": {
+      "door_entry_event": {
+        "name": "Eventos Door Entry"
+      }
+    },
+    "button": {
+      "run_developer_test": {
+        "name": "Executar teste de programador"
+      },
+      "generate_support_report": {
+        "name": "Gerar relatório de suporte"
+      },
+      "clean_debug_environment": {
+        "name": "Limpar ambiente de depuração"
+      },
+      "open_gate": {
+        "name": "Portão"
+      }
+    },
+    "cover": {
+      "gate": {
+        "name": "Portão"
+      }
+    },
+    "switch": {
+      "open_gate_voice_bridge": {
+        "name": "Abrir portão - assistentes de voz"
+      }
+    }
+  },
+  "services": {
+    "open_gate": {
+      "name": "Abrir portão",
+      "description": "Abre o portão BTicino através de SIP."
+    },
+    "reset_statistics": {
+      "name": "Repor estatísticas",
+      "description": "Repõe os contadores guardados de chamadas e eventos SIP."
+    },
+    "test_connection": {
+      "name": "Testar ligação",
+      "description": "Valida o TLS e o registo SIP sem abrir o portão."
+    },
+    "reject_call": {
+      "name": "Rejeitar chamada",
+      "description": "Rejeita com SIP 486 Busy Here a chamada BTicino que está a tocar."
+    },
+    "developer_test": {
+      "name": "Teste de programador",
+      "description": "Executa diagnósticos avançados sem abrir o portão."
+    },
+    "generate_support_report": {
+      "name": "Gerar relatório de suporte",
+      "description": "Cria um relatório Markdown e um pacote ZIP, com os dados sensíveis ocultados, para o suporte técnico."
+    },
+    "export_debug_bundle": {
+      "name": "Exportar pacote de depuração",
+      "description": "Exporta o mesmo pacote de suporte, com os dados sensíveis ocultados, para fluxos de trabalho de programadores."
+    },
+    "clean_debug_environment": {
+      "name": "Limpar ambiente de depuração",
+      "description": "Elimina os registos e os relatórios de suporte, preservando a configuração e os certificados."
+    }
+  },
+  "issues": {
+    "missing_certificate": {
+      "title": "Certificado BTicino em falta",
+      "description": "O certificado ou a chave privada de {entry_title} está em falta. Abra Reconfigurar e conclua o aprovisionamento MyHomeWeb."
+    },
+    "assist_sentences_restart_required": {
+      "title": "Reinício necessário para as frases Assist do BTDoor",
+      "description": "O BTDoor Security+ instalou ou atualizou as suas frases Assist locais. Reinicie o Home Assistant uma vez para que o Conversation carregue os novos ficheiros de frases."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Interface e módulos de diagnóstico",
+        "description": "Personalize os módulos de monitorização visíveis no Home Assistant. Ocultar um módulo remove o respetivo dispositivo e entidades da interface sem afetar o funcionamento interno da integração. O Diagnóstico avançado só é apresentado quando a respetiva opção de visibilidade e o Modo de programador estão ambos ativados.",
+        "data": {
+          "show_cloud_status": "Mostrar Estado da cloud",
+          "show_sip_monitor": "Mostrar Monitor SIP",
+          "show_call_monitor": "Mostrar Gestor de chamadas",
+          "show_media_monitor": "Mostrar Monitor multimédia",
+          "show_advanced_diagnostics": "Mostrar Diagnóstico avançado",
+          "developer_mode": "Ativar Modo de programador",
+          "debug_mode": "Modo de depuração de suporte",
+          "quick_voice_gate": "Ativar comando de voz rápido para assistentes"
+        },
+        "data_description": {
+          "show_cloud_status": "Mostra as entidades de conectividade à cloud, sincronização do gateway e autenticação.",
+          "show_sip_monitor": "Mostra as entidades de registo SIP, estado da linha e comunicação.",
+          "show_call_monitor": "Mostra o estado da chamada, o histórico de chamadas, as estatísticas e o resumo da última chamada.",
+          "show_media_monitor": "Mostra o estado da sessão multimédia, os codecs negociados e as informações RTP/SRTP.",
+          "show_advanced_diagnostics": "Permite apresentar o dispositivo Diagnóstico avançado e as respetivas entidades de resolução de problemas. O Modo de programador também tem de estar ativado.",
+          "developer_mode": "Ativa ferramentas avançadas de programador, como o Monitor de eventos, o Inspetor de runtime, métricas de saúde, controlos de autoteste e relatórios de suporte.",
+          "debug_mode": "Mantenha desativado durante a utilização normal. Ative Suporte ou Depuração profunda apenas enquanto reproduz um problema e, em seguida, transfira os diagnósticos da integração.",
+          "quick_voice_gate": "Cria um dispositivo interruptor momentâneo visível na aplicação Alexa e no Google Assistant. Ligá-lo abre o portão imediatamente e o controlo volta a desligado."
+        }
+      },
+      "confirm_quick_voice": {
+        "title": "Confirmar comando de voz rápido",
+        "description": "Ativar esta funcionalidade pode permitir que um assistente de voz abra o portão sem exigir um código. Qualquer pessoa capaz de comandar um dispositivo autorizado poderá abrir o portão. Ative-a apenas em ambientes controlados e se aceitar este risco."
+      }
+    },
+    "error": {
+      "advanced_diagnostics_requires_developer_mode": "O Diagnóstico avançado requer que o Modo de programador esteja ativado."
+    }
+  },
+  "selector": {
+    "debug_mode": {
+      "options": {
+        "off": "Desativado",
+        "support": "Suporte",
+        "deep": "Depuração profunda"
+      }
+    }
+  },
+  "exceptions": {
+    "no_matching_config": {
+      "message": "Não foi encontrada nenhuma configuração BTDoor Security+ carregada correspondente."
+    },
+    "multiple_gates": {
+      "message": "Estão configurados vários portões BTDoor. Especifique um ID de entrada ou de entidade."
+    },
+    "sip_connection_test_failed": {
+      "message": "O teste de ligação SIP BTicino falhou: {error}"
+    },
+    "call_rejection_failed": {
+      "message": "Não foi possível rejeitar a chamada BTicino: {error}"
+    },
+    "developer_mode_disabled": {
+      "message": "A operação de programador não está disponível: {error}"
+    },
+    "gate_open_failed": {
+      "message": "Não foi possível abrir o portão BTicino: {error}"
+    }
+  }
+}

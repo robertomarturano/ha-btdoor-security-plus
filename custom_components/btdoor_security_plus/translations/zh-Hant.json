@@ -1,0 +1,382 @@
+{
+  "title": "BTDoor Security+",
+  "config": {
+    "step": {
+      "user": {
+        "title": "連線至 BTDoor Security+",
+        "description": "請輸入與官方 Door Entry App 相同的 MyHomeWeb 登入資訊。SIP 認證資訊與用戶端憑證會自動佈建。",
+        "data": {
+          "email": "MyHomeWeb 電子郵件",
+          "password": "MyHomeWeb 密碼",
+          "device_name": "已註冊的裝置名稱（DeviceName）",
+          "server": "SIP 伺服器",
+          "verify_server": "驗證 SIP 伺服器憑證"
+        },
+        "data_description": {
+          "device_name": "此 Home Assistant SIP 用戶端在 BTicino 雲端註冊的名稱。",
+          "verify_server": "啟用後，Home Assistant 會依據受信任的 CA 存放區驗證 SIP 伺服器憑證。BTicino 在部分系統上使用私有憑證鏈，因此啟用此選項可能導致 SIP 無法連線。即使停用此項檢查，用戶端憑證身分驗證仍會維持啟用。"
+        }
+      },
+      "select_gateway": {
+        "title": "選擇 Door Entry 閘道器",
+        "description": "選擇要連線的 BTicino 住宅系統/閘道器。",
+        "data": {
+          "gateway_id": "閘道器"
+        }
+      },
+      "reconfigure": {
+        "title": "重新設定 BTDoor Security+",
+        "description": "更新 MyHomeWeb 登入資訊、DeviceName 與 SIP 連線設定。SIP 憑證將重新佈建。",
+        "data": {
+          "email": "MyHomeWeb 電子郵件",
+          "password": "MyHomeWeb 密碼",
+          "device_name": "已註冊的裝置名稱（DeviceName）",
+          "server": "SIP 伺服器",
+          "verify_server": "驗證 SIP 伺服器憑證"
+        },
+        "data_description": {
+          "verify_server": "啟用後，Home Assistant 會依據受信任的 CA 存放區驗證 SIP 伺服器憑證。BTicino 在部分系統上使用私有憑證鏈，因此啟用此選項可能導致 SIP 無法連線。即使停用此項檢查，用戶端憑證身分驗證仍會維持啟用。"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新連線至 BTDoor Security+",
+        "description": "BTicino 雲端拒絕了已儲存的登入資訊。請重新輸入。",
+        "data": {
+          "email": "MyHomeWeb 電子郵件",
+          "password": "MyHomeWeb 密碼"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect_cloud": "無法連線至 MyHomeWeb。",
+      "invalid_cloud_auth": "MyHomeWeb 電子郵件或密碼不正確。請檢查 BTicino Door Entry App 所使用的登入資訊。",
+      "cloud_error": "BTicino 雲端傳回未預期的回應。",
+      "no_gateways": "找不到相容的 Door Entry 閘道器。",
+      "cannot_connect": "無法連線至 BTicino SIP 伺服器。",
+      "invalid_auth": "佈建的 SIP 認證資訊或憑證遭到拒絕。",
+      "provisioning_error": "無法佈建或驗證 BTicino SIP 裝置。",
+      "unknown": "未預期的錯誤。請檢視 Home Assistant 日誌。"
+    },
+    "abort": {
+      "already_configured": "此閘道器已設定完成。",
+      "wrong_gateway": "所選帳號中沒有已設定的閘道器。"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "sip_registered": {
+        "name": "SIP 已註冊"
+      },
+      "ringing": {
+        "name": "來電"
+      },
+      "media_ready": {
+        "name": "媒體就緒"
+      },
+      "last_call_missed": {
+        "name": "上次來電未接"
+      },
+      "runtime_healthy": {
+        "name": "執行環境正常"
+      },
+      "cloud_connected": {
+        "name": "雲端已連線"
+      },
+      "dialog_call_active": {
+        "name": "通話中"
+      }
+    },
+    "sensor": {
+      "last_sip_status": {
+        "name": "上次 SIP 狀態"
+      },
+      "last_gate_open": {
+        "name": "上次大門開啟時間"
+      },
+      "last_event": {
+        "name": "上次事件"
+      },
+      "last_caller": {
+        "name": "上次來電者"
+      },
+      "last_message": {
+        "name": "上次收到的 SIP MESSAGE 內容"
+      },
+      "call_state": {
+        "name": "通話狀態"
+      },
+      "last_call_duration": {
+        "name": "上次通話時間長度"
+      },
+      "call_count": {
+        "name": "來電次數"
+      },
+      "last_call_started": {
+        "name": "上次通話開始時間"
+      },
+      "last_call_ended": {
+        "name": "上次通話結束時間"
+      },
+      "missed_call_count": {
+        "name": "未接來電次數"
+      },
+      "message_count": {
+        "name": "收到的 SIP MESSAGE 請求數"
+      },
+      "last_message_time": {
+        "name": "上次收到 SIP MESSAGE 的時間"
+      },
+      "last_event_time": {
+        "name": "上次事件時間"
+      },
+      "reconnect_count": {
+        "name": "實際 SIP 重新連線次數"
+      },
+      "last_error": {
+        "name": "上次 SIP 錯誤"
+      },
+      "connection_uptime": {
+        "name": "SIP 連線持續時間"
+      },
+      "last_command_duration": {
+        "name": "上次命令執行時間長度"
+      },
+      "last_command_time": {
+        "name": "上次命令時間"
+      },
+      "connection_quality": {
+        "name": "SIP 連線品質"
+      },
+      "dialog_state": {
+        "name": "SIP 對話狀態"
+      },
+      "last_sip_method": {
+        "name": "上次 SIP 方法"
+      },
+      "last_sdp_offer": {
+        "name": "上次 SDP 提議"
+      },
+      "sdp_summary": {
+        "name": "SDP 媒體摘要"
+      },
+      "audio_offer": {
+        "name": "音訊 RTP 提議"
+      },
+      "video_offer": {
+        "name": "視訊 RTP 提議"
+      },
+      "last_developer_test": {
+        "name": "上次開發者測試"
+      },
+      "last_support_report": {
+        "name": "上次技術支援報告"
+      },
+      "media_preparation": {
+        "name": "媒體準備"
+      },
+      "selected_audio_codec": {
+        "name": "所選音訊編解碼器"
+      },
+      "selected_video_codec": {
+        "name": "所選視訊編解碼器"
+      },
+      "srtp_suite": {
+        "name": "SRTP 套件"
+      },
+      "last_call_summary": {
+        "name": "上次通話摘要"
+      },
+      "last_media_close_reason": {
+        "name": "上次媒體關閉原因"
+      },
+      "runtime_health": {
+        "name": "執行環境健康狀態"
+      },
+      "runtime_score": {
+        "name": "執行環境評分"
+      },
+      "retained_media_sessions": {
+        "name": "保留的媒體工作階段"
+      },
+      "cloud_state": {
+        "name": "雲端狀態"
+      },
+      "cloud_endpoint": {
+        "name": "雲端端點"
+      },
+      "cloud_last_error": {
+        "name": "上次雲端錯誤"
+      },
+      "dialog_call_id": {
+        "name": "對話呼叫 ID"
+      },
+      "operations_summary": {
+        "name": "運作摘要"
+      },
+      "call_journal_last_call": {
+        "name": "通話紀錄中的上次通話"
+      },
+      "call_journal_count": {
+        "name": "通話紀錄通話數"
+      },
+      "call_journal_missed_count": {
+        "name": "通話紀錄未接來電數"
+      },
+      "call_journal_average_duration": {
+        "name": "通話紀錄平均通話時間"
+      },
+      "call_journal_answered_today": {
+        "name": "通話紀錄今日已接來電"
+      },
+      "call_journal_missed_today": {
+        "name": "通話紀錄今日未接來電"
+      },
+      "developer_runtime_inspector": {
+        "name": "開發者執行環境檢查器"
+      },
+      "developer_event_monitor": {
+        "name": "開發者事件監視器"
+      },
+      "developer_event_metrics": {
+        "name": "開發者事件指標"
+      }
+    },
+    "event": {
+      "door_entry_event": {
+        "name": "Door Entry 事件"
+      }
+    },
+    "button": {
+      "run_developer_test": {
+        "name": "執行開發者測試"
+      },
+      "generate_support_report": {
+        "name": "產生技術支援報告"
+      },
+      "clean_debug_environment": {
+        "name": "清理除錯環境"
+      },
+      "open_gate": {
+        "name": "大門"
+      }
+    },
+    "cover": {
+      "gate": {
+        "name": "大門"
+      }
+    },
+    "switch": {
+      "open_gate_voice_bridge": {
+        "name": "開啟大門 - 語音助理"
+      }
+    }
+  },
+  "services": {
+    "open_gate": {
+      "name": "開啟大門",
+      "description": "透過 SIP 開啟 BTicino 大門。"
+    },
+    "reset_statistics": {
+      "name": "重置統計資料",
+      "description": "重置已儲存的通話與 SIP 事件計數器。"
+    },
+    "test_connection": {
+      "name": "測試連線",
+      "description": "驗證 TLS 與 SIP 註冊，不會開啟大門。"
+    },
+    "reject_call": {
+      "name": "拒接來電",
+      "description": "以 SIP 486 Busy Here 拒接目前正在響鈴的 BTicino 來電。"
+    },
+    "developer_test": {
+      "name": "開發者測試",
+      "description": "執行進階診斷，不會開啟大門。"
+    },
+    "generate_support_report": {
+      "name": "產生技術支援報告",
+      "description": "建立已遮蔽敏感資料的 Markdown 報告與 ZIP 套件，供技術支援使用。"
+    },
+    "export_debug_bundle": {
+      "name": "匯出除錯套件",
+      "description": "匯出同一份已遮蔽敏感資料的技術支援套件，供開發者工作流程使用。"
+    },
+    "clean_debug_environment": {
+      "name": "清理除錯環境",
+      "description": "刪除日誌與技術支援報告，同時保留設定與憑證。"
+    }
+  },
+  "issues": {
+    "missing_certificate": {
+      "title": "缺少 BTicino 憑證",
+      "description": "缺少 {entry_title} 的憑證或私密金鑰。請開啟「重新設定」並完成 MyHomeWeb 佈建。"
+    },
+    "assist_sentences_restart_required": {
+      "title": "需要重新啟動以載入 BTDoor Assist 語句",
+      "description": "BTDoor Security+ 已安裝或更新其本機 Assist 語句。請重新啟動 Home Assistant 一次，讓 Conversation 載入新的語句檔案。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "介面與診斷模組",
+        "description": "自訂要在 Home Assistant 中顯示哪些監控模組。隱藏模組會從介面中移除其裝置與實體，但不影響整合的內部運作。僅當「進階診斷」的顯示選項與開發者模式皆已啟用時，才會顯示「進階診斷」。",
+        "data": {
+          "show_cloud_status": "顯示雲端狀態",
+          "show_sip_monitor": "顯示 SIP 監視器",
+          "show_call_monitor": "顯示通話管理員",
+          "show_media_monitor": "顯示多媒體監視器",
+          "show_advanced_diagnostics": "顯示進階診斷",
+          "developer_mode": "啟用開發者模式",
+          "debug_mode": "技術支援除錯模式",
+          "quick_voice_gate": "為語音助理啟用快速語音命令"
+        },
+        "data_description": {
+          "show_cloud_status": "顯示雲端連線、閘道器同步與身分驗證實體。",
+          "show_sip_monitor": "顯示 SIP 註冊、線路狀態與通訊實體。",
+          "show_call_monitor": "顯示通話狀態、通話歷史、統計資料與最近一次通話摘要。",
+          "show_media_monitor": "顯示媒體工作階段狀態、協商的編解碼器與 RTP/SRTP 資訊。",
+          "show_advanced_diagnostics": "允許顯示「進階診斷」裝置及其疑難排解實體。還必須啟用開發者模式。",
+          "developer_mode": "啟用進階開發者工具，例如事件監視器、執行環境檢查器、健康指標、自我測試控制項與技術支援報告。",
+          "debug_mode": "正常使用時請保持停用。僅在重現問題時啟用「技術支援」或「深度除錯」，然後下載整合診斷資料。",
+          "quick_voice_gate": "建立一個可在 Alexa App 與 Google Assistant 中看到的瞬時開關裝置。開啟該開關會立即開啟大門，隨後開關會恢復為關閉狀態。"
+        }
+      },
+      "confirm_quick_voice": {
+        "title": "確認快速語音命令",
+        "description": "啟用此功能後，語音助理可能不需要輸入代碼即可開啟大門。任何能夠控制已授權裝置的人都可能開啟大門。請僅在受控環境中，並且在您接受此風險的情況下啟用。"
+      }
+    },
+    "error": {
+      "advanced_diagnostics_requires_developer_mode": "進階診斷需要啟用開發者模式。"
+    }
+  },
+  "selector": {
+    "debug_mode": {
+      "options": {
+        "off": "已停用",
+        "support": "技術支援",
+        "deep": "深度除錯"
+      }
+    }
+  },
+  "exceptions": {
+    "no_matching_config": {
+      "message": "找不到相符且已載入的 BTDoor Security+ 設定。"
+    },
+    "multiple_gates": {
+      "message": "已設定多個 BTDoor 大門。請指定項目 ID 或實體 ID。"
+    },
+    "sip_connection_test_failed": {
+      "message": "BTicino SIP 連線測試失敗：{error}"
+    },
+    "call_rejection_failed": {
+      "message": "無法拒接 BTicino 來電：{error}"
+    },
+    "developer_mode_disabled": {
+      "message": "開發者操作無法使用：{error}"
+    },
+    "gate_open_failed": {
+      "message": "無法開啟 BTicino 大門：{error}"
+    }
+  }
+}

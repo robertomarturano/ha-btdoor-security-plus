@@ -1,0 +1,12 @@
+# Canonical Linux validation environment: Python line of the current Home Assistant release.
+# Tools and Home Assistant always resolve to the latest stable version (ADR-0092).
+# The exact versions of every run are recorded in its evidence.
+ruff
+mypy
+pytest
+pytest-asyncio
+pytest-cov
+types-PyYAML
+homeassistant
+# Runtime requirement pinned by the integration manifest.
+asn1crypto==1.5.1

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-23T14:14:02.254419+00:00",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "system": "Linux",
+  "release": "6.18.33.2-microsoft-standard-WSL2",
+  "machine": "x86_64",
+  "python": "3.14.11",
+  "processor_count": 22,
+  "home_assistant_runtime": false,
+  "scope": "repository-local"
+}

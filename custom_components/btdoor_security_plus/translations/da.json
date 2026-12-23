@@ -1,0 +1,382 @@
+{
+  "title": "BTDoor Security+",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forbind BTDoor Security+",
+        "description": "Indtast de samme MyHomeWeb-loginoplysninger, som bruges i den officielle Door Entry-app. SIP-loginoplysninger og klientcertifikater klargøres automatisk.",
+        "data": {
+          "email": "MyHomeWeb-e-mail",
+          "password": "MyHomeWeb-adgangskode",
+          "device_name": "Registreret enhedsnavn (DeviceName)",
+          "server": "SIP-server",
+          "verify_server": "Verificér SIP-serverens certifikat"
+        },
+        "data_description": {
+          "device_name": "Navn, der er registreret i BTicino-clouden for denne Home Assistant-SIP-klient.",
+          "verify_server": "Når indstillingen er aktiveret, validerer Home Assistant SIP-serverens certifikat mod lageret med betroede CA'er. BTicino bruger en privat certifikatkæde på nogle systemer, så aktivering af denne indstilling kan forhindre SIP-forbindelsen. Godkendelse med klientcertifikat forbliver aktiv, selv når denne kontrol er deaktiveret."
+        }
+      },
+      "select_gateway": {
+        "title": "Vælg Door Entry-gateway",
+        "description": "Vælg det BTicino-anlæg/den gateway, der skal forbindes.",
+        "data": {
+          "gateway_id": "Gateway"
+        }
+      },
+      "reconfigure": {
+        "title": "Genkonfigurer BTDoor Security+",
+        "description": "Opdater MyHomeWeb-loginoplysninger, DeviceName og indstillinger for SIP-forbindelsen. SIP-certifikatet klargøres igen.",
+        "data": {
+          "email": "MyHomeWeb-e-mail",
+          "password": "MyHomeWeb-adgangskode",
+          "device_name": "Registreret enhedsnavn (DeviceName)",
+          "server": "SIP-server",
+          "verify_server": "Verificér SIP-serverens certifikat"
+        },
+        "data_description": {
+          "verify_server": "Når indstillingen er aktiveret, validerer Home Assistant SIP-serverens certifikat mod lageret med betroede CA'er. BTicino bruger en privat certifikatkæde på nogle systemer, så aktivering af denne indstilling kan forhindre SIP-forbindelsen. Godkendelse med klientcertifikat forbliver aktiv, selv når denne kontrol er deaktiveret."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Forbind BTDoor Security+ igen",
+        "description": "BTicino-clouden afviste de gemte loginoplysninger. Indtast dem igen.",
+        "data": {
+          "email": "MyHomeWeb-e-mail",
+          "password": "MyHomeWeb-adgangskode"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect_cloud": "Kunne ikke oprette forbindelse til MyHomeWeb.",
+      "invalid_cloud_auth": "Forkert MyHomeWeb-e-mail eller -adgangskode. Kontrollér de loginoplysninger, der bruges i BTicino Door Entry-appen.",
+      "cloud_error": "BTicino-clouden returnerede et uventet svar.",
+      "no_gateways": "Der blev ikke fundet nogen kompatibel Door Entry-gateway.",
+      "cannot_connect": "Kunne ikke oprette forbindelse til BTicino-SIP-serveren.",
+      "invalid_auth": "De klargjorte SIP-loginoplysninger eller det klargjorte certifikat blev afvist.",
+      "provisioning_error": "Kunne ikke klargøre eller validere BTicino-SIP-enheden.",
+      "unknown": "Uventet fejl. Gennemgå Home Assistant-loggen."
+    },
+    "abort": {
+      "already_configured": "Denne gateway er allerede konfigureret.",
+      "wrong_gateway": "Den valgte konto indeholder ikke den konfigurerede gateway."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "sip_registered": {
+        "name": "SIP registreret"
+      },
+      "ringing": {
+        "name": "Indgående opkald"
+      },
+      "media_ready": {
+        "name": "Medier klar"
+      },
+      "last_call_missed": {
+        "name": "Seneste opkald ubesvaret"
+      },
+      "runtime_healthy": {
+        "name": "Runtime i orden"
+      },
+      "cloud_connected": {
+        "name": "Cloud forbundet"
+      },
+      "dialog_call_active": {
+        "name": "Opkald aktivt"
+      }
+    },
+    "sensor": {
+      "last_sip_status": {
+        "name": "Seneste SIP-status"
+      },
+      "last_gate_open": {
+        "name": "Seneste portåbning"
+      },
+      "last_event": {
+        "name": "Seneste hændelse"
+      },
+      "last_caller": {
+        "name": "Seneste opkalder"
+      },
+      "last_message": {
+        "name": "Indhold af seneste indgående SIP MESSAGE"
+      },
+      "call_state": {
+        "name": "Opkaldstilstand"
+      },
+      "last_call_duration": {
+        "name": "Varighed af seneste opkald"
+      },
+      "call_count": {
+        "name": "Antal modtagne opkald"
+      },
+      "last_call_started": {
+        "name": "Seneste opkald startet"
+      },
+      "last_call_ended": {
+        "name": "Seneste opkald afsluttet"
+      },
+      "missed_call_count": {
+        "name": "Antal ubesvarede opkald"
+      },
+      "message_count": {
+        "name": "Indgående SIP MESSAGE-anmodninger"
+      },
+      "last_message_time": {
+        "name": "Tidspunkt for seneste indgående SIP MESSAGE"
+      },
+      "last_event_time": {
+        "name": "Tidspunkt for seneste hændelse"
+      },
+      "reconnect_count": {
+        "name": "Faktiske SIP-genforbindelser"
+      },
+      "last_error": {
+        "name": "Seneste SIP-fejl"
+      },
+      "connection_uptime": {
+        "name": "Oppetid for SIP-forbindelse"
+      },
+      "last_command_duration": {
+        "name": "Varighed af seneste kommando"
+      },
+      "last_command_time": {
+        "name": "Tidspunkt for seneste kommando"
+      },
+      "connection_quality": {
+        "name": "SIP-forbindelseskvalitet"
+      },
+      "dialog_state": {
+        "name": "SIP-dialogtilstand"
+      },
+      "last_sip_method": {
+        "name": "Seneste SIP-metode"
+      },
+      "last_sdp_offer": {
+        "name": "Seneste SDP-tilbud"
+      },
+      "sdp_summary": {
+        "name": "SDP-medieoversigt"
+      },
+      "audio_offer": {
+        "name": "RTP-tilbud for lyd"
+      },
+      "video_offer": {
+        "name": "RTP-tilbud for video"
+      },
+      "last_developer_test": {
+        "name": "Seneste udviklertest"
+      },
+      "last_support_report": {
+        "name": "Seneste supportrapport"
+      },
+      "media_preparation": {
+        "name": "Medieforberedelse"
+      },
+      "selected_audio_codec": {
+        "name": "Valgt lydcodec"
+      },
+      "selected_video_codec": {
+        "name": "Valgt videocodec"
+      },
+      "srtp_suite": {
+        "name": "SRTP-suite"
+      },
+      "last_call_summary": {
+        "name": "Oversigt over seneste opkald"
+      },
+      "last_media_close_reason": {
+        "name": "Årsag til seneste medielukning"
+      },
+      "runtime_health": {
+        "name": "Runtime-tilstand"
+      },
+      "runtime_score": {
+        "name": "Runtime-score"
+      },
+      "retained_media_sessions": {
+        "name": "Bevarede mediesessioner"
+      },
+      "cloud_state": {
+        "name": "Cloudtilstand"
+      },
+      "cloud_endpoint": {
+        "name": "Cloudendepunkt"
+      },
+      "cloud_last_error": {
+        "name": "Seneste cloudfejl"
+      },
+      "dialog_call_id": {
+        "name": "Opkalds-id for dialog"
+      },
+      "operations_summary": {
+        "name": "Driftsoversigt"
+      },
+      "call_journal_last_call": {
+        "name": "Seneste opkald i opkaldsloggen"
+      },
+      "call_journal_count": {
+        "name": "Antal opkald i opkaldsloggen"
+      },
+      "call_journal_missed_count": {
+        "name": "Ubesvarede opkald i opkaldsloggen"
+      },
+      "call_journal_average_duration": {
+        "name": "Gennemsnitlig varighed i opkaldsloggen"
+      },
+      "call_journal_answered_today": {
+        "name": "Besvarede i dag i opkaldsloggen"
+      },
+      "call_journal_missed_today": {
+        "name": "Ubesvarede i dag i opkaldsloggen"
+      },
+      "developer_runtime_inspector": {
+        "name": "Runtime-inspektion for udviklere"
+      },
+      "developer_event_monitor": {
+        "name": "Hændelsesovervågning for udviklere"
+      },
+      "developer_event_metrics": {
+        "name": "Hændelsesmålinger for udviklere"
+      }
+    },
+    "event": {
+      "door_entry_event": {
+        "name": "Door Entry-hændelser"
+      }
+    },
+    "button": {
+      "run_developer_test": {
+        "name": "Kør udviklertest"
+      },
+      "generate_support_report": {
+        "name": "Generér supportrapport"
+      },
+      "clean_debug_environment": {
+        "name": "Ryd op i fejlfindingsmiljø"
+      },
+      "open_gate": {
+        "name": "Port"
+      }
+    },
+    "cover": {
+      "gate": {
+        "name": "Port"
+      }
+    },
+    "switch": {
+      "open_gate_voice_bridge": {
+        "name": "Åbn port - stemmeassistenter"
+      }
+    }
+  },
+  "services": {
+    "open_gate": {
+      "name": "Åbn port",
+      "description": "Åbn BTicino-porten via SIP."
+    },
+    "reset_statistics": {
+      "name": "Nulstil statistik",
+      "description": "Nulstil gemte tællere for opkald og SIP-hændelser."
+    },
+    "test_connection": {
+      "name": "Test forbindelse",
+      "description": "Validér TLS og SIP-registrering uden at åbne porten."
+    },
+    "reject_call": {
+      "name": "Afvis opkald",
+      "description": "Afvis det BTicino-opkald, der ringer i øjeblikket, med SIP 486 Busy Here."
+    },
+    "developer_test": {
+      "name": "Udviklertest",
+      "description": "Kør avanceret diagnostik uden at åbne porten."
+    },
+    "generate_support_report": {
+      "name": "Generér supportrapport",
+      "description": "Opret en Markdown-rapport og en ZIP-pakke med maskerede følsomme data til teknisk support."
+    },
+    "export_debug_bundle": {
+      "name": "Eksportér fejlfindingspakke",
+      "description": "Eksportér den samme supportpakke med maskerede følsomme data til udviklerarbejdsgange."
+    },
+    "clean_debug_environment": {
+      "name": "Ryd op i fejlfindingsmiljø",
+      "description": "Slet logfiler og supportrapporter, men bevar konfiguration og certifikater."
+    }
+  },
+  "issues": {
+    "missing_certificate": {
+      "title": "BTicino-certifikat mangler",
+      "description": "Certifikatet eller den private nøgle til {entry_title} mangler. Åbn Genkonfigurer, og fuldfør MyHomeWeb-klargøringen."
+    },
+    "assist_sentences_restart_required": {
+      "title": "Genstart påkrævet for BTDoor Assist-sætninger",
+      "description": "BTDoor Security+ har installeret eller opdateret sine lokale Assist-sætninger. Genstart Home Assistant én gang, så Conversation indlæser de nye sætningsfiler."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Brugerflade og diagnostikmoduler",
+        "description": "Tilpas, hvilke overvågningsmoduler der er synlige i Home Assistant. Når et modul skjules, fjernes dets enhed og entiteter fra brugerfladen, uden at det påvirker integrationens interne funktion. Avanceret diagnostik vises kun, når både dens visningsindstilling og udviklertilstand er aktiveret.",
+        "data": {
+          "show_cloud_status": "Vis cloudstatus",
+          "show_sip_monitor": "Vis SIP-overvågning",
+          "show_call_monitor": "Vis opkaldshåndtering",
+          "show_media_monitor": "Vis multimedieovervågning",
+          "show_advanced_diagnostics": "Vis avanceret diagnostik",
+          "developer_mode": "Aktivér udviklertilstand",
+          "debug_mode": "Fejlfindingstilstand til support",
+          "quick_voice_gate": "Aktivér hurtig stemmekommando til assistenter"
+        },
+        "data_description": {
+          "show_cloud_status": "Viser entiteter for cloudforbindelse, gatewaysynkronisering og godkendelse.",
+          "show_sip_monitor": "Viser entiteter for SIP-registrering, linjestatus og kommunikation.",
+          "show_call_monitor": "Viser opkaldstilstand, opkaldshistorik, statistik og oversigten over det seneste opkald.",
+          "show_media_monitor": "Viser mediesessionens tilstand, forhandlede codecs og RTP/SRTP-oplysninger.",
+          "show_advanced_diagnostics": "Gør det muligt at vise enheden Avanceret diagnostik og dens fejlfindingsentiteter. Udviklertilstand skal også være aktiveret.",
+          "developer_mode": "Aktiverer avancerede udviklerværktøjer såsom hændelsesovervågning, runtime-inspektion, tilstandsmålinger, selvtestfunktioner og supportrapporter.",
+          "debug_mode": "Hold deaktiveret ved normal brug. Aktivér Support eller Dyb fejlfinding, kun mens et problem genskabes, og download derefter integrationens diagnostik.",
+          "quick_voice_gate": "Opretter en impulskontakt som enhed, der er synlig i Alexa-appen og Google Assistant. Når den tændes, åbnes porten øjeblikkeligt, og kontakten vender tilbage til slukket."
+        }
+      },
+      "confirm_quick_voice": {
+        "title": "Bekræft hurtig stemmekommando",
+        "description": "Aktivering af denne funktion kan give en stemmeassistent mulighed for at åbne porten uden at kræve en kode. Alle, der kan give kommandoer til en autoriseret enhed, vil kunne åbne porten. Aktivér den kun i kontrollerede miljøer, og hvis du accepterer denne risiko."
+      }
+    },
+    "error": {
+      "advanced_diagnostics_requires_developer_mode": "Avanceret diagnostik kræver, at udviklertilstand er aktiveret."
+    }
+  },
+  "selector": {
+    "debug_mode": {
+      "options": {
+        "off": "Deaktiveret",
+        "support": "Support",
+        "deep": "Dyb fejlfinding"
+      }
+    }
+  },
+  "exceptions": {
+    "no_matching_config": {
+      "message": "Der blev ikke fundet nogen matchende indlæst BTDoor Security+-konfiguration."
+    },
+    "multiple_gates": {
+      "message": "Flere BTDoor-porte er konfigureret. Angiv et post-id eller entitets-id."
+    },
+    "sip_connection_test_failed": {
+      "message": "Testen af BTicino-SIP-forbindelsen mislykkedes: {error}"
+    },
+    "call_rejection_failed": {
+      "message": "BTicino-opkaldet kunne ikke afvises: {error}"
+    },
+    "developer_mode_disabled": {
+      "message": "Udviklerhandlingen er ikke tilgængelig: {error}"
+    },
+    "gate_open_failed": {
+      "message": "BTicino-porten kunne ikke åbnes: {error}"
+    }
+  }
+}

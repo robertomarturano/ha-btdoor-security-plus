@@ -1,0 +1,382 @@
+{
+  "title": "BTDoor Security+",
+  "config": {
+    "step": {
+      "user": {
+        "title": "连接 BTDoor Security+",
+        "description": "请输入与官方 Door Entry 应用相同的 MyHomeWeb 凭据。SIP 凭据和客户端证书将自动预配。",
+        "data": {
+          "email": "MyHomeWeb 电子邮箱",
+          "password": "MyHomeWeb 密码",
+          "device_name": "已注册的设备名称 (DeviceName)",
+          "server": "SIP 服务器",
+          "verify_server": "验证 SIP 服务器证书"
+        },
+        "data_description": {
+          "device_name": "此 Home Assistant SIP 客户端在 BTicino 云端注册的名称。",
+          "verify_server": "启用后，Home Assistant 将根据受信任的 CA 存储验证 SIP 服务器证书。BTicino 在部分系统上使用私有证书链，因此启用此选项可能会导致 SIP 无法连接。即使禁用此项检查，客户端证书身份验证仍保持启用。"
+        }
+      },
+      "select_gateway": {
+        "title": "选择 Door Entry 网关",
+        "description": "选择要连接的 BTicino 住宅系统/网关。",
+        "data": {
+          "gateway_id": "网关"
+        }
+      },
+      "reconfigure": {
+        "title": "重新配置 BTDoor Security+",
+        "description": "更新 MyHomeWeb 凭据、DeviceName 和 SIP 连接设置。SIP 证书将重新预配。",
+        "data": {
+          "email": "MyHomeWeb 电子邮箱",
+          "password": "MyHomeWeb 密码",
+          "device_name": "已注册的设备名称 (DeviceName)",
+          "server": "SIP 服务器",
+          "verify_server": "验证 SIP 服务器证书"
+        },
+        "data_description": {
+          "verify_server": "启用后，Home Assistant 将根据受信任的 CA 存储验证 SIP 服务器证书。BTicino 在部分系统上使用私有证书链，因此启用此选项可能会导致 SIP 无法连接。即使禁用此项检查，客户端证书身份验证仍保持启用。"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新连接 BTDoor Security+",
+        "description": "BTicino 云端拒绝了已保存的凭据。请重新输入。",
+        "data": {
+          "email": "MyHomeWeb 电子邮箱",
+          "password": "MyHomeWeb 密码"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect_cloud": "无法连接到 MyHomeWeb。",
+      "invalid_cloud_auth": "MyHomeWeb 电子邮箱或密码不正确。请检查 BTicino Door Entry 应用中使用的凭据。",
+      "cloud_error": "BTicino 云端返回了意外响应。",
+      "no_gateways": "未找到兼容的 Door Entry 网关。",
+      "cannot_connect": "无法连接到 BTicino SIP 服务器。",
+      "invalid_auth": "预配的 SIP 凭据或证书被拒绝。",
+      "provisioning_error": "无法预配或验证 BTicino SIP 设备。",
+      "unknown": "意外错误。请查看 Home Assistant 日志。"
+    },
+    "abort": {
+      "already_configured": "此网关已配置。",
+      "wrong_gateway": "所选账户中不包含已配置的网关。"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "sip_registered": {
+        "name": "SIP 已注册"
+      },
+      "ringing": {
+        "name": "来电"
+      },
+      "media_ready": {
+        "name": "媒体就绪"
+      },
+      "last_call_missed": {
+        "name": "上次来电未接"
+      },
+      "runtime_healthy": {
+        "name": "运行时正常"
+      },
+      "cloud_connected": {
+        "name": "云端已连接"
+      },
+      "dialog_call_active": {
+        "name": "通话中"
+      }
+    },
+    "sensor": {
+      "last_sip_status": {
+        "name": "上次 SIP 状态"
+      },
+      "last_gate_open": {
+        "name": "上次大门开启时间"
+      },
+      "last_event": {
+        "name": "上次事件"
+      },
+      "last_caller": {
+        "name": "上次来电者"
+      },
+      "last_message": {
+        "name": "上次收到的 SIP MESSAGE 内容"
+      },
+      "call_state": {
+        "name": "通话状态"
+      },
+      "last_call_duration": {
+        "name": "上次通话时长"
+      },
+      "call_count": {
+        "name": "来电次数"
+      },
+      "last_call_started": {
+        "name": "上次通话开始时间"
+      },
+      "last_call_ended": {
+        "name": "上次通话结束时间"
+      },
+      "missed_call_count": {
+        "name": "未接来电次数"
+      },
+      "message_count": {
+        "name": "收到的 SIP MESSAGE 请求数"
+      },
+      "last_message_time": {
+        "name": "上次收到 SIP MESSAGE 的时间"
+      },
+      "last_event_time": {
+        "name": "上次事件时间"
+      },
+      "reconnect_count": {
+        "name": "实际 SIP 重连次数"
+      },
+      "last_error": {
+        "name": "上次 SIP 错误"
+      },
+      "connection_uptime": {
+        "name": "SIP 连接持续时间"
+      },
+      "last_command_duration": {
+        "name": "上次命令耗时"
+      },
+      "last_command_time": {
+        "name": "上次命令时间"
+      },
+      "connection_quality": {
+        "name": "SIP 连接质量"
+      },
+      "dialog_state": {
+        "name": "SIP 对话状态"
+      },
+      "last_sip_method": {
+        "name": "上次 SIP 方法"
+      },
+      "last_sdp_offer": {
+        "name": "上次 SDP 提议"
+      },
+      "sdp_summary": {
+        "name": "SDP 媒体摘要"
+      },
+      "audio_offer": {
+        "name": "音频 RTP 提议"
+      },
+      "video_offer": {
+        "name": "视频 RTP 提议"
+      },
+      "last_developer_test": {
+        "name": "上次开发者测试"
+      },
+      "last_support_report": {
+        "name": "上次技术支持报告"
+      },
+      "media_preparation": {
+        "name": "媒体准备"
+      },
+      "selected_audio_codec": {
+        "name": "所选音频编解码器"
+      },
+      "selected_video_codec": {
+        "name": "所选视频编解码器"
+      },
+      "srtp_suite": {
+        "name": "SRTP 套件"
+      },
+      "last_call_summary": {
+        "name": "上次通话摘要"
+      },
+      "last_media_close_reason": {
+        "name": "上次媒体关闭原因"
+      },
+      "runtime_health": {
+        "name": "运行时健康状况"
+      },
+      "runtime_score": {
+        "name": "运行时评分"
+      },
+      "retained_media_sessions": {
+        "name": "保留的媒体会话"
+      },
+      "cloud_state": {
+        "name": "云端状态"
+      },
+      "cloud_endpoint": {
+        "name": "云端端点"
+      },
+      "cloud_last_error": {
+        "name": "上次云端错误"
+      },
+      "dialog_call_id": {
+        "name": "对话呼叫 ID"
+      },
+      "operations_summary": {
+        "name": "运行摘要"
+      },
+      "call_journal_last_call": {
+        "name": "通话记录中的上次通话"
+      },
+      "call_journal_count": {
+        "name": "通话记录通话数"
+      },
+      "call_journal_missed_count": {
+        "name": "通话记录未接来电数"
+      },
+      "call_journal_average_duration": {
+        "name": "通话记录平均通话时长"
+      },
+      "call_journal_answered_today": {
+        "name": "通话记录今日已接来电"
+      },
+      "call_journal_missed_today": {
+        "name": "通话记录今日未接来电"
+      },
+      "developer_runtime_inspector": {
+        "name": "开发者运行时检查器"
+      },
+      "developer_event_monitor": {
+        "name": "开发者事件监视器"
+      },
+      "developer_event_metrics": {
+        "name": "开发者事件指标"
+      }
+    },
+    "event": {
+      "door_entry_event": {
+        "name": "Door Entry 事件"
+      }
+    },
+    "button": {
+      "run_developer_test": {
+        "name": "运行开发者测试"
+      },
+      "generate_support_report": {
+        "name": "生成技术支持报告"
+      },
+      "clean_debug_environment": {
+        "name": "清理调试环境"
+      },
+      "open_gate": {
+        "name": "大门"
+      }
+    },
+    "cover": {
+      "gate": {
+        "name": "大门"
+      }
+    },
+    "switch": {
+      "open_gate_voice_bridge": {
+        "name": "打开大门 - 语音助手"
+      }
+    }
+  },
+  "services": {
+    "open_gate": {
+      "name": "打开大门",
+      "description": "通过 SIP 打开 BTicino 大门。"
+    },
+    "reset_statistics": {
+      "name": "重置统计数据",
+      "description": "重置已存储的通话和 SIP 事件计数器。"
+    },
+    "test_connection": {
+      "name": "测试连接",
+      "description": "验证 TLS 和 SIP 注册，不会打开大门。"
+    },
+    "reject_call": {
+      "name": "拒接来电",
+      "description": "以 SIP 486 Busy Here 拒接当前正在响铃的 BTicino 来电。"
+    },
+    "developer_test": {
+      "name": "开发者测试",
+      "description": "运行高级诊断，不会打开大门。"
+    },
+    "generate_support_report": {
+      "name": "生成技术支持报告",
+      "description": "创建已脱敏的 Markdown 报告和 ZIP 包，供技术支持使用。"
+    },
+    "export_debug_bundle": {
+      "name": "导出调试包",
+      "description": "导出同一份已脱敏的技术支持包，供开发者工作流程使用。"
+    },
+    "clean_debug_environment": {
+      "name": "清理调试环境",
+      "description": "删除日志和技术支持报告，同时保留配置和证书。"
+    }
+  },
+  "issues": {
+    "missing_certificate": {
+      "title": "缺少 BTicino 证书",
+      "description": "缺少 {entry_title} 的证书或私钥。请打开“重新配置”并完成 MyHomeWeb 预配。"
+    },
+    "assist_sentences_restart_required": {
+      "title": "需要重启以加载 BTDoor Assist 语句",
+      "description": "BTDoor Security+ 已安装或更新其本地 Assist 语句。请重启一次 Home Assistant，以便 Conversation 加载新的语句文件。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "界面和诊断模块",
+        "description": "自定义在 Home Assistant 中显示哪些监视模块。隐藏模块会从界面中移除其设备和实体，但不影响集成的内部运行。仅当“高级诊断”的显示选项和开发者模式均已启用时，才会显示“高级诊断”。",
+        "data": {
+          "show_cloud_status": "显示云端状态",
+          "show_sip_monitor": "显示 SIP 监视器",
+          "show_call_monitor": "显示通话管理器",
+          "show_media_monitor": "显示多媒体监视器",
+          "show_advanced_diagnostics": "显示高级诊断",
+          "developer_mode": "启用开发者模式",
+          "debug_mode": "技术支持调试模式",
+          "quick_voice_gate": "为语音助手启用快速语音命令"
+        },
+        "data_description": {
+          "show_cloud_status": "显示云端连接、网关同步和身份验证实体。",
+          "show_sip_monitor": "显示 SIP 注册、线路状态和通信实体。",
+          "show_call_monitor": "显示通话状态、通话历史、统计数据和最近一次通话摘要。",
+          "show_media_monitor": "显示媒体会话状态、协商的编解码器和 RTP/SRTP 信息。",
+          "show_advanced_diagnostics": "允许显示“高级诊断”设备及其故障排查实体。还必须启用开发者模式。",
+          "developer_mode": "启用高级开发者工具，例如事件监视器、运行时检查器、健康指标、自检控件和技术支持报告。",
+          "debug_mode": "正常使用时请保持禁用。仅在重现问题时启用“技术支持”或“深度调试”，然后下载集成诊断信息。",
+          "quick_voice_gate": "创建一个在 Alexa 应用和 Google Assistant 中可见的瞬时开关设备。打开该开关会立即打开大门，随后开关恢复为关闭状态。"
+        }
+      },
+      "confirm_quick_voice": {
+        "title": "确认快速语音命令",
+        "description": "启用此功能后，语音助手可能无需输入代码即可打开大门。任何能够控制已授权设备的人都可能打开大门。请仅在受控环境中，并且在您接受此风险的情况下启用。"
+      }
+    },
+    "error": {
+      "advanced_diagnostics_requires_developer_mode": "高级诊断需要启用开发者模式。"
+    }
+  },
+  "selector": {
+    "debug_mode": {
+      "options": {
+        "off": "已禁用",
+        "support": "技术支持",
+        "deep": "深度调试"
+      }
+    }
+  },
+  "exceptions": {
+    "no_matching_config": {
+      "message": "未找到匹配的已加载 BTDoor Security+ 配置。"
+    },
+    "multiple_gates": {
+      "message": "已配置多个 BTDoor 大门。请指定条目 ID 或实体 ID。"
+    },
+    "sip_connection_test_failed": {
+      "message": "BTicino SIP 连接测试失败：{error}"
+    },
+    "call_rejection_failed": {
+      "message": "无法拒接 BTicino 来电：{error}"
+    },
+    "developer_mode_disabled": {
+      "message": "开发者操作不可用：{error}"
+    },
+    "gate_open_failed": {
+      "message": "无法打开 BTicino 大门：{error}"
+    }
+  }
+}

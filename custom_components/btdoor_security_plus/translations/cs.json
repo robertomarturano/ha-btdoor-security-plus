@@ -1,0 +1,382 @@
+{
+  "title": "BTDoor Security+",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Připojit BTDoor Security+",
+        "description": "Zadejte stejné přihlašovací údaje MyHomeWeb, jaké používáte v oficiální aplikaci Door Entry. Přihlašovací údaje SIP a klientské certifikáty se zřídí automaticky.",
+        "data": {
+          "email": "E-mail k MyHomeWeb",
+          "password": "Heslo k MyHomeWeb",
+          "device_name": "Registrovaný název zařízení (DeviceName)",
+          "server": "Server SIP",
+          "verify_server": "Ověřit certifikát serveru SIP"
+        },
+        "data_description": {
+          "device_name": "Název registrovaný v cloudu BTicino pro tohoto klienta SIP v Home Assistantu.",
+          "verify_server": "Pokud je zapnuto, Home Assistant ověřuje certifikát serveru SIP vůči úložišti důvěryhodných CA. BTicino v některých systémech používá soukromý řetězec certifikátů, takže zapnutí této volby může znemožnit připojení SIP. Ověřování klientským certifikátem zůstává aktivní, i když je tato kontrola vypnutá."
+        }
+      },
+      "select_gateway": {
+        "title": "Vyberte síťovou bránu Door Entry",
+        "description": "Vyberte instalaci/síťovou bránu BTicino, kterou chcete připojit.",
+        "data": {
+          "gateway_id": "Síťová brána"
+        }
+      },
+      "reconfigure": {
+        "title": "Přenastavit BTDoor Security+",
+        "description": "Aktualizujte přihlašovací údaje MyHomeWeb, DeviceName a nastavení připojení SIP. Certifikát SIP se zřídí znovu.",
+        "data": {
+          "email": "E-mail k MyHomeWeb",
+          "password": "Heslo k MyHomeWeb",
+          "device_name": "Registrovaný název zařízení (DeviceName)",
+          "server": "Server SIP",
+          "verify_server": "Ověřit certifikát serveru SIP"
+        },
+        "data_description": {
+          "verify_server": "Pokud je zapnuto, Home Assistant ověřuje certifikát serveru SIP vůči úložišti důvěryhodných CA. BTicino v některých systémech používá soukromý řetězec certifikátů, takže zapnutí této volby může znemožnit připojení SIP. Ověřování klientským certifikátem zůstává aktivní, i když je tato kontrola vypnutá."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Znovu připojit BTDoor Security+",
+        "description": "Cloud BTicino odmítl uložené přihlašovací údaje. Zadejte je znovu.",
+        "data": {
+          "email": "E-mail k MyHomeWeb",
+          "password": "Heslo k MyHomeWeb"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect_cloud": "Nelze se připojit k MyHomeWeb.",
+      "invalid_cloud_auth": "Nesprávný e-mail nebo heslo k MyHomeWeb. Zkontrolujte přihlašovací údaje používané v aplikaci BTicino Door Entry.",
+      "cloud_error": "Cloud BTicino vrátil neočekávanou odpověď.",
+      "no_gateways": "Nebyla nalezena žádná kompatibilní síťová brána Door Entry.",
+      "cannot_connect": "Nelze se připojit k serveru SIP BTicino.",
+      "invalid_auth": "Zřízené přihlašovací údaje SIP nebo certifikát byly odmítnuty.",
+      "provisioning_error": "Zařízení SIP BTicino nelze zřídit nebo ověřit.",
+      "unknown": "Neočekávaná chyba. Zkontrolujte protokol Home Assistanta."
+    },
+    "abort": {
+      "already_configured": "Tato síťová brána je již nastavena.",
+      "wrong_gateway": "Vybraný účet neobsahuje nastavenou síťovou bránu."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "sip_registered": {
+        "name": "SIP registrován"
+      },
+      "ringing": {
+        "name": "Příchozí hovor"
+      },
+      "media_ready": {
+        "name": "Média připravena"
+      },
+      "last_call_missed": {
+        "name": "Poslední hovor zmeškán"
+      },
+      "runtime_healthy": {
+        "name": "Běh v pořádku"
+      },
+      "cloud_connected": {
+        "name": "Cloud připojen"
+      },
+      "dialog_call_active": {
+        "name": "Hovor aktivní"
+      }
+    },
+    "sensor": {
+      "last_sip_status": {
+        "name": "Poslední stav SIP"
+      },
+      "last_gate_open": {
+        "name": "Poslední otevření brány"
+      },
+      "last_event": {
+        "name": "Poslední událost"
+      },
+      "last_caller": {
+        "name": "Poslední volající"
+      },
+      "last_message": {
+        "name": "Datová část poslední příchozí SIP MESSAGE"
+      },
+      "call_state": {
+        "name": "Stav hovoru"
+      },
+      "last_call_duration": {
+        "name": "Délka posledního hovoru"
+      },
+      "call_count": {
+        "name": "Počet příchozích hovorů"
+      },
+      "last_call_started": {
+        "name": "Začátek posledního hovoru"
+      },
+      "last_call_ended": {
+        "name": "Konec posledního hovoru"
+      },
+      "missed_call_count": {
+        "name": "Počet zmeškaných hovorů"
+      },
+      "message_count": {
+        "name": "Příchozí požadavky SIP MESSAGE"
+      },
+      "last_message_time": {
+        "name": "Čas poslední příchozí SIP MESSAGE"
+      },
+      "last_event_time": {
+        "name": "Čas poslední události"
+      },
+      "reconnect_count": {
+        "name": "Skutečná opětovná připojení SIP"
+      },
+      "last_error": {
+        "name": "Poslední chyba SIP"
+      },
+      "connection_uptime": {
+        "name": "Doba trvání připojení SIP"
+      },
+      "last_command_duration": {
+        "name": "Doba trvání posledního příkazu"
+      },
+      "last_command_time": {
+        "name": "Čas posledního příkazu"
+      },
+      "connection_quality": {
+        "name": "Kvalita připojení SIP"
+      },
+      "dialog_state": {
+        "name": "Stav dialogu SIP"
+      },
+      "last_sip_method": {
+        "name": "Poslední metoda SIP"
+      },
+      "last_sdp_offer": {
+        "name": "Poslední nabídka SDP"
+      },
+      "sdp_summary": {
+        "name": "Souhrn médií SDP"
+      },
+      "audio_offer": {
+        "name": "Nabídka RTP pro zvuk"
+      },
+      "video_offer": {
+        "name": "Nabídka RTP pro video"
+      },
+      "last_developer_test": {
+        "name": "Poslední vývojářský test"
+      },
+      "last_support_report": {
+        "name": "Poslední zpráva pro podporu"
+      },
+      "media_preparation": {
+        "name": "Příprava médií"
+      },
+      "selected_audio_codec": {
+        "name": "Vybraný zvukový kodek"
+      },
+      "selected_video_codec": {
+        "name": "Vybraný videokodek"
+      },
+      "srtp_suite": {
+        "name": "Sada SRTP"
+      },
+      "last_call_summary": {
+        "name": "Souhrn posledního hovoru"
+      },
+      "last_media_close_reason": {
+        "name": "Důvod posledního ukončení médií"
+      },
+      "runtime_health": {
+        "name": "Stav běhu"
+      },
+      "runtime_score": {
+        "name": "Skóre běhu"
+      },
+      "retained_media_sessions": {
+        "name": "Uchované relace médií"
+      },
+      "cloud_state": {
+        "name": "Stav cloudu"
+      },
+      "cloud_endpoint": {
+        "name": "Koncový bod cloudu"
+      },
+      "cloud_last_error": {
+        "name": "Poslední chyba cloudu"
+      },
+      "dialog_call_id": {
+        "name": "ID hovoru v dialogu"
+      },
+      "operations_summary": {
+        "name": "Provozní souhrn"
+      },
+      "call_journal_last_call": {
+        "name": "Poslední hovor v deníku"
+      },
+      "call_journal_count": {
+        "name": "Počet hovorů v deníku"
+      },
+      "call_journal_missed_count": {
+        "name": "Zmeškané hovory v deníku"
+      },
+      "call_journal_average_duration": {
+        "name": "Průměrná délka hovoru v deníku"
+      },
+      "call_journal_answered_today": {
+        "name": "Dnes přijaté hovory v deníku"
+      },
+      "call_journal_missed_today": {
+        "name": "Dnes zmeškané hovory v deníku"
+      },
+      "developer_runtime_inspector": {
+        "name": "Vývojářský inspektor běhu"
+      },
+      "developer_event_monitor": {
+        "name": "Vývojářský monitor událostí"
+      },
+      "developer_event_metrics": {
+        "name": "Vývojářské metriky událostí"
+      }
+    },
+    "event": {
+      "door_entry_event": {
+        "name": "Události Door Entry"
+      }
+    },
+    "button": {
+      "run_developer_test": {
+        "name": "Spustit vývojářský test"
+      },
+      "generate_support_report": {
+        "name": "Vytvořit zprávu pro podporu"
+      },
+      "clean_debug_environment": {
+        "name": "Vyčistit ladicí prostředí"
+      },
+      "open_gate": {
+        "name": "Brána"
+      }
+    },
+    "cover": {
+      "gate": {
+        "name": "Brána"
+      }
+    },
+    "switch": {
+      "open_gate_voice_bridge": {
+        "name": "Otevřít bránu – hlasoví asistenti"
+      }
+    }
+  },
+  "services": {
+    "open_gate": {
+      "name": "Otevřít bránu",
+      "description": "Otevře bránu BTicino pomocí SIP."
+    },
+    "reset_statistics": {
+      "name": "Resetovat statistiky",
+      "description": "Vynuluje uložené čítače hovorů a událostí SIP."
+    },
+    "test_connection": {
+      "name": "Otestovat připojení",
+      "description": "Ověří TLS a registraci SIP bez otevření brány."
+    },
+    "reject_call": {
+      "name": "Odmítnout hovor",
+      "description": "Odmítne právě vyzvánějící hovor BTicino pomocí SIP 486 Busy Here."
+    },
+    "developer_test": {
+      "name": "Vývojářský test",
+      "description": "Spustí pokročilou diagnostiku bez otevření brány."
+    },
+    "generate_support_report": {
+      "name": "Vytvořit zprávu pro podporu",
+      "description": "Vytvoří zprávu Markdown a balíček ZIP s odstraněnými citlivými údaji pro technickou podporu."
+    },
+    "export_debug_bundle": {
+      "name": "Exportovat ladicí balíček",
+      "description": "Exportuje stejný balíček pro podporu s odstraněnými citlivými údaji pro vývojářské postupy."
+    },
+    "clean_debug_environment": {
+      "name": "Vyčistit ladicí prostředí",
+      "description": "Smaže protokoly a zprávy pro podporu, přičemž zachová nastavení a certifikáty."
+    }
+  },
+  "issues": {
+    "missing_certificate": {
+      "title": "Chybí certifikát BTicino",
+      "description": "Chybí certifikát nebo soukromý klíč pro {entry_title}. Otevřete Přenastavit a dokončete zřízení MyHomeWeb."
+    },
+    "assist_sentences_restart_required": {
+      "title": "Je vyžadován restart pro věty Assist BTDoor",
+      "description": "BTDoor Security+ nainstaloval nebo aktualizoval své místní věty Assist. Restartujte jednou Home Assistanta, aby integrace Konverzace načetla nové soubory vět."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Rozhraní a diagnostické moduly",
+        "description": "Přizpůsobte, které monitorovací moduly jsou v Home Assistantu viditelné. Skrytím modulu se z rozhraní odebere jeho zařízení a entity, aniž by to ovlivnilo vnitřní fungování integrace. Pokročilá diagnostika se zobrazí pouze tehdy, když je zapnuta volba jejího zobrazení i vývojářský režim.",
+        "data": {
+          "show_cloud_status": "Zobrazit stav cloudu",
+          "show_sip_monitor": "Zobrazit monitor SIP",
+          "show_call_monitor": "Zobrazit správce hovorů",
+          "show_media_monitor": "Zobrazit multimediální monitor",
+          "show_advanced_diagnostics": "Zobrazit pokročilou diagnostiku",
+          "developer_mode": "Zapnout vývojářský režim",
+          "debug_mode": "Režim ladění pro podporu",
+          "quick_voice_gate": "Zapnout rychlý hlasový příkaz pro asistenty"
+        },
+        "data_description": {
+          "show_cloud_status": "Zobrazí entity připojení ke cloudu, synchronizace síťové brány a ověřování.",
+          "show_sip_monitor": "Zobrazí entity registrace SIP, stavu linky a komunikace.",
+          "show_call_monitor": "Zobrazí stav hovoru, historii hovorů, statistiky a souhrn posledního hovoru.",
+          "show_media_monitor": "Zobrazí stav relace médií, vyjednané kodeky a informace o RTP/SRTP.",
+          "show_advanced_diagnostics": "Umožní zobrazení zařízení Pokročilá diagnostika a jeho entit pro řešení problémů. Musí být zapnutý také vývojářský režim.",
+          "developer_mode": "Zapne pokročilé vývojářské nástroje, jako je monitor událostí, inspektor běhu, metriky stavu, ovládací prvky autotestu a zprávy pro podporu.",
+          "debug_mode": "Při běžném používání nechte vypnuté. Volbu Podpora nebo Hloubkové ladění zapněte pouze při reprodukci problému a poté stáhněte diagnostiku integrace.",
+          "quick_voice_gate": "Vytvoří zařízení s chvilkovým spínačem viditelné v aplikaci Alexa a v Google Assistant. Jeho zapnutí okamžitě otevře bránu a ovládací prvek se vrátí do vypnutého stavu."
+        }
+      },
+      "confirm_quick_voice": {
+        "title": "Potvrdit rychlý hlasový příkaz",
+        "description": "Zapnutí této funkce může hlasovému asistentovi umožnit otevřít bránu bez vyžadování kódu. Bránu by mohl otevřít kdokoli, kdo může zadávat příkazy autorizovanému zařízení. Zapněte ji pouze v kontrolovaných prostředích a za předpokladu, že toto riziko přijímáte."
+      }
+    },
+    "error": {
+      "advanced_diagnostics_requires_developer_mode": "Pokročilá diagnostika vyžaduje zapnutý vývojářský režim."
+    }
+  },
+  "selector": {
+    "debug_mode": {
+      "options": {
+        "off": "Vypnuto",
+        "support": "Podpora",
+        "deep": "Hloubkové ladění"
+      }
+    }
+  },
+  "exceptions": {
+    "no_matching_config": {
+      "message": "Nebylo nalezeno žádné odpovídající načtené nastavení BTDoor Security+."
+    },
+    "multiple_gates": {
+      "message": "Je nastaveno více bran BTDoor. Zadejte ID položky nastavení nebo ID entity."
+    },
+    "sip_connection_test_failed": {
+      "message": "Test připojení SIP BTicino se nezdařil: {error}"
+    },
+    "call_rejection_failed": {
+      "message": "Hovor BTicino se nepodařilo odmítnout: {error}"
+    },
+    "developer_mode_disabled": {
+      "message": "Vývojářská operace není dostupná: {error}"
+    },
+    "gate_open_failed": {
+      "message": "Bránu BTicino se nepodařilo otevřít: {error}"
+    }
+  }
+}
