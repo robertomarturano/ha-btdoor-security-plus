@@ -1,3 +1,7 @@
+## Unreleased — Stable branch name (2026-12-24)
+
+- Renamed the branch for stable releases from `main` to `stable` (ADR-0099). No change to the integration.
+
 ## 1.1.0-rc.18 — Beta pre-release (2026-12-24)
 
 - Removing the integration from Home Assistant now permanently deletes its saved state, events, call history, exported files, logs and support reports. With the last entry it also deletes the voice sentences, except edited ones. Certificates and other files are not touched (ADR-0098).

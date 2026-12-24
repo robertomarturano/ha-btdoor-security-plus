@@ -1,7 +1,7 @@
 # ADR-0093 — Beta and stable release channels
 
 ## Status
-Accepted — 23 December 2026.
+Accepted — 23 December 2026. The branch `main` is now named `stable`: see [ADR-0099](ADR-0099-stable-branch-name.md).
 
 ## Context
 The repository mixed work branches with `main` and had no published releases. The release workflow marked every tag as a stable release, so a release candidate would have been offered to every user as the latest version.

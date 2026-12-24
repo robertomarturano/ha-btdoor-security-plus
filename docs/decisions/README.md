@@ -78,3 +78,4 @@ Each record explains one decision and its reasons. The oldest foundation decisio
 | [ADR-0096](ADR-0096-quality-gate-aligned-with-official-rules.md) | Quality gate aligned with the official rules |
 | [ADR-0097](ADR-0097-documentation-structure.md) | Documentation in five sections |
 | [ADR-0098](ADR-0098-remove-own-files-with-the-entry.md) | The integration removes its own files with the entry |
+| [ADR-0099](ADR-0099-stable-branch-name.md) | The stable branch is named `stable` |

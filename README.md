@@ -38,10 +38,10 @@ Gate opening is security-sensitive. Limit exposure to trusted households and ena
 
 ## Installation
 
-Two channels are available ([ADR-0093](docs/decisions/ADR-0093-release-channels.md)):
+Two channels are available ([ADR-0093](docs/decisions/ADR-0093-release-channels.md), [ADR-0099](docs/decisions/ADR-0099-stable-branch-name.md)):
 
 - **Beta** — branch `beta`, pre-releases such as `v1.1.0-rc.18`. Enable pre-releases for this repository in HACS to receive them.
-- **Stable** — branch `main`. No stable release has been published yet.
+- **Stable** — branch `stable`. No stable release has been published yet.
 
 Install through HACS as a custom repository, or copy `custom_components/btdoor_security_plus` into the Home Assistant configuration directory and restart Home Assistant.
 

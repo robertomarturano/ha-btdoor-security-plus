@@ -23,7 +23,7 @@ jobs:
         run: |
           case "$GITHUB_REF_NAME" in
             *-*) channel=beta ;;
-            *) channel=main ;;
+            *) channel=stable ;;
           esac
           if ! git merge-base --is-ancestor "$GITHUB_SHA" "origin/$channel"; then
             echo "Tag $GITHUB_REF_NAME must point to a commit on $channel"
