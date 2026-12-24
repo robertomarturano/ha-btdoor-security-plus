@@ -1,20 +1,20 @@
 project: ha-btdoor-security-plus
 product_name: BTDoor Security+
-current_release: 1.1.0-rc.17
+current_release: 1.1.0-rc.18
 current_phase: phase-7c-release-candidate-approval-local-certification
 integration_domain: btdoor_security_plus
 canonical_history:
   milestones:
   - 1.0 Foundation
   - 1.1 Core Stable
-  provenance: docs/release/HISTORICAL_PROVENANCE.md
+  provenance: docs/internal/release/HISTORICAL_PROVENANCE.md
 home_assistant_compatibility:
   target_series: 2026.1+
   minimum_candidate: 2026.1.0
   primary_validation: 2026.12.x
-  evidence: docs/compatibility/COMPATIBILITY_MATRIX.md
+  evidence: docs/reference/compatibility/COMPATIBILITY_MATRIX.md
   observed_target: 2026.12.3
-  current_evidence: docs/validation/INSTALLATION_1.1.0-rc.16_2026-12-23.md
+  current_evidence: docs/internal/validation/INSTALLATION_1.1.0-rc.17_2026-12-24.md
 current_milestone:
   version: '1.1'
   name: Core Stable
@@ -38,19 +38,19 @@ entity_contract:
     device_kind: voice_bridge
     device_model: Alexa / Google Gate Bridge
     via_device: null
-roadmap_document: docs/roadmap/ROADMAP.md
+roadmap_document: docs/reference/roadmap/ROADMAP.md
 continuity_documents:
 - PROJECT_MANIFEST.md
-- docs/project/PROJECT_CONSTITUTION.md
+- docs/internal/project/PROJECT_CONSTITUTION.md
 - handoff/00_PROJECT_EXECUTION_CONTRACT.md
 - handoff/01_PROJECT_MEMORY.md
 - handoff/17_CONTINUITY_STATUS.md
 - handoff/18_INTEGRITY_SUITE_RESULTS.md
 - handoff/HANDOFF_INDEX.md
 - handoff/16_RECOVERY_GUIDE.md
-- docs/roadmap/ROADMAP.md
-- docs/release/1.1.0-rc.17.md
-- docs/validation/VALIDATION_REPORT_1.1.0-rc.17.md
+- docs/reference/roadmap/ROADMAP.md
+- docs/releases/1.1.0-rc.18.md
+- docs/internal/validation/VALIDATION_REPORT_1.1.0-rc.18.md
 - handoff/80_OCTOBER_VALIDATION_AND_RELOCATION.md
 - handoff/82_LOCAL_RECONCILIATION_COMPLETED.md
 - handoff/83_CURRENT_COMPATIBILITY_POLICY.md
@@ -58,23 +58,25 @@ continuity_documents:
 - handoff/85_RELEASE_CHANNELS.md
 - handoff/86_DEVICE_MODEL_MIGRATION.md
 - handoff/87_SIP_SERVER_VERIFICATION.md
+- handoff/88_DOCUMENTATION_STRUCTURE.md
+- handoff/89_ENTRY_REMOVAL.md
 platform_name: BTDoor Platform
 continuity_framework: '2.1'
-integrity_suite: docs/quality/README.md
-governance_document: docs/project/PROJECT_CONSTITUTION.md
+integrity_suite: docs/internal/quality/README.md
+governance_document: docs/internal/project/PROJECT_CONSTITUTION.md
 architecture_contract:
-  index: docs/architecture/README.md
+  index: docs/reference/architecture/README.md
   integrity_gate: architecture
   mermaid_gate: mermaid
-  adr: docs/adr/ADR-0046-architecture-documentation-contract.md
+  adr: docs/decisions/ADR-0046-architecture-documentation-contract.md
 current_package: 1.1.0-rc.15-phase7c-github-publication-ready
 quality_scale: GOLD
 release_decision: BLOCKED
 operational_checkpoint:
   updated: '2026-12-24'
   workspace: "<local project directory>"
-  deployed_commit: 3e0ea1a463b534f15c95148ed89ee2b810f44623
+  deployed_commit: 6fc784c8d33b621de09c5438bca6324fa28bb2ae
   local_checkout_matches_deployed_candidate: false
   post_restart_checks: 'PASS: non-actuating diagnostics and SSH file integrity'
   release_decision: BLOCKED
-  handoff: handoff/87_SIP_SERVER_VERIFICATION.md
+  handoff: handoff/89_ENTRY_REMOVAL.md

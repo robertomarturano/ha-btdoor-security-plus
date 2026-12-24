@@ -440,7 +440,21 @@ async def async_unload_entry(hass: HomeAssistant, entry: BticinoConfigEntry) -> 
             )
         await entry.runtime_data.store.async_save(entry.runtime_data.client.export_state())
         await _async_cleanup_runtime(entry.runtime_data)
+        # A delayed write would recreate the files of an entry that is being removed.
+        if entry.runtime_data.event_bus is not None:
+            await entry.runtime_data.event_bus.async_flush()
+        if entry.runtime_data.call_journal is not None:
+            await entry.runtime_data.call_journal.async_flush()
     return unloaded
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: BticinoConfigEntry) -> None:
+    """Delete the files created for an entry that the user removes."""
+    # The entry may never have been set up, so the module is loaded outside the event loop.
+    removal = await hass.async_add_import_executor_job(
+        import_module, f"{__package__}.entry_removal"
+    )
+    await removal.async_remove_entry_files(hass, entry)
 
 
 async def _async_migrate_debug_storage(hass: HomeAssistant, entry: BticinoConfigEntry) -> None:

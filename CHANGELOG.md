@@ -1,3 +1,11 @@
+## 1.1.0-rc.18 — Beta pre-release (2026-12-24)
+
+- Removing the integration from Home Assistant now permanently deletes its saved state, events, call history, exported files, logs and support reports. With the last entry it also deletes the voice sentences, except edited ones. Certificates and other files are not touched (ADR-0098).
+- Reload, restart, update and disabling do not delete anything.
+- Reorganized `docs` into five sections: guides, reference, decisions, releases and internal documents. Internal documents are no longer published (ADR-0097).
+- The guides have the same pages in six languages and a new troubleshooting page, which also explains how to remove the integration.
+- New first page and shorter README.
+
 ## 1.1.0-rc.17 — Beta pre-release (2026-12-24)
 
 - "Verify SIP server certificate" now also uses the BTicino certificate chain received during setup, so it can work with the private BTicino authority. It remains off by default (ADR-0095).
@@ -47,18 +55,18 @@
 
 - Resolved 77 Ruff diagnostics while preserving package exports and SIP timeout contracts.
 - Offloaded flagged certificate path expansion and cleaned test/tooling lint.
-- Recorded actual checks and baseline failures in `docs/validation/RUFF_RESIDUAL_REMEDIATION_2026-10-27.md`; remote/runtime checks remain pending and Final BLOCKED.
+- Recorded actual checks and baseline failures in `docs/internal/validation/RUFF_RESIDUAL_REMEDIATION_2026-10-27.md`; remote/runtime checks remain pending and Final BLOCKED.
 
 ## Unreleased — GitHub effective-validation remediation
 
 ## Local reconciliation — 23 December 2026
 
-Local source, tests, tools and workflows aligned to verified candidate `f6489f0`; October documentation merged. No runtime change relative to the candidate. See `docs/validation/LOCAL_RECONCILIATION_2026-12-23.md`.
+Local source, tests, tools and workflows aligned to verified candidate `f6489f0`; October documentation merged. No runtime change relative to the candidate. See `docs/internal/validation/LOCAL_RECONCILIATION_2026-12-23.md`.
 
 <!-- checkpoint-2026-10-30:start -->
 ## Documentation maintenance — 30 October 2026
 
-Aligned current project location, handoff and validation documentation. Recorded real HA 2026.10.4 post-restart checks and successful SSH file/certificate integrity. Kept candidate evidence separate from the non-identical local worktree and retained Final blockers. No runtime/API change was made by this documentation iteration. See [October status](docs/validation/OCTOBER_2026_VALIDATION_STATUS.md).
+Aligned current project location, handoff and validation documentation. Recorded real HA 2026.10.4 post-restart checks and successful SSH file/certificate integrity. Kept candidate evidence separate from the non-identical local worktree and retained Final blockers. No runtime/API change was made by this documentation iteration. See October status.
 <!-- checkpoint-2026-10-30:end -->
 
 ### Fixed
@@ -439,7 +447,7 @@ This changelog presents BTDoor Security+ as one continuous product line. Early i
 - No blind retry for physical gate actions; private exports and sanitized diagnostics.
 
 ## Historical provenance
-Detailed mappings from experimental labels such as `4.0.0-alpha.*`, `5.0.0-beta.*`, `6.0.*` and `6.1.0-*` are recorded in `docs/release/HISTORICAL_PROVENANCE.md`. Those labels identify development checkpoints, not separate current release families.
+Detailed mappings from experimental labels such as `4.0.0-alpha.*`, `5.0.0-beta.*`, `6.0.*` and `6.1.0-*` are recorded in `docs/internal/release/HISTORICAL_PROVENANCE.md`. Those labels identify development checkpoints, not separate current release families.
 
 ## Governance and continuation package
 
@@ -447,7 +455,7 @@ Detailed mappings from experimental labels such as `4.0.0-alpha.*`, `5.0.0-beta.
 - Added permanent Engineering Notebook, Translation Review, documented Quality Review, Security and Benchmark governance.
 - Added automation/blueprint/Lovelace documentation policy and Final Release HACS/GitHub publication validation runbooks.
 - Rebuilt the handoff index, recovery guide and immediate resume instructions for zero-knowledge-loss continuation.
-- Did not alter the approved roadmap points in `docs/roadmap/`.
+- Did not alter the approved roadmap points in `docs/reference/roadmap/`.
 
 ## Governance Automation Framework
 
@@ -543,7 +551,7 @@ Detailed mappings from experimental labels such as `4.0.0-alpha.*`, `5.0.0-beta.
 - Confirmed Home Assistant shared aiohttp session injection in all identified cloud-client construction paths.
 - Identified the missing external async communication dependency as the primary architectural blocker.
 - Measured the strict-typing baseline and documented the remaining `ConfigEntry[Any]`, annotation, and `Any` debt.
-- Added async lifecycle, public API, dependency, WebSession, strict typing, and implementation-plan reports under `docs/platinum/`.
+- Added async lifecycle, public API, dependency, WebSession, strict typing, and implementation-plan reports under `docs/internal/quality/platinum/`.
 - Kept the Quality Scale self-assessment at Gold; no runtime implementation or Platinum promotion was performed.
 
 ### QS-23 — Gold Project Policy

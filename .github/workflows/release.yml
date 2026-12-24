@@ -57,7 +57,7 @@ jobs:
         run: |
           version=$(python -c 'import json; print(json.load(open("custom_components/btdoor_security_plus/manifest.json"))["version"])')
           archive="ha-btdoor-security-plus-${version}.zip"
-          zip -r "$archive" custom_components/btdoor_security_plus README.md LICENSE CHANGELOG.md "docs/release/${version}.md" hacs.json
+          zip -r "$archive" custom_components/btdoor_security_plus README.md LICENSE CHANGELOG.md "docs/releases/${version}.md" hacs.json
           sha256sum "$archive" > "$archive.sha256"
           echo "archive=$archive" >> "$GITHUB_ENV"
       - name: Upload workflow artifact
@@ -75,4 +75,4 @@ jobs:
           files: |
             ${{ env.archive }}
             ${{ env.archive }}.sha256
-          body_path: docs/release/${{ steps.version.outputs.value }}.md
+          body_path: docs/releases/${{ steps.version.outputs.value }}.md

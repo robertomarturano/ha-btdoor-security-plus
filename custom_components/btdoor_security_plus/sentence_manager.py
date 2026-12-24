@@ -46,6 +46,17 @@ def _install(source_root: Path, config_root: Path) -> dict[str, int]:
     return {"installed": installed, "updated": updated, "preserved": preserved}
 
 
+def remove_sentences(config_root: Path) -> None:
+    """Remove the sentence files written by the integration; keep the edited ones."""
+    for path in (config_root / "custom_sentences").glob(f"*/{DOMAIN}.yaml"):
+        hash_path = path.with_suffix(".sha256")
+        if not hash_path.exists():
+            continue
+        if hash_path.read_text(encoding="utf-8").strip() == _digest(path.read_bytes()):
+            path.unlink()
+        hash_path.unlink()
+
+
 async def async_install_sentences(hass: HomeAssistant) -> dict[str, int]:
     """Install/update only integration-managed sentence files."""
     source_root = Path(__file__).parent / "custom_sentences"

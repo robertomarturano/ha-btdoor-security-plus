@@ -43,6 +43,10 @@ class RuntimeEventBus:
             except (TypeError, ValueError):
                 continue
 
+    async def async_flush(self) -> None:
+        """Save now, so that no delayed write stays pending."""
+        await self._store.async_save(self.export_state())
+
     def publish(self, event: RuntimeEvent) -> None:
         """Publish one event and schedule persistence."""
         if len(self._events) == self._events.maxlen and self._events:

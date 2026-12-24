@@ -1,6 +1,0 @@
-{
-  "baseline": "btdoor-entry-plus-ruff-fixed-verified.zip",
-  "sip_methods_compared": 59,
-  "sip_logic_identical_after_removing_type_annotations_casts_and_local_aliases": true,
-  "cloud_source_byte_identical": true
-}

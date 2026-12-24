@@ -1,34 +1,24 @@
 # BTDoor Security+
 
-<!-- checkpoint-2026-10-30:start -->
-## Operational checkpoint — 30 October 2026
-
-The verified and deployed candidate is commit `f6489f092280b2d358200602adb4dccdecec1742`. Its Linux/CI checks passed (347 pytest tests, Ruff/format, mypy, 95.01% coverage and governance). After the user-managed restart, Home Assistant 2026.10.4 loaded BTDoor; Cloud, certificate, TLS and SIP diagnostics passed. SSH confirmed all 119 component files and unchanged hashes for four PEM files.
-
-These results apply to that candidate, not automatically to this existing local worktree. Final remains **BLOCKED**: physical tests, benchmarks, lifecycle/HACS/rollback, security and interactive UX are not completed. TLS server identity verification remains disabled; the two pre-existing HA warnings remain. No physical command was executed.
-
-The authoritative scope, provenance, current workspace and next steps are in the [October validation status](docs/validation/OCTOBER_2026_VALIDATION_STATUS.md). Older results and resume instructions below are retained as historical context and are superseded where they conflict with this checkpoint.
-<!-- checkpoint-2026-10-30:end -->
-
-**Update, 23 December 2026:** version `1.1.0-rc.16` replaced that candidate on the installed system ([evidence](docs/validation/INSTALLATION_1.1.0-rc.16_2026-12-23.md)). The checkpoint above is history.
-
 **BTDoor Security+** is the access, video-door-entry, and security module of the broader **BTDoor Platform** for Home Assistant.
 
 The current 1.x line consolidates the stable BTDoor core. Later roadmap series cover the wider BTicino/Netatmo ecosystem, the public SDK and extension framework, whole-home intelligence, and enterprise or installer capabilities. Planned capabilities are documented in the roadmap and are not presented as current runtime features.
 
-## Start here
+## Documentation
 
+Guides: [English](docs/guide/en/index.md) · [Italiano](docs/guide/it/index.md) · [Français](docs/guide/fr/index.md) · [Deutsch](docs/guide/de/index.md) · [Español](docs/guide/es/index.md) · [Nederlands](docs/guide/nl/index.md)
+
+- [All documentation](docs/index.md)
+- [Technical reference](docs/reference/README.md)
+- [Release notes](docs/releases/README.md)
+- [Roadmap](docs/reference/roadmap/ROADMAP.md)
 - [Project vision](PROJECT_VISION.md)
-- [Foundation overview](docs/FOUNDATION.md)
-- [Documentation index](docs/index.md)
-- [Canonical roadmap](docs/roadmap/ROADMAP.md)
-- [Project manifest](PROJECT_MANIFEST.md)
 
 ## Current release
 
-**1.1.0-rc.17**
+**1.1.0-rc.18**
 
-This is a release candidate on the road to 1.1.0 Final. See the [RC.17 release notes](docs/release/1.1.0-rc.17.md), the [changelog](CHANGELOG.md), and the [release checklist](docs/release/RELEASE_CHECKLIST.md) for the current status and remaining validation work.
+This is a release candidate on the road to 1.1.0 Final. See the [RC.18 release notes](docs/releases/1.1.0-rc.18.md) and the [changelog](CHANGELOG.md).
 
 ## Implemented entity surface
 
@@ -44,54 +34,28 @@ Expose only `switch.apri_cancello_alexa` for manual control in the assistant app
 
 Alexa discovery and gate operation are confirmed in the current project evidence. Google Assistant exposure is documented as supported by the entity contract but still requires final real-account/device validation before 1.1.0 Final. Alexa+ follows the same exposure boundary unless a future adapter explicitly documents different behavior.
 
-Gate opening is security-sensitive. Limit exposure to trusted households and enable voice confirmation or PIN controls where the assistant supports them. See the [voice-assistant API contract](docs/api/VOICE_ASSISTANTS.md) and [security documentation](docs/security/SECURITY_BASELINE.md).
+Gate opening is security-sensitive. Limit exposure to trusted households and enable voice confirmation or PIN controls where the assistant supports them. See the [voice-assistant API contract](docs/reference/api/VOICE_ASSISTANTS.md) and [security documentation](docs/reference/security/SECURITY_BASELINE.md).
 
 ## Installation
 
-Two channels are available ([ADR-0093](docs/adr/ADR-0093-release-channels.md)):
+Two channels are available ([ADR-0093](docs/decisions/ADR-0093-release-channels.md)):
 
-- **Beta** — branch `beta`, pre-releases such as `v1.1.0-rc.17`. Enable pre-releases for this repository in HACS to receive them.
+- **Beta** — branch `beta`, pre-releases such as `v1.1.0-rc.18`. Enable pre-releases for this repository in HACS to receive them.
 - **Stable** — branch `main`. No stable release has been published yet.
 
 Install through HACS as a custom repository, or copy `custom_components/btdoor_security_plus` into the Home Assistant configuration directory and restart Home Assistant.
 
-The release target is Home Assistant 2026.1.0 up to the current stable release (2026.12 at the time of writing) and the Python version supported by that Home Assistant release line. Compatibility claims and evidence levels are maintained in the [compatibility documentation](docs/compatibility/COMPATIBILITY_MATRIX.md).
+The release target is Home Assistant 2026.1.0 up to the current stable release (2026.12 at the time of writing) and the Python version supported by that Home Assistant release line. Compatibility claims and evidence levels are maintained in the [compatibility documentation](docs/reference/compatibility/COMPATIBILITY_MATRIX.md).
 
 ## Support
 
 Generate the integration Support Bundle before opening an issue. Sensitive identifiers and credentials are redacted by the integration's privacy controls. Follow the [support and issue-reporting guidance](CONTRIBUTING.md) and the [security policy](SECURITY.md).
 
-## Project governance and continuity
+## Project
 
-The commands and paths under `tools`, `tests` and `handoff` named below belong to the maintainer's complete tree and are not in the public repository.
-
-The repository is the source of truth. The Foundation describes how the project is built, while `docs/roadmap` is the only official roadmap and describes what the project may become.
-
-Release work, documentation lifecycle, ADR requirements, validation evidence, and continuity rules are defined by:
-
-- [Project governance](docs/project/PROJECT_CONSTITUTION.md)
-- [Repository policy](docs/repository/REPOSITORY_POLICY.md)
-- [Architecture principles](ARCHITECTURE_PRINCIPLES.md)
 - [Contributing guide](CONTRIBUTING.md)
-- Project Continuity Package
+- [Architecture principles](ARCHITECTURE_PRINCIPLES.md)
+- [Design decisions](docs/decisions/README.md)
+- [Project manifest](PROJECT_MANIFEST.md)
 
-No roadmap, handoff, or documentation index under `docs/project/` should be used as the canonical source when it is marked deprecated; those files remain only as compatibility entry points.
-
-## Target Validation Pack
-
-Final-target evidence collection is governed by [`docs/target-validation/README.md`](docs/target-validation/README.md).
-
-### Release pipeline
-
-Publication readiness and deterministic candidate artifacts are managed by `tools/distribution/release_pipeline.py`. See `docs/release-pipeline/README.md`.
-## Repository production audit
-
-Run `python tools/audit/production_audit.py` to generate the Phase 7A production-readiness report. A PASS confirms repository hygiene only; Final publication remains controlled by target certification and release gates.
-
-
-## Phase 7B status
-
-Home Assistant certification enablement is implemented. Live-target execution remains pending and release approval is not granted.
-
-## Home Assistant Integration Quality Scale
-The repository includes a conservative self-assessment against the official Bronze, Silver, Gold and Platinum rule set. **Gold is the fixed governed project target and release gate**; Platinum is reported only for transparency and is out of scope. Run `python tools/quality_scale/quality_scale_workflow.py check`. This is not an official Home Assistant Core grade.
+Validation reports, tests and maintenance tools are kept in the maintainer's complete tree and are not in the public repository ([ADR-0097](docs/decisions/ADR-0097-documentation-structure.md)).

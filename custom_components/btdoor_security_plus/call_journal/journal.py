@@ -207,6 +207,10 @@ class CallJournal:
             record["result"] = "completed"
         self._records.append(record)
 
+    async def async_flush(self) -> None:
+        """Save now, so that no delayed write stays pending."""
+        await self._store.async_save(self.export_state())
+
     async def async_clear(self) -> None:
         """Clear completed and active records and persist immediately."""
         self._records.clear()
