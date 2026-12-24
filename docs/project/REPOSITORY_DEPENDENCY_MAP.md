@@ -1,10 +1,10 @@
 # Repository Dependency Map
 
-**Generated:** 2026-12-23
+**Generated:** 2026-12-24
 
-- Files: **857**
-- Dependency edges: **4322**
-- Referenced files: **849**
+- Files: **878**
+- Dependency edges: **4444**
+- Referenced files: **870**
 - Reference coverage: **99.1%**
 - Broken Markdown links: **0**
 - Exact duplicate groups: **0**
@@ -50,7 +50,7 @@ Outbound dependencies: **20**
 ### Architecture decisions
 Canonical: `docs/adr/README.md`
 Inbound references: **11**
-Outbound dependencies: **17**
+Outbound dependencies: **20**
 
 ### Quality policy and register
 Canonical: `docs/quality/QUALITY_POLICY.md`
@@ -70,12 +70,12 @@ Outbound dependencies: **0**
 ### Translation review
 Canonical: `docs/i18n/TRANSLATION_REVIEW.md`
 Inbound references: **12**
-Outbound dependencies: **2**
+Outbound dependencies: **4**
 
 ### Compatibility evidence
 Canonical: `docs/project/FEATURE_AND_VALIDATION_MATRIX.md`
 Inbound references: **7**
-Outbound dependencies: **1**
+Outbound dependencies: **2**
 
 ### Validation policy and register
 Canonical: `docs/validation/VALIDATION_MAINTENANCE_POLICY.md`
@@ -100,7 +100,7 @@ Outbound dependencies: **26**
 ### Continuation package
 Canonical: `handoff/HANDOFF_INDEX.md`
 Inbound references: **22**
-Outbound dependencies: **91**
+Outbound dependencies: **93**
 
 ### Automation assets policy
 Canonical: `docs/automation-assets/AUTOMATION_ASSETS_POLICY.md`
@@ -145,7 +145,7 @@ Outbound dependencies: **0**
 ### Home Assistant Integration Quality Scale
 Canonical: `docs/quality-scale/QUALITY_SCALE_POLICY.md`
 Inbound references: **7**
-Outbound dependencies: **0**
+Outbound dependencies: **1**
 
 ## Interpretation
 

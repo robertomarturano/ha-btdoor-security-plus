@@ -15,4 +15,5 @@ L’action native du portail est `button.apri_cancello`. Le commutateur vocal es
 ## Current release
 
 - [1.1.0-rc.16](release/1.1.0-rc.16.md)
+- [1.1.0-rc.17](release/1.1.0-rc.17.md)
 - [1.1.0-rc.14](release/1.1.0-rc.14.md)

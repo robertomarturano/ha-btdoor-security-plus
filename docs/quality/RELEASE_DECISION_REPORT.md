@@ -1,6 +1,6 @@
 # Release Decision Report
 
-**Generated:** 2026-12-23
+**Generated:** 2026-12-24
 **Target:** 1.1.0 Final
 **Decision:** **BLOCKED**
 

@@ -30,3 +30,6 @@ Active ADRs use canonical 1.0/1.1 terminology. Foundation ADRs with provisional 
 - [ADR-0057 — Gate-Based Workflow and Project Health Dashboard](ADR-0057-gate-workflow-and-project-health-dashboard.md)
 - [ADR-0092 — Current-release compatibility and latest stable tools](ADR-0092-current-release-compatibility-and-latest-tools.md)
 - [ADR-0093 — Beta and stable release channels](ADR-0093-release-channels.md)
+- [ADR-0094 — Package name and integration version](ADR-0094-package-name-and-integration-version.md)
+- [ADR-0095 — SIP server verification with the provisioned chain](ADR-0095-sip-server-verification-with-provisioned-chain.md)
+- [ADR-0096 — Quality gate aligned with the official rules](ADR-0096-quality-gate-aligned-with-official-rules.md)

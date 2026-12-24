@@ -1,3 +1,14 @@
+## 1.1.0-rc.17 — Beta pre-release (2026-12-24)
+
+- "Verify SIP server certificate" now also uses the BTicino certificate chain received during setup, so it can work with the private BTicino authority. It remains off by default (ADR-0095).
+- With the option on, a missing or unreadable chain stops the connection with a clear error; there is no fallback to an unverified connection.
+- Certificate renewal also updates the stored chain path. The option description was updated in the 17 locales; native review is pending.
+- Declared that the integration is configured only from the user interface: a YAML entry now produces a Home Assistant repair notice instead of being ignored. This closes a Hassfest warning.
+- Every setup, reconfiguration and reauthentication field now has a description, in the 17 locales; native review is pending.
+- The user guides describe every setup field and every option.
+- The internal quality gate requires more than 95% coverage in every module and 100% of the configuration flow (ADR-0096).
+- Removed an installation identifier from the July runtime evidence.
+
 ## 1.1.0-rc.16 — Beta pre-release (2026-12-23)
 
 - Replaced the device-registry calls that Home Assistant removes in 2027.8 and 2027.12; device identifiers, names and gateway links are unchanged.

@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import CoreState, HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -110,6 +111,9 @@ _LOGGER = logging.getLogger(__name__)
 
 type BticinoConfigEntry = ConfigEntry[Any]
 
+# Setup is available only from the user interface, not from YAML.
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
 
 def _log_availability_transition(
     runtime: BTDoorRuntimeData, available: bool, entry_title: str
@@ -139,6 +143,7 @@ def _client_from_entry(entry: ConfigEntry, debug=None):
         server=data.get(CONF_SERVER, DEFAULT_SERVER),
         port=data.get(CONF_PORT, DEFAULT_PORT),
         verify_server=data.get(CONF_VERIFY_SERVER, DEFAULT_VERIFY_SERVER),
+        ca_chain_path=data.get(CONF_CA_CHAIN_PATH),
         debug_recorder=debug,
     )
 
@@ -649,6 +654,8 @@ async def _async_renew_certificate_if_needed(
             CONF_ID_DEVICE: provisioned.id_device,
         }
     )
+    if provisioned.ca_chain_path:
+        data[CONF_CA_CHAIN_PATH] = provisioned.ca_chain_path
     hass.config_entries.async_update_entry(entry, data=data)
     hass.bus.async_fire(
         EVENT_BUS,

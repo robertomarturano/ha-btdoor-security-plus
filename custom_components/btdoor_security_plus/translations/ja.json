@@ -13,8 +13,11 @@
           "verify_server": "SIPサーバー証明書を検証する"
         },
         "data_description": {
+          "email": "公式のDoor Entryアプリで使用しているMyHomeWebアカウントのメールアドレス。",
+          "password": "同じMyHomeWebアカウントのパスワード。SIP証明書を更新するため、Home Assistantに保存されます。",
           "device_name": "このHome Assistant SIPクライアント用にBTicinoクラウドに登録された名前。",
-          "verify_server": "有効にすると、Home AssistantはSIPサーバー証明書を信頼されたCAストアに照らして検証します。BTicinoは一部のシステムでプライベート証明書チェーンを使用しているため、このオプションを有効にするとSIP接続ができなくなる場合があります。この検証が無効の場合でも、クライアント証明書認証は有効なままです。"
+          "server": "BTicinoのSIPサーバーのアドレス。BTicinoが変更しない限り、提示された値のままにしてください。",
+          "verify_server": "有効にすると、Home Assistantは信頼されたCAと、設定時に受信したBTicinoの証明書チェーンを使用してSIPサーバー証明書を検証します。このチェーンがない場合やBTicinoが変更した場合は、チェーンを更新するかこのオプションを無効にするまで、ゲートの開放を含むSIP接続が機能しなくなります。この検証が無効の場合でも、クライアント証明書認証は有効なままです。"
         }
       },
       "select_gateway": {
@@ -22,6 +25,9 @@
         "description": "接続するBTicinoのシステム/ゲートウェイを選択してください。",
         "data": {
           "gateway_id": "ゲートウェイ"
+        },
+        "data_description": {
+          "gateway_id": "接続するDoor Entryゲートウェイ。一覧には、お使いのMyHomeWebアカウントに関連付けられたゲートウェイが表示されます。"
         }
       },
       "reconfigure": {
@@ -35,7 +41,11 @@
           "verify_server": "SIPサーバー証明書を検証する"
         },
         "data_description": {
-          "verify_server": "有効にすると、Home AssistantはSIPサーバー証明書を信頼されたCAストアに照らして検証します。BTicinoは一部のシステムでプライベート証明書チェーンを使用しているため、このオプションを有効にするとSIP接続ができなくなる場合があります。この検証が無効の場合でも、クライアント証明書認証は有効なままです。"
+          "email": "公式のDoor Entryアプリで使用しているMyHomeWebアカウントのメールアドレス。",
+          "password": "同じMyHomeWebアカウントのパスワード。SIP証明書を更新するため、Home Assistantに保存されます。",
+          "device_name": "このHome Assistant SIPクライアント用にBTicinoクラウドに登録された名前。",
+          "server": "BTicinoのSIPサーバーのアドレス。BTicinoが変更しない限り、提示された値のままにしてください。",
+          "verify_server": "有効にすると、Home Assistantは信頼されたCAと、設定時に受信したBTicinoの証明書チェーンを使用してSIPサーバー証明書を検証します。このチェーンがない場合やBTicinoが変更した場合は、チェーンを更新するかこのオプションを無効にするまで、ゲートの開放を含むSIP接続が機能しなくなります。この検証が無効の場合でも、クライアント証明書認証は有効なままです。"
         }
       },
       "reauth_confirm": {
@@ -44,6 +54,10 @@
         "data": {
           "email": "MyHomeWebのメールアドレス",
           "password": "MyHomeWebのパスワード"
+        },
+        "data_description": {
+          "email": "公式のDoor Entryアプリで使用しているMyHomeWebアカウントのメールアドレス。",
+          "password": "同じMyHomeWebアカウントのパスワード。SIP証明書を更新するため、Home Assistantに保存されます。"
         }
       }
     },

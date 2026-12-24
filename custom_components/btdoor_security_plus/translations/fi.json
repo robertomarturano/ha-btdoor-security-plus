@@ -13,8 +13,11 @@
           "verify_server": "Tarkista SIP-palvelimen varmenne"
         },
         "data_description": {
+          "email": "Virallisessa Door Entry -sovelluksessa käyttämäsi MyHomeWeb-tilin sähköpostiosoite.",
+          "password": "Saman MyHomeWeb-tilin salasana. Home Assistant tallentaa sen SIP-varmenteen uusimista varten.",
           "device_name": "BTicinon pilveen tälle Home Assistantin SIP-asiakkaalle rekisteröity nimi.",
-          "verify_server": "Kun tämä on käytössä, Home Assistant tarkistaa SIP-palvelimen varmenteen luotettujen CA-varmenteiden säilöä vasten. BTicino käyttää joissakin järjestelmissä yksityistä varmenneketjua, joten asetuksen ottaminen käyttöön voi estää SIP-yhteyden. Asiakasvarmenteella tehtävä todennus pysyy käytössä, vaikka tämä tarkistus olisi poistettu käytöstä."
+          "server": "BTicinon SIP-palvelimen osoite. Säilytä ehdotettu arvo, ellei BTicino muuta sitä.",
+          "verify_server": "Kun tämä on käytössä, Home Assistant tarkistaa SIP-palvelimen varmenteen luotettujen CA-varmenteiden ja määrityksen aikana saadun BTicino-varmenneketjun avulla. Jos ketju puuttuu tai BTicino muuttaa sitä, SIP-yhteys ja portin avaaminen eivät toimi, ennen kuin ketju päivitetään tai asetus poistetaan käytöstä. Asiakasvarmenteella tehtävä todennus pysyy käytössä, vaikka tämä tarkistus olisi poistettu käytöstä."
         }
       },
       "select_gateway": {
@@ -22,6 +25,9 @@
         "description": "Valitse yhdistettävä BTicino-järjestelmä/-yhdyskäytävä.",
         "data": {
           "gateway_id": "Yhdyskäytävä"
+        },
+        "data_description": {
+          "gateway_id": "Yhdistettävä Door Entry -yhdyskäytävä. Luettelossa näkyvät MyHomeWeb-tiliisi liitetyt yhdyskäytävät."
         }
       },
       "reconfigure": {
@@ -35,7 +41,11 @@
           "verify_server": "Tarkista SIP-palvelimen varmenne"
         },
         "data_description": {
-          "verify_server": "Kun tämä on käytössä, Home Assistant tarkistaa SIP-palvelimen varmenteen luotettujen CA-varmenteiden säilöä vasten. BTicino käyttää joissakin järjestelmissä yksityistä varmenneketjua, joten asetuksen ottaminen käyttöön voi estää SIP-yhteyden. Asiakasvarmenteella tehtävä todennus pysyy käytössä, vaikka tämä tarkistus olisi poistettu käytöstä."
+          "email": "Virallisessa Door Entry -sovelluksessa käyttämäsi MyHomeWeb-tilin sähköpostiosoite.",
+          "password": "Saman MyHomeWeb-tilin salasana. Home Assistant tallentaa sen SIP-varmenteen uusimista varten.",
+          "device_name": "BTicinon pilveen tälle Home Assistantin SIP-asiakkaalle rekisteröity nimi.",
+          "server": "BTicinon SIP-palvelimen osoite. Säilytä ehdotettu arvo, ellei BTicino muuta sitä.",
+          "verify_server": "Kun tämä on käytössä, Home Assistant tarkistaa SIP-palvelimen varmenteen luotettujen CA-varmenteiden ja määrityksen aikana saadun BTicino-varmenneketjun avulla. Jos ketju puuttuu tai BTicino muuttaa sitä, SIP-yhteys ja portin avaaminen eivät toimi, ennen kuin ketju päivitetään tai asetus poistetaan käytöstä. Asiakasvarmenteella tehtävä todennus pysyy käytössä, vaikka tämä tarkistus olisi poistettu käytöstä."
         }
       },
       "reauth_confirm": {
@@ -44,6 +54,10 @@
         "data": {
           "email": "MyHomeWeb-sähköposti",
           "password": "MyHomeWeb-salasana"
+        },
+        "data_description": {
+          "email": "Virallisessa Door Entry -sovelluksessa käyttämäsi MyHomeWeb-tilin sähköpostiosoite.",
+          "password": "Saman MyHomeWeb-tilin salasana. Home Assistant tallentaa sen SIP-varmenteen uusimista varten."
         }
       }
     },

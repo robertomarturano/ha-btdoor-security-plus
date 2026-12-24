@@ -13,8 +13,11 @@
           "verify_server": "驗證 SIP 伺服器憑證"
         },
         "data_description": {
+          "email": "您在官方 Door Entry 應用程式中使用的 MyHomeWeb 帳戶的電子郵件地址。",
+          "password": "同一個 MyHomeWeb 帳戶的密碼。Home Assistant 會儲存此密碼，以便更新 SIP 憑證。",
           "device_name": "此 Home Assistant SIP 用戶端在 BTicino 雲端註冊的名稱。",
-          "verify_server": "啟用後，Home Assistant 會依據受信任的 CA 存放區驗證 SIP 伺服器憑證。BTicino 在部分系統上使用私有憑證鏈，因此啟用此選項可能導致 SIP 無法連線。即使停用此項檢查，用戶端憑證身分驗證仍會維持啟用。"
+          "server": "BTicino SIP 伺服器的位址。除非 BTicino 變更，否則請保留建議值。",
+          "verify_server": "啟用後，Home Assistant 會使用受信任的 CA 和設定期間收到的 BTicino 憑證鏈驗證 SIP 伺服器憑證。如果該憑證鏈遺失或遭 BTicino 變更，SIP 連線（包括開門功能）將無法使用，直到更新憑證鏈或停用此選項。即使停用此項檢查，用戶端憑證身分驗證仍會維持啟用。"
         }
       },
       "select_gateway": {
@@ -22,6 +25,9 @@
         "description": "選擇要連線的 BTicino 住宅系統/閘道器。",
         "data": {
           "gateway_id": "閘道器"
+        },
+        "data_description": {
+          "gateway_id": "要連線的 Door Entry 閘道器。清單會顯示與您的 MyHomeWeb 帳戶相關聯的閘道器。"
         }
       },
       "reconfigure": {
@@ -35,7 +41,11 @@
           "verify_server": "驗證 SIP 伺服器憑證"
         },
         "data_description": {
-          "verify_server": "啟用後，Home Assistant 會依據受信任的 CA 存放區驗證 SIP 伺服器憑證。BTicino 在部分系統上使用私有憑證鏈，因此啟用此選項可能導致 SIP 無法連線。即使停用此項檢查，用戶端憑證身分驗證仍會維持啟用。"
+          "email": "您在官方 Door Entry 應用程式中使用的 MyHomeWeb 帳戶的電子郵件地址。",
+          "password": "同一個 MyHomeWeb 帳戶的密碼。Home Assistant 會儲存此密碼，以便更新 SIP 憑證。",
+          "device_name": "此 Home Assistant SIP 用戶端在 BTicino 雲端註冊的名稱。",
+          "server": "BTicino SIP 伺服器的位址。除非 BTicino 變更，否則請保留建議值。",
+          "verify_server": "啟用後，Home Assistant 會使用受信任的 CA 和設定期間收到的 BTicino 憑證鏈驗證 SIP 伺服器憑證。如果該憑證鏈遺失或遭 BTicino 變更，SIP 連線（包括開門功能）將無法使用，直到更新憑證鏈或停用此選項。即使停用此項檢查，用戶端憑證身分驗證仍會維持啟用。"
         }
       },
       "reauth_confirm": {
@@ -44,6 +54,10 @@
         "data": {
           "email": "MyHomeWeb 電子郵件",
           "password": "MyHomeWeb 密碼"
+        },
+        "data_description": {
+          "email": "您在官方 Door Entry 應用程式中使用的 MyHomeWeb 帳戶的電子郵件地址。",
+          "password": "同一個 MyHomeWeb 帳戶的密碼。Home Assistant 會儲存此密碼，以便更新 SIP 憑證。"
         }
       }
     },

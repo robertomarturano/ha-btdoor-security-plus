@@ -1,6 +1,6 @@
 # Compatibility Certification Report
 
-**Generated:** 2026-12-23
+**Generated:** 2026-12-24
 
 ## Result
 
@@ -19,7 +19,7 @@ HACS lifecycle: **PENDING**
 - PASS — manifest:iot_class
 - PASS — manifest:requirements
 - PASS — domain_directory_match
-- PASS — version_is_rc16
+- PASS — version_is_rc17
 - PASS — requirements_pinned
 - PASS — config_flow_present
 - PASS — translations_present

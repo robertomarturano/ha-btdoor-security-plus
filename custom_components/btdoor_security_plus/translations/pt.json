@@ -13,8 +13,11 @@
           "verify_server": "Verificar o certificado do servidor SIP"
         },
         "data_description": {
+          "email": "Endereço de e-mail da conta MyHomeWeb que utiliza na aplicação oficial Door Entry.",
+          "password": "Palavra-passe da mesma conta MyHomeWeb. O Home Assistant guarda-a para renovar o certificado SIP.",
           "device_name": "Nome registado na cloud BTicino para este cliente SIP do Home Assistant.",
-          "verify_server": "Quando esta opção está ativada, o Home Assistant valida o certificado do servidor SIP com base no repositório de CA fidedignas. A BTicino utiliza uma cadeia de certificados privada em alguns sistemas, pelo que ativar esta opção pode impedir a ligação SIP. A autenticação por certificado de cliente permanece ativa mesmo quando esta verificação está desativada."
+          "server": "Endereço do servidor SIP da BTicino. Mantenha o valor proposto, a menos que a BTicino o altere.",
+          "verify_server": "Quando esta opção está ativada, o Home Assistant verifica o certificado do servidor SIP com base nas CA fidedignas e na cadeia de certificados da BTicino recebida durante a configuração. Se essa cadeia estiver em falta ou a BTicino a alterar, a ligação SIP, incluindo a abertura do portão, deixa de funcionar até a cadeia ser atualizada ou esta opção ser desativada. A autenticação por certificado de cliente permanece ativa mesmo quando esta verificação está desativada."
         }
       },
       "select_gateway": {
@@ -22,6 +25,9 @@
         "description": "Escolha a instalação/gateway BTicino a ligar.",
         "data": {
           "gateway_id": "Gateway"
+        },
+        "data_description": {
+          "gateway_id": "Gateway Door Entry a ligar. A lista mostra os gateways associados à sua conta MyHomeWeb."
         }
       },
       "reconfigure": {
@@ -35,7 +41,11 @@
           "verify_server": "Verificar o certificado do servidor SIP"
         },
         "data_description": {
-          "verify_server": "Quando esta opção está ativada, o Home Assistant valida o certificado do servidor SIP com base no repositório de CA fidedignas. A BTicino utiliza uma cadeia de certificados privada em alguns sistemas, pelo que ativar esta opção pode impedir a ligação SIP. A autenticação por certificado de cliente permanece ativa mesmo quando esta verificação está desativada."
+          "email": "Endereço de e-mail da conta MyHomeWeb que utiliza na aplicação oficial Door Entry.",
+          "password": "Palavra-passe da mesma conta MyHomeWeb. O Home Assistant guarda-a para renovar o certificado SIP.",
+          "device_name": "Nome registado na cloud BTicino para este cliente SIP do Home Assistant.",
+          "server": "Endereço do servidor SIP da BTicino. Mantenha o valor proposto, a menos que a BTicino o altere.",
+          "verify_server": "Quando esta opção está ativada, o Home Assistant verifica o certificado do servidor SIP com base nas CA fidedignas e na cadeia de certificados da BTicino recebida durante a configuração. Se essa cadeia estiver em falta ou a BTicino a alterar, a ligação SIP, incluindo a abertura do portão, deixa de funcionar até a cadeia ser atualizada ou esta opção ser desativada. A autenticação por certificado de cliente permanece ativa mesmo quando esta verificação está desativada."
         }
       },
       "reauth_confirm": {
@@ -44,6 +54,10 @@
         "data": {
           "email": "E-mail MyHomeWeb",
           "password": "Palavra-passe MyHomeWeb"
+        },
+        "data_description": {
+          "email": "Endereço de e-mail da conta MyHomeWeb que utiliza na aplicação oficial Door Entry.",
+          "password": "Palavra-passe da mesma conta MyHomeWeb. O Home Assistant guarda-a para renovar o certificado SIP."
         }
       }
     },

@@ -1,6 +1,6 @@
 # Decision Traceability
 
-**Generated:** 2026-12-23
+**Generated:** 2026-12-24
 
 | Decision | ADR | Roadmap | CHANGELOG | Engineering Notebook | Release evidence |
 |---|---|---|---|---|---|

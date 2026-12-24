@@ -1,6 +1,6 @@
 # Runtime Certification Report
 
-**Generated:** 2026-12-23
+**Generated:** 2026-12-24
 
 ## Result
 
@@ -12,7 +12,7 @@ Home Assistant target runtime: **PENDING**
 
 Command: `python -m pytest -q -p no:cacheprovider tests/test_governance_automation.py tests/test_project_health_dashboard.py tests/test_quality_release_intelligence.py tests/test_repository_rationalization.py tests/test_rc15_repository_integrity.py`
 
-Duration: 0.895 s
+Duration: 0.853 s
 
 Exit code: 0
 

@@ -44,7 +44,7 @@
       "status": "PASS WITH CONDITIONS",
       "evidence": [
         "docs/quality/QUALITY_REVIEW_REGISTER.md",
-        "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md",
+        "docs/validation/VALIDATION_REPORT_1.1.0-rc.17.md",
         "docs/quality/evidence_register.json",
         "docs/quality/risk_register.json",
         "docs/quality/release_decision.json",
@@ -62,7 +62,7 @@
         "docs/security/SECURITY_POLICY.md",
         "docs/validation/OCTOBER_2026_VALIDATION_STATUS.md"
       ],
-      "next_action": "Complete target security review; observed TLS server verification is disabled. Credentials remain outside package inputs."
+      "next_action": "Complete target security review; TLS server verification is available but disabled on the target. Credentials remain outside package inputs."
     },
     {
       "id": "performance",
@@ -134,7 +134,7 @@
       "status": "PASS",
       "evidence": [
         "docs/validation/VALIDATION_REGISTER.md",
-        "docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md"
+        "docs/validation/VALIDATION_REPORT_1.1.0-rc.17.md"
       ],
       "next_action": "Regenerate evidence after every package change."
     },
@@ -147,7 +147,7 @@
       "evidence": [
         "docs/repository/validations/1.1.0-final.md"
       ],
-      "next_action": "Beta pre-release v1.1.0-rc.15 is public with HACS and Hassfest green. The stable publication is not started and requires APPROVED."
+      "next_action": "Beta pre-release v1.1.0-rc.16 is public with HACS and Hassfest green. The stable publication is not started and requires APPROVED."
     },
     {
       "id": "continuity",

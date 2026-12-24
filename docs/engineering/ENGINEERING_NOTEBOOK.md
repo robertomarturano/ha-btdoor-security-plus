@@ -206,3 +206,37 @@ Remove the device-registry calls with a 2027 deadline and the setup import that 
 
 ### Decisions
 Lookups are limited to the configuration entry, because identifiers are no longer unique across entries. All setup subsystems are loaded together in the import executor. Evidence: [report](../validation/DEVICE_MODEL_MIGRATION_2026-12-23.md).
+
+## Installation of 1.1.0-rc.16 — 2026-12-23
+
+The certificates are stored inside the component folder, so an update must replace single files and never the folder. The registry before and after the restart differs only in the version, which confirms the device model migration on a real installation. Evidence: [report](../validation/INSTALLATION_1.1.0-rc.16_2026-12-23.md).
+
+## Hassfest configuration-schema warning — 2026-12-23
+
+`async_setup` registers services and intents and ignores YAML. `CONFIG_SCHEMA` now uses `config_entry_only_config_schema`, available from Home Assistant 2026.1. Hassfest itself runs only on GitHub, so the warning is confirmed closed at the next publication.
+
+## SIP server verification — 2026-12-24
+
+### Goal
+Find out whether the SIP server certificate can be verified, then make the existing option usable.
+
+### Findings
+- The server presents a private BTicino chain. The provisioned `ca-chain.pem` holds only the intermediate, identical to the one presented by the server.
+- The option used the system authorities only, so it could never succeed on this server. Loading the chain is not enough either: OpenSSL also needs the partial-chain flag, because the root is missing.
+- Certificate renewal did not store the chain path.
+
+### Decisions
+Accept the provisioned intermediate, keep the name check, fail closed and keep the option off by default: [ADR-0095](../adr/ADR-0095-sip-server-verification-with-provisioned-chain.md). The tests use a real TLS server on the local host with a private chain, not a simulated context. Evidence: [report](../validation/SIP_SERVER_VERIFICATION_2026-12-24.md).
+
+## Quality gate alignment — 2026-12-24
+
+### Goal
+Make the internal Gold gate as strict as the official Quality Scale rules, and close the gaps it was hiding.
+
+### Findings
+- Total coverage hid 21 modules at 95% or less, among them `sip_client.py` and `__init__.py`.
+- Four form fields had no description and the guides described only part of the setup.
+- The new failure tests found no defect. `_async_close` in `sip_client.py` has no caller in the integration; it was left in place because removing it is not part of this work.
+
+### Decisions
+Measure every module, require 100% of the configuration flow and compare the guides with the interface names: [ADR-0096](../adr/ADR-0096-quality-gate-aligned-with-official-rules.md). Evidence: [report](../validation/QUALITY_GATE_ALIGNMENT_2026-12-24.md).

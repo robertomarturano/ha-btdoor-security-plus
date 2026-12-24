@@ -13,8 +13,11 @@
           "verify_server": "Weryfikacja certyfikatu serwera SIP"
         },
         "data_description": {
+          "email": "Adres e-mail konta MyHomeWeb używanego w oficjalnej aplikacji Door Entry.",
+          "password": "Hasło do tego samego konta MyHomeWeb. Home Assistant przechowuje je, aby odnawiać certyfikat SIP.",
           "device_name": "Nazwa zarejestrowana w chmurze BTicino dla tego klienta SIP Home Assistanta.",
-          "verify_server": "Po włączeniu Home Assistant weryfikuje certyfikat serwera SIP względem magazynu zaufanych CA. W niektórych systemach BTicino używa prywatnego łańcucha certyfikatów, dlatego włączenie tej opcji może uniemożliwić połączenie SIP. Uwierzytelnianie certyfikatem klienta pozostaje aktywne nawet wtedy, gdy ta weryfikacja jest wyłączona."
+          "server": "Adres serwera SIP firmy BTicino. Pozostaw proponowaną wartość, chyba że BTicino ją zmieni.",
+          "verify_server": "Po włączeniu Home Assistant weryfikuje certyfikat serwera SIP względem zaufanych CA oraz łańcucha certyfikatów BTicino otrzymanego podczas konfiguracji. Jeśli tego łańcucha brakuje lub BTicino go zmieni, połączenie SIP, w tym otwieranie bramy, nie będzie działać do czasu zaktualizowania łańcucha lub wyłączenia tej opcji. Uwierzytelnianie certyfikatem klienta pozostaje aktywne nawet wtedy, gdy ta weryfikacja jest wyłączona."
         }
       },
       "select_gateway": {
@@ -22,6 +25,9 @@
         "description": "Wybierz instalację/bramkę BTicino, z którą chcesz się połączyć.",
         "data": {
           "gateway_id": "Bramka"
+        },
+        "data_description": {
+          "gateway_id": "Bramka Door Entry do połączenia. Lista zawiera bramki powiązane z Twoim kontem MyHomeWeb."
         }
       },
       "reconfigure": {
@@ -35,7 +41,11 @@
           "verify_server": "Weryfikacja certyfikatu serwera SIP"
         },
         "data_description": {
-          "verify_server": "Po włączeniu Home Assistant weryfikuje certyfikat serwera SIP względem magazynu zaufanych CA. W niektórych systemach BTicino używa prywatnego łańcucha certyfikatów, dlatego włączenie tej opcji może uniemożliwić połączenie SIP. Uwierzytelnianie certyfikatem klienta pozostaje aktywne nawet wtedy, gdy ta weryfikacja jest wyłączona."
+          "email": "Adres e-mail konta MyHomeWeb używanego w oficjalnej aplikacji Door Entry.",
+          "password": "Hasło do tego samego konta MyHomeWeb. Home Assistant przechowuje je, aby odnawiać certyfikat SIP.",
+          "device_name": "Nazwa zarejestrowana w chmurze BTicino dla tego klienta SIP Home Assistanta.",
+          "server": "Adres serwera SIP firmy BTicino. Pozostaw proponowaną wartość, chyba że BTicino ją zmieni.",
+          "verify_server": "Po włączeniu Home Assistant weryfikuje certyfikat serwera SIP względem zaufanych CA oraz łańcucha certyfikatów BTicino otrzymanego podczas konfiguracji. Jeśli tego łańcucha brakuje lub BTicino go zmieni, połączenie SIP, w tym otwieranie bramy, nie będzie działać do czasu zaktualizowania łańcucha lub wyłączenia tej opcji. Uwierzytelnianie certyfikatem klienta pozostaje aktywne nawet wtedy, gdy ta weryfikacja jest wyłączona."
         }
       },
       "reauth_confirm": {
@@ -44,6 +54,10 @@
         "data": {
           "email": "Adres e-mail MyHomeWeb",
           "password": "Hasło MyHomeWeb"
+        },
+        "data_description": {
+          "email": "Adres e-mail konta MyHomeWeb używanego w oficjalnej aplikacji Door Entry.",
+          "password": "Hasło do tego samego konta MyHomeWeb. Home Assistant przechowuje je, aby odnawiać certyfikat SIP."
         }
       }
     },

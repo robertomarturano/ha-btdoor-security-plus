@@ -13,8 +13,11 @@
           "verify_server": "SIP 서버 인증서 검증"
         },
         "data_description": {
+          "email": "공식 Door Entry 앱에서 사용하는 MyHomeWeb 계정의 이메일 주소입니다.",
+          "password": "같은 MyHomeWeb 계정의 비밀번호입니다. Home Assistant는 SIP 인증서를 갱신하기 위해 이를 저장합니다.",
           "device_name": "이 Home Assistant SIP 클라이언트에 대해 BTicino 클라우드에 등록된 이름입니다.",
-          "verify_server": "활성화하면 Home Assistant가 신뢰할 수 있는 CA 저장소를 기준으로 SIP 서버 인증서를 검증합니다. BTicino는 일부 시스템에서 사설 인증서 체인을 사용하므로 이 옵션을 활성화하면 SIP 연결이 되지 않을 수 있습니다. 이 검증을 비활성화해도 클라이언트 인증서 인증은 계속 활성 상태로 유지됩니다."
+          "server": "BTicino SIP 서버의 주소입니다. BTicino가 변경하지 않는 한 제안된 값을 유지하세요.",
+          "verify_server": "활성화하면 Home Assistant가 신뢰할 수 있는 CA와 설정 중에 받은 BTicino 인증서 체인을 사용하여 SIP 서버 인증서를 검증합니다. 이 체인이 없거나 BTicino가 체인을 변경하면, 체인을 업데이트하거나 이 옵션을 비활성화할 때까지 대문 열기를 포함한 SIP 연결이 작동하지 않습니다. 이 검증을 비활성화해도 클라이언트 인증서 인증은 계속 활성 상태로 유지됩니다."
         }
       },
       "select_gateway": {
@@ -22,6 +25,9 @@
         "description": "연결할 BTicino 시스템/게이트웨이를 선택해 주세요.",
         "data": {
           "gateway_id": "게이트웨이"
+        },
+        "data_description": {
+          "gateway_id": "연결할 Door Entry 게이트웨이입니다. 목록에는 MyHomeWeb 계정에 연결된 게이트웨이가 표시됩니다."
         }
       },
       "reconfigure": {
@@ -35,7 +41,11 @@
           "verify_server": "SIP 서버 인증서 검증"
         },
         "data_description": {
-          "verify_server": "활성화하면 Home Assistant가 신뢰할 수 있는 CA 저장소를 기준으로 SIP 서버 인증서를 검증합니다. BTicino는 일부 시스템에서 사설 인증서 체인을 사용하므로 이 옵션을 활성화하면 SIP 연결이 되지 않을 수 있습니다. 이 검증을 비활성화해도 클라이언트 인증서 인증은 계속 활성 상태로 유지됩니다."
+          "email": "공식 Door Entry 앱에서 사용하는 MyHomeWeb 계정의 이메일 주소입니다.",
+          "password": "같은 MyHomeWeb 계정의 비밀번호입니다. Home Assistant는 SIP 인증서를 갱신하기 위해 이를 저장합니다.",
+          "device_name": "이 Home Assistant SIP 클라이언트에 대해 BTicino 클라우드에 등록된 이름입니다.",
+          "server": "BTicino SIP 서버의 주소입니다. BTicino가 변경하지 않는 한 제안된 값을 유지하세요.",
+          "verify_server": "활성화하면 Home Assistant가 신뢰할 수 있는 CA와 설정 중에 받은 BTicino 인증서 체인을 사용하여 SIP 서버 인증서를 검증합니다. 이 체인이 없거나 BTicino가 체인을 변경하면, 체인을 업데이트하거나 이 옵션을 비활성화할 때까지 대문 열기를 포함한 SIP 연결이 작동하지 않습니다. 이 검증을 비활성화해도 클라이언트 인증서 인증은 계속 활성 상태로 유지됩니다."
         }
       },
       "reauth_confirm": {
@@ -44,6 +54,10 @@
         "data": {
           "email": "MyHomeWeb 이메일",
           "password": "MyHomeWeb 비밀번호"
+        },
+        "data_description": {
+          "email": "공식 Door Entry 앱에서 사용하는 MyHomeWeb 계정의 이메일 주소입니다.",
+          "password": "같은 MyHomeWeb 계정의 비밀번호입니다. Home Assistant는 SIP 인증서를 갱신하기 위해 이를 저장합니다."
         }
       }
     },

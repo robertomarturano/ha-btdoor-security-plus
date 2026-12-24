@@ -1,6 +1,6 @@
 # Home Assistant Integration Quality Scale Report
 
-**Generated:** 2026-12-23
+**Generated:** 2026-12-24
 **Assessment:** self-assessment for a custom integration; not an official Home Assistant grade
 **Achieved tier:** **GOLD**
 **Project target:** **GOLD**
@@ -24,8 +24,8 @@
 | Bronze | `appropriate-polling` | EXEMPT | Manifest declares cloud_push; no fixed polling interval is required. |
 | Bronze | `brands` | DONE | Brand assets are present. |
 | Bronze | `common-modules` | DONE | Shared entity and constants modules are present. |
-| Bronze | `config-flow-test-coverage` | DONE | Dedicated behavioural coverage proves all config-flow outcomes. |
-| Bronze | `config-flow` | DONE | UI config flow is enabled. |
+| Bronze | `config-flow-test-coverage` | DONE | Dedicated behavioural tests prove all config-flow outcomes and config_flow.py is fully covered. |
+| Bronze | `config-flow` | DONE | UI config flow is enabled and every form field has a description. |
 | Bronze | `dependency-transparency` | DONE | All manifest dependencies are pinned. |
 | Bronze | `docs-actions` | DONE | Action/service documentation detected. |
 | Bronze | `docs-triggers` | EXEMPT | No custom device trigger module is registered. |
@@ -42,14 +42,14 @@
 | Bronze | `unique-config-entry` | DONE | Duplicate-entry prevention detected. |
 | Silver | `action-exceptions` | DONE | Home Assistant service/action exceptions detected. |
 | Silver | `config-entry-unloading` | DONE | Config entry unloading is implemented. |
-| Silver | `docs-configuration-parameters` | DONE | Configuration/options documentation detected. |
-| Silver | `docs-installation-parameters` | DONE | Installation parameters are described. |
+| Silver | `docs-configuration-parameters` | DONE | Every option is described by its interface name in all complete user guides. |
+| Silver | `docs-installation-parameters` | DONE | Every setup field is described by its interface name in all complete user guides. |
 | Silver | `entity-unavailable` | DONE | Entity availability handling detected. |
 | Silver | `integration-owner` | DONE | Integration owner is declared. |
 | Silver | `log-when-unavailable` | DONE | Availability transition logging detected. |
 | Silver | `parallel-updates` | DONE | Platform parallel update limits are declared. |
 | Silver | `reauthentication-flow` | DONE | Reauthentication flow detected. |
-| Silver | `test-coverage` | DONE | Measured integration coverage is 95.01%; above 95% is required. |
+| Silver | `test-coverage` | DONE | Measured integration coverage is 99.07%; the lowest module is at 95.24% and above 95% is required in every module. |
 | Gold | `devices` | DONE | Device registry integration detected. |
 | Gold | `diagnostics` | DONE | Diagnostics are implemented. |
 | Gold | `discovery-update-info` | EXEMPT | No supported network discovery mechanism is currently declared. |

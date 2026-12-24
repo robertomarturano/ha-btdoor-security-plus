@@ -10,6 +10,8 @@ These results apply to that candidate, not automatically to this existing local 
 The authoritative scope, provenance, current workspace and next steps are in the [October validation status](docs/validation/OCTOBER_2026_VALIDATION_STATUS.md). Older results and resume instructions below are retained as historical context and are superseded where they conflict with this checkpoint.
 <!-- checkpoint-2026-10-30:end -->
 
+**Update, 23 December 2026:** version `1.1.0-rc.16` replaced that candidate on the installed system ([evidence](docs/validation/INSTALLATION_1.1.0-rc.16_2026-12-23.md)). The checkpoint above is history.
+
 **BTDoor Security+** is the access, video-door-entry, and security module of the broader **BTDoor Platform** for Home Assistant.
 
 The current 1.x line consolidates the stable BTDoor core. Later roadmap series cover the wider BTicino/Netatmo ecosystem, the public SDK and extension framework, whole-home intelligence, and enterprise or installer capabilities. Planned capabilities are documented in the roadmap and are not presented as current runtime features.
@@ -24,9 +26,9 @@ The current 1.x line consolidates the stable BTDoor core. Later roadmap series c
 
 ## Current release
 
-**1.1.0-rc.16**
+**1.1.0-rc.17**
 
-This is a release candidate on the road to 1.1.0 Final. See the [RC.16 release notes](docs/release/1.1.0-rc.16.md), the [changelog](CHANGELOG.md), and the [release checklist](docs/release/RELEASE_CHECKLIST.md) for the current status and remaining validation work.
+This is a release candidate on the road to 1.1.0 Final. See the [RC.17 release notes](docs/release/1.1.0-rc.17.md), the [changelog](CHANGELOG.md), and the [release checklist](docs/release/RELEASE_CHECKLIST.md) for the current status and remaining validation work.
 
 ## Implemented entity surface
 
@@ -48,7 +50,7 @@ Gate opening is security-sensitive. Limit exposure to trusted households and ena
 
 Two channels are available ([ADR-0093](docs/adr/ADR-0093-release-channels.md)):
 
-- **Beta** — branch `beta`, pre-releases such as `v1.1.0-rc.16`. Enable pre-releases for this repository in HACS to receive them.
+- **Beta** — branch `beta`, pre-releases such as `v1.1.0-rc.17`. Enable pre-releases for this repository in HACS to receive them.
 - **Stable** — branch `main`. No stable release has been published yet.
 
 Install through HACS as a custom repository, or copy `custom_components/btdoor_security_plus` into the Home Assistant configuration directory and restart Home Assistant.

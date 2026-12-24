@@ -1,10 +1,10 @@
 # Repository Inventory
 
-**Generated:** 2026-12-23  
+**Generated:** 2026-12-24  
 **Package:** `1.1.0-rc.15-phase7c-github-publication-ready`  
 **Purpose:** canonical inventory of every active file in the exact package during Phase 7C assessment.
 
-**Active file count:** 857
+**Active file count:** 878
 
 ## Active files
 
@@ -224,6 +224,9 @@
 - `docs/adr/ADR-0091-github-sandbox-validation-gate.md`
 - `docs/adr/ADR-0092-current-release-compatibility-and-latest-tools.md`
 - `docs/adr/ADR-0093-release-channels.md`
+- `docs/adr/ADR-0094-package-name-and-integration-version.md`
+- `docs/adr/ADR-0095-sip-server-verification-with-provisioned-chain.md`
+- `docs/adr/ADR-0096-quality-gate-aligned-with-official-rules.md`
 - `docs/adr/README.md`
 - `docs/ai/AI_OVERVIEW.md`
 - `docs/ai/AI_PLATFORM.md`
@@ -318,6 +321,7 @@
 - `docs/de/release/1.1.0-rc.14.md`
 - `docs/de/release/1.1.0-rc.15.md`
 - `docs/de/release/1.1.0-rc.16.md`
+- `docs/de/release/1.1.0-rc.17.md`
 - `docs/de/release/compatibility.md`
 - `docs/de/tests/test-strategy.md`
 - `docs/de/translations/style-guide.md`
@@ -350,6 +354,7 @@
 - `docs/en/release/1.1.0-rc.14.md`
 - `docs/en/release/1.1.0-rc.15.md`
 - `docs/en/release/1.1.0-rc.16.md`
+- `docs/en/release/1.1.0-rc.17.md`
 - `docs/en/release/compatibility.md`
 - `docs/en/tests/test-strategy.md`
 - `docs/en/translations/style-guide.md`
@@ -368,6 +373,7 @@
 - `docs/es/release/1.1.0-rc.14.md`
 - `docs/es/release/1.1.0-rc.15.md`
 - `docs/es/release/1.1.0-rc.16.md`
+- `docs/es/release/1.1.0-rc.17.md`
 - `docs/es/release/compatibility.md`
 - `docs/es/tests/test-strategy.md`
 - `docs/es/translations/style-guide.md`
@@ -382,6 +388,7 @@
 - `docs/fr/release/1.1.0-rc.14.md`
 - `docs/fr/release/1.1.0-rc.15.md`
 - `docs/fr/release/1.1.0-rc.16.md`
+- `docs/fr/release/1.1.0-rc.17.md`
 - `docs/fr/release/compatibility.md`
 - `docs/fr/tests/test-strategy.md`
 - `docs/fr/translations/style-guide.md`
@@ -410,6 +417,8 @@
 - `docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.11.md`
 - `docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.15-governance.md`
 - `docs/i18n/TRANSLATION_REVIEW_1.1.0-rc.15-interface.md`
+- `docs/i18n/TRANSLATION_REVIEW_FORM_DESCRIPTIONS.md`
+- `docs/i18n/TRANSLATION_REVIEW_SIP_SERVER_VERIFICATION.md`
 - `docs/i18n/language_registry.json`
 - `docs/index.md`
 - `docs/install/README.md`
@@ -421,6 +430,7 @@
 - `docs/it/release/1.1.0-rc.14.md`
 - `docs/it/release/1.1.0-rc.15.md`
 - `docs/it/release/1.1.0-rc.16.md`
+- `docs/it/release/1.1.0-rc.17.md`
 - `docs/it/release/compatibility.md`
 - `docs/it/tests/test-strategy.md`
 - `docs/it/translations/style-guide.md`
@@ -435,6 +445,7 @@
 - `docs/nl/release/1.1.0-rc.14.md`
 - `docs/nl/release/1.1.0-rc.15.md`
 - `docs/nl/release/1.1.0-rc.16.md`
+- `docs/nl/release/1.1.0-rc.17.md`
 - `docs/nl/release/compatibility.md`
 - `docs/nl/tests/test-strategy.md`
 - `docs/nl/translations/style-guide.md`
@@ -536,6 +547,7 @@
 - `docs/release/1.1.0-rc.14.md`
 - `docs/release/1.1.0-rc.15.md`
 - `docs/release/1.1.0-rc.16.md`
+- `docs/release/1.1.0-rc.17.md`
 - `docs/release/DOCUMENTATION_CHANGELOG.md`
 - `docs/release/DOCUMENT_INVENTORY_1.1.0-rc.14.md`
 - `docs/release/HISTORICAL_PROVENANCE.md`
@@ -603,19 +615,23 @@
 - `docs/validation/GITHUB_SANDBOX_REMEDIATION_REPORT_2026-07-27.md`
 - `docs/validation/GITHUB_SANDBOX_VALIDATION.md`
 - `docs/validation/GITHUB_VALIDATION_ERROR_REMEDIATION_2026-07-27.md`
+- `docs/validation/INSTALLATION_1.1.0-rc.16_2026-12-23.md`
 - `docs/validation/LINUX_CANDIDATE_VALIDATION_2026-10-27.md`
 - `docs/validation/LINUX_VALIDATION_2026-10-27.md`
 - `docs/validation/LIVE_VALIDATION_2026-10-28.md`
 - `docs/validation/LOCAL_RECONCILIATION_2026-12-23.md`
 - `docs/validation/OCTOBER_2026_VALIDATION_STATUS.md`
 - `docs/validation/POST_RESTART_VALIDATION_2026-10-30.md`
+- `docs/validation/QUALITY_GATE_ALIGNMENT_2026-12-24.md`
 - `docs/validation/README.md`
 - `docs/validation/RELEASE_CHANNELS_2026-12-23.md`
 - `docs/validation/RUFF_RESIDUAL_REMEDIATION_2026-10-27.md`
+- `docs/validation/SIP_SERVER_VERIFICATION_2026-12-24.md`
 - `docs/validation/VALIDATION_MAINTENANCE_POLICY.md`
 - `docs/validation/VALIDATION_REGISTER.md`
 - `docs/validation/VALIDATION_REPORT_1.1.0-rc.15.md`
 - `docs/validation/VALIDATION_REPORT_1.1.0-rc.16.md`
+- `docs/validation/VALIDATION_REPORT_1.1.0-rc.17.md`
 - `docs/validation/documentation_alignment_checks.json`
 - `docs/validation/governance-automation-report.json`
 - `docs/validation/local_checkout_scope.json`
@@ -713,6 +729,7 @@
 - `handoff/84_GATE_COMMAND_AND_TRANSLATIONS.md`
 - `handoff/85_RELEASE_CHANNELS.md`
 - `handoff/86_DEVICE_MODEL_MIGRATION.md`
+- `handoff/87_SIP_SERVER_VERIFICATION.md`
 - `handoff/CONTINUITY_CHECKLIST.md`
 - `handoff/HANDOFF_INDEX.md`
 - `handoff/README.md`
@@ -778,6 +795,7 @@
 - `tests/test_quality_scale_qs8_core_lifecycle_cloud.py`
 - `tests/test_quality_scale_qs9_runtime_support_voice.py`
 - `tests/test_quality_scale_silver_progress.py`
+- `tests/test_quality_scale_strict_gate.py`
 - `tests/test_quality_scale_workflow.py`
 - `tests/test_rc10_archive_audit.py`
 - `tests/test_rc13_platform_roadmap.py`
@@ -808,7 +826,10 @@
 - `tests/test_runtime_events.py`
 - `tests/test_runtime_release_certification.py`
 - `tests/test_runtime_state_provider_beta1.py`
+- `tests/test_sip_client_failure_paths.py`
 - `tests/test_sip_identity_alpha28.py`
+- `tests/test_sip_server_verification.py`
+- `tests/test_support_and_state_edges.py`
 - `tests/test_support_bundle_rc3d.py`
 - `tests/test_support_bundle_v2.py`
 - `tests/test_support_models.py`

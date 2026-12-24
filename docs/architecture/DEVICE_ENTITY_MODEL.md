@@ -9,7 +9,7 @@ Each config entry creates a stable root gateway identifier. Logical devices grou
 - Device identifiers include the stable config-entry identity.
 - Entity unique IDs are stable across upgrades and naming changes.
 - User-assigned names and areas are never overwritten merely to apply new translations.
-- Logical devices may use `via_device` to the physical gateway only when the relationship is real.
+- Logical devices may link to the physical gateway through the registry `via_device_id` only when the relationship is real.
 - `DeviceKind.VOICE_BRIDGE` intentionally has no `via_device` parent because it is a virtual assistant-facing control surface, not a physical gateway component.
 
 ## Gate entities

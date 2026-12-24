@@ -10,12 +10,14 @@ These results apply to that candidate, not automatically to this existing local 
 The authoritative scope, provenance, current workspace and next steps are in the [October validation status](docs/validation/OCTOBER_2026_VALIDATION_STATUS.md). Older results and resume instructions below are retained as historical context and are superseded where they conflict with this checkpoint.
 <!-- checkpoint-2026-10-30:end -->
 
+**Update, 23 December 2026:** version `1.1.0-rc.16` replaced that candidate on the installed system ([evidence](docs/validation/INSTALLATION_1.1.0-rc.16_2026-12-23.md)). The checkpoint above is history.
+
 | Field | Value |
 |---|---|
 | Repository | `ha-btdoor-security-plus` |
 | Umbrella platform | BTDoor Platform |
 | Active product | BTDoor Security+ |
-| Current release | `1.1.0-rc.16` |
+| Current release | `1.1.0-rc.17` |
 | Current package | `1.1.0-rc.15-phase7c-github-publication-ready` |
 | Phase | Phase 7C — Release Candidate Approval (cold audit complete; blocked) |
 | Home Assistant target | 2026.1.0 up to the current stable release; primary validation 2026.12.x |
@@ -87,7 +89,7 @@ Home Assistant certification enablement is implemented. Live-target execution re
 
 ## Pre-Phase 7C documentation consolidation
 
-The integration version is `1.1.0-rc.16`. The canonical governance package keeps its phase name, `1.1.0-rc.15-phase7c-github-publication-ready`. Runtime lifecycle cleanup and SIP shutdown hardening are included; no feature was added. On 23 December 2026 the complete tree passes 416 tests with coverage 95.15%, Ruff, mypy and governance. Active handoffs, generated health artifacts, repository inventory, localization support levels and documentation consistency validators are synchronized during Phase 7C — Release Candidate Approval.
+The integration version is `1.1.0-rc.17`. The canonical governance package keeps its phase name, `1.1.0-rc.15-phase7c-github-publication-ready`. Runtime lifecycle cleanup and SIP shutdown hardening are included; no feature was added. On 24 December 2026 the complete tree passes 522 tests with coverage 99.07% (every module above 95%), Ruff, mypy and governance. Active handoffs, generated health artifacts, repository inventory, localization support levels and documentation consistency validators are synchronized during Phase 7C — Release Candidate Approval.
 
 ## Release Candidate Dossier
 

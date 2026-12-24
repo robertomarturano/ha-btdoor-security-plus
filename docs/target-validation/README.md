@@ -10,6 +10,8 @@ These results apply to that candidate, not automatically to this existing local 
 The authoritative scope, provenance, current workspace and next steps are in the [October validation status](../validation/OCTOBER_2026_VALIDATION_STATUS.md). Older results and resume instructions below are retained as historical context and are superseded where they conflict with this checkpoint.
 <!-- checkpoint-2026-10-30:end -->
 
+**Update, 23 December 2026:** version `1.1.0-rc.16` replaced that candidate on the installed system ([evidence](../validation/INSTALLATION_1.1.0-rc.16_2026-12-23.md)). The checkpoint above is history.
+
 This area contains the executable and auditable process used to collect the five target-environment evidence sets required for `1.1.0 Final`.
 
 The pack never promotes a target status merely because a result file exists. A run must identify a supported Home Assistant (2026.1.0 or later) environment, retain sanitized evidence paths, validate every required check and include explicit operator attestation. The current stable line, now 2026.12.x, is the reference target and must be represented in the final certification evidence set.

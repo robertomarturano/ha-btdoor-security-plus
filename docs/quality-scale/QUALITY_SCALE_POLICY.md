@@ -9,4 +9,5 @@
 7. Platinum is out of scope and creates no remediation work unless a future explicit ADR reopens the decision.
 8. Platinum rules remain visible in reports only for transparency.
 9. The assessment is self-declared for a custom integration and must never be presented as an official Home Assistant grade.
-10. A rule-set update must trigger regeneration and review of the report and confirmation that Gold remains complete.
+10. Coverage must be above 95% in every module and 100% in `config_flow.py`; every form field needs a description and a place in the complete user guides ([ADR-0096](../adr/ADR-0096-quality-gate-aligned-with-official-rules.md)).
+11. A rule-set update must trigger regeneration and review of the report and confirmation that Gold remains complete.

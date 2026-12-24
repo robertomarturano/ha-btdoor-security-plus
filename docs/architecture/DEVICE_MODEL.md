@@ -21,7 +21,7 @@ classDiagram
       +provider
       +target
     }
-    GatewayDevice "1" o-- "0..*" DoorStation : via_device
+    GatewayDevice "1" o-- "0..*" DoorStation : via_device_id
     GatewayDevice "1" o-- "0..*" VoiceBridge : logical association
 ```
 

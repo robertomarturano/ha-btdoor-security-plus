@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "repository_status": "VALIDATED",
   "home_assistant_2026x_status": "PENDING",
   "hacs_lifecycle_status": "PENDING",
@@ -34,7 +34,7 @@
       "pass": true
     },
     {
-      "check": "version_is_rc16",
+      "check": "version_is_rc17",
       "pass": true
     },
     {

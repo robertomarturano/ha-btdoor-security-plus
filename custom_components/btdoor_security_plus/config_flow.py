@@ -476,5 +476,6 @@ async def _validate_sip(data: dict[str, Any]) -> None:
         server=data.get(CONF_SERVER, DEFAULT_SERVER),
         port=int(data.get(CONF_PORT, DEFAULT_PORT)),
         verify_server=bool(data.get(CONF_VERIFY_SERVER, DEFAULT_VERIFY_SERVER)),
+        ca_chain_path=data.get(CONF_CA_CHAIN_PATH),
     )
     await client.async_test_connection()

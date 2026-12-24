@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import timedelta
 
 DOMAIN = "btdoor_security_plus"
-INTEGRATION_VERSION = "1.1.0-rc.16"
+INTEGRATION_VERSION = "1.1.0-rc.17"
 PLATFORMS = ["button", "switch", "binary_sensor", "sensor", "event"]
 
 CONF_EMAIL = "email"

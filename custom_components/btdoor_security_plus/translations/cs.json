@@ -13,8 +13,11 @@
           "verify_server": "Ověřit certifikát serveru SIP"
         },
         "data_description": {
+          "email": "E-mailová adresa účtu MyHomeWeb, který používáte v oficiální aplikaci Door Entry.",
+          "password": "Heslo ke stejnému účtu MyHomeWeb. Home Assistant si je ukládá kvůli obnovení certifikátu SIP.",
           "device_name": "Název registrovaný v cloudu BTicino pro tohoto klienta SIP v Home Assistantu.",
-          "verify_server": "Pokud je zapnuto, Home Assistant ověřuje certifikát serveru SIP vůči úložišti důvěryhodných CA. BTicino v některých systémech používá soukromý řetězec certifikátů, takže zapnutí této volby může znemožnit připojení SIP. Ověřování klientským certifikátem zůstává aktivní, i když je tato kontrola vypnutá."
+          "server": "Adresa serveru SIP společnosti BTicino. Ponechte navrženou hodnotu, pokud ji BTicino nezmění.",
+          "verify_server": "Pokud je zapnuto, Home Assistant ověřuje certifikát serveru SIP vůči důvěryhodným CA a řetězci certifikátů BTicino získanému při nastavení. Pokud tento řetězec chybí nebo jej BTicino změní, připojení SIP včetně otevírání brány nebude fungovat, dokud se řetězec neaktualizuje nebo se tato volba nevypne. Ověřování klientským certifikátem zůstává aktivní, i když je tato kontrola vypnutá."
         }
       },
       "select_gateway": {
@@ -22,6 +25,9 @@
         "description": "Vyberte instalaci/síťovou bránu BTicino, kterou chcete připojit.",
         "data": {
           "gateway_id": "Síťová brána"
+        },
+        "data_description": {
+          "gateway_id": "Síťová brána Door Entry, která se má připojit. Seznam obsahuje brány propojené s vaším účtem MyHomeWeb."
         }
       },
       "reconfigure": {
@@ -35,7 +41,11 @@
           "verify_server": "Ověřit certifikát serveru SIP"
         },
         "data_description": {
-          "verify_server": "Pokud je zapnuto, Home Assistant ověřuje certifikát serveru SIP vůči úložišti důvěryhodných CA. BTicino v některých systémech používá soukromý řetězec certifikátů, takže zapnutí této volby může znemožnit připojení SIP. Ověřování klientským certifikátem zůstává aktivní, i když je tato kontrola vypnutá."
+          "email": "E-mailová adresa účtu MyHomeWeb, který používáte v oficiální aplikaci Door Entry.",
+          "password": "Heslo ke stejnému účtu MyHomeWeb. Home Assistant si je ukládá kvůli obnovení certifikátu SIP.",
+          "device_name": "Název registrovaný v cloudu BTicino pro tohoto klienta SIP v Home Assistantu.",
+          "server": "Adresa serveru SIP společnosti BTicino. Ponechte navrženou hodnotu, pokud ji BTicino nezmění.",
+          "verify_server": "Pokud je zapnuto, Home Assistant ověřuje certifikát serveru SIP vůči důvěryhodným CA a řetězci certifikátů BTicino získanému při nastavení. Pokud tento řetězec chybí nebo jej BTicino změní, připojení SIP včetně otevírání brány nebude fungovat, dokud se řetězec neaktualizuje nebo se tato volba nevypne. Ověřování klientským certifikátem zůstává aktivní, i když je tato kontrola vypnutá."
         }
       },
       "reauth_confirm": {
@@ -44,6 +54,10 @@
         "data": {
           "email": "E-mail k MyHomeWeb",
           "password": "Heslo k MyHomeWeb"
+        },
+        "data_description": {
+          "email": "E-mailová adresa účtu MyHomeWeb, který používáte v oficiální aplikaci Door Entry.",
+          "password": "Heslo ke stejnému účtu MyHomeWeb. Home Assistant si je ukládá kvůli obnovení certifikátu SIP."
         }
       }
     },

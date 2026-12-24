@@ -13,8 +13,11 @@
           "verify_server": "验证 SIP 服务器证书"
         },
         "data_description": {
+          "email": "您在官方 Door Entry 应用中使用的 MyHomeWeb 帐户的电子邮箱地址。",
+          "password": "同一 MyHomeWeb 帐户的密码。Home Assistant 会保存该密码，以便续订 SIP 证书。",
           "device_name": "此 Home Assistant SIP 客户端在 BTicino 云端注册的名称。",
-          "verify_server": "启用后，Home Assistant 将根据受信任的 CA 存储验证 SIP 服务器证书。BTicino 在部分系统上使用私有证书链，因此启用此选项可能会导致 SIP 无法连接。即使禁用此项检查，客户端证书身份验证仍保持启用。"
+          "server": "BTicino SIP 服务器的地址。除非 BTicino 更改，否则请保留建议值。",
+          "verify_server": "启用后，Home Assistant 将使用受信任的 CA 和设置期间收到的 BTicino 证书链验证 SIP 服务器证书。如果该证书链缺失或被 BTicino 更改，SIP 连接（包括开门功能）将无法使用，直到更新证书链或禁用此选项。即使禁用此项检查，客户端证书身份验证仍保持启用。"
         }
       },
       "select_gateway": {
@@ -22,6 +25,9 @@
         "description": "选择要连接的 BTicino 住宅系统/网关。",
         "data": {
           "gateway_id": "网关"
+        },
+        "data_description": {
+          "gateway_id": "要连接的 Door Entry 网关。列表显示与您的 MyHomeWeb 帐户关联的网关。"
         }
       },
       "reconfigure": {
@@ -35,7 +41,11 @@
           "verify_server": "验证 SIP 服务器证书"
         },
         "data_description": {
-          "verify_server": "启用后，Home Assistant 将根据受信任的 CA 存储验证 SIP 服务器证书。BTicino 在部分系统上使用私有证书链，因此启用此选项可能会导致 SIP 无法连接。即使禁用此项检查，客户端证书身份验证仍保持启用。"
+          "email": "您在官方 Door Entry 应用中使用的 MyHomeWeb 帐户的电子邮箱地址。",
+          "password": "同一 MyHomeWeb 帐户的密码。Home Assistant 会保存该密码，以便续订 SIP 证书。",
+          "device_name": "此 Home Assistant SIP 客户端在 BTicino 云端注册的名称。",
+          "server": "BTicino SIP 服务器的地址。除非 BTicino 更改，否则请保留建议值。",
+          "verify_server": "启用后，Home Assistant 将使用受信任的 CA 和设置期间收到的 BTicino 证书链验证 SIP 服务器证书。如果该证书链缺失或被 BTicino 更改，SIP 连接（包括开门功能）将无法使用，直到更新证书链或禁用此选项。即使禁用此项检查，客户端证书身份验证仍保持启用。"
         }
       },
       "reauth_confirm": {
@@ -44,6 +54,10 @@
         "data": {
           "email": "MyHomeWeb 电子邮箱",
           "password": "MyHomeWeb 密码"
+        },
+        "data_description": {
+          "email": "您在官方 Door Entry 应用中使用的 MyHomeWeb 帐户的电子邮箱地址。",
+          "password": "同一 MyHomeWeb 帐户的密码。Home Assistant 会保存该密码，以便续订 SIP 证书。"
         }
       }
     },

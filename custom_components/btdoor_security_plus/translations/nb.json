@@ -13,8 +13,11 @@
           "verify_server": "Verifiser SIP-serverens sertifikat"
         },
         "data_description": {
+          "email": "E-postadressen til MyHomeWeb-kontoen du bruker i den offisielle Door Entry-appen.",
+          "password": "Passordet til den samme MyHomeWeb-kontoen. Home Assistant lagrer det for å fornye SIP-sertifikatet.",
           "device_name": "Navn som er registrert i BTicino-skyen for denne SIP-klienten i Home Assistant.",
-          "verify_server": "Når dette er aktivert, validerer Home Assistant SIP-serverens sertifikat mot lageret med klarerte CA-er. BTicino bruker en privat sertifikatkjede på enkelte systemer, så aktivering av dette alternativet kan hindre SIP-tilkoblingen. Autentisering med klientsertifikat forblir aktiv selv når denne kontrollen er deaktivert."
+          "server": "Adressen til SIP-serveren til BTicino. Behold den foreslåtte verdien med mindre BTicino endrer den.",
+          "verify_server": "Når dette er aktivert, kontrollerer Home Assistant SIP-serverens sertifikat mot de klarerte CA-ene og BTicino-sertifikatkjeden som ble mottatt under oppsettet. Hvis kjeden mangler eller BTicino endrer den, virker ikke SIP-tilkoblingen, inkludert åpning av porten, før kjeden er oppdatert eller alternativet er deaktivert. Autentisering med klientsertifikat forblir aktiv selv når denne kontrollen er deaktivert."
         }
       },
       "select_gateway": {
@@ -22,6 +25,9 @@
         "description": "Velg BTicino-anlegget/gatewayen som skal kobles til.",
         "data": {
           "gateway_id": "Gateway"
+        },
+        "data_description": {
+          "gateway_id": "Door Entry-gatewayen som skal kobles til. Listen viser gatewayene som er knyttet til MyHomeWeb-kontoen din."
         }
       },
       "reconfigure": {
@@ -35,7 +41,11 @@
           "verify_server": "Verifiser SIP-serverens sertifikat"
         },
         "data_description": {
-          "verify_server": "Når dette er aktivert, validerer Home Assistant SIP-serverens sertifikat mot lageret med klarerte CA-er. BTicino bruker en privat sertifikatkjede på enkelte systemer, så aktivering av dette alternativet kan hindre SIP-tilkoblingen. Autentisering med klientsertifikat forblir aktiv selv når denne kontrollen er deaktivert."
+          "email": "E-postadressen til MyHomeWeb-kontoen du bruker i den offisielle Door Entry-appen.",
+          "password": "Passordet til den samme MyHomeWeb-kontoen. Home Assistant lagrer det for å fornye SIP-sertifikatet.",
+          "device_name": "Navn som er registrert i BTicino-skyen for denne SIP-klienten i Home Assistant.",
+          "server": "Adressen til SIP-serveren til BTicino. Behold den foreslåtte verdien med mindre BTicino endrer den.",
+          "verify_server": "Når dette er aktivert, kontrollerer Home Assistant SIP-serverens sertifikat mot de klarerte CA-ene og BTicino-sertifikatkjeden som ble mottatt under oppsettet. Hvis kjeden mangler eller BTicino endrer den, virker ikke SIP-tilkoblingen, inkludert åpning av porten, før kjeden er oppdatert eller alternativet er deaktivert. Autentisering med klientsertifikat forblir aktiv selv når denne kontrollen er deaktivert."
         }
       },
       "reauth_confirm": {
@@ -44,6 +54,10 @@
         "data": {
           "email": "MyHomeWeb-e-post",
           "password": "MyHomeWeb-passord"
+        },
+        "data_description": {
+          "email": "E-postadressen til MyHomeWeb-kontoen du bruker i den offisielle Door Entry-appen.",
+          "password": "Passordet til den samme MyHomeWeb-kontoen. Home Assistant lagrer det for å fornye SIP-sertifikatet."
         }
       }
     },

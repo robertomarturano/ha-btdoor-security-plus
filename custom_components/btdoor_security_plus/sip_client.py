@@ -203,6 +203,7 @@ class BticinoSipClient:
         server: str,
         port: int,
         verify_server: bool,
+        ca_chain_path: str | None = None,
         debug_recorder=None,
     ) -> None:
         self.sip_account = sip_account.removeprefix("sip:").strip()
@@ -213,6 +214,7 @@ class BticinoSipClient:
         self.server = server.strip()
         self.port = int(port)
         self.verify_server = verify_server
+        self.ca_chain_path = str(Path(ca_chain_path).expanduser()) if ca_chain_path else None
         self._debug = debug_recorder
         self.last_status: str | None = None
         self.registered = False
@@ -1169,8 +1171,25 @@ class BticinoSipClient:
         context.verify_mode = ssl.CERT_REQUIRED if self.verify_server else ssl.CERT_NONE
         if self.verify_server:
             context.load_default_certs()
+            self._trust_provisioned_chain(context)
         context.load_cert_chain(certfile=str(cert), keyfile=str(key))
         return context
+
+    def _trust_provisioned_chain(self, context: ssl.SSLContext) -> None:
+        """Trust the private chain delivered with the client certificate.
+
+        The chain ends at the intermediate authority, without its root, so the
+        intermediate itself has to be accepted as a trust anchor.
+        """
+        if self.ca_chain_path is None:
+            return
+        try:
+            context.load_verify_locations(cafile=self.ca_chain_path)
+        except OSError as err:
+            raise BticinoSipConnectionError(
+                f"SIP server verification is enabled but the CA chain cannot be loaded: {err}"
+            ) from err
+        context.verify_flags |= ssl.VERIFY_X509_PARTIAL_CHAIN
 
     async def _async_connect(self) -> tuple[asyncio.StreamReader, asyncio.StreamWriter]:
         cert = Path(self.client_cert_path)

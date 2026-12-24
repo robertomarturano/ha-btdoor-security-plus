@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "standard": "Home Assistant Integration Quality Scale",
   "assessment_type": "self-assessment for a custom integration; not an official Home Assistant grade",
   "achieved_tier": "gold",
@@ -86,7 +86,7 @@
       "id": "config-flow-test-coverage",
       "tier": "bronze",
       "status": "done",
-      "reason": "Dedicated behavioural coverage proves all config-flow outcomes.",
+      "reason": "Dedicated behavioural tests prove all config-flow outcomes and config_flow.py is fully covered.",
       "evidence": [
         "tests/test_config_flow_full_coverage.py",
         "docs/quality-scale/config_flow_coverage.json"
@@ -96,8 +96,9 @@
       "id": "config-flow",
       "tier": "bronze",
       "status": "done",
-      "reason": "UI config flow is enabled.",
+      "reason": "UI config flow is enabled and every form field has a description.",
       "evidence": [
+        "custom_components/btdoor_security_plus/strings.json",
         "custom_components/btdoor_security_plus/config_flow.py",
         "custom_components/btdoor_security_plus/manifest.json"
       ]
@@ -247,18 +248,28 @@
       "id": "docs-configuration-parameters",
       "tier": "silver",
       "status": "done",
-      "reason": "Configuration/options documentation detected.",
+      "reason": "Every option is described by its interface name in all complete user guides.",
       "evidence": [
-        "README.md"
+        "docs/en/user/getting-started.md",
+        "docs/it/user/getting-started.md",
+        "docs/fr/user/getting-started.md",
+        "docs/de/user/getting-started.md",
+        "docs/es/user/getting-started.md",
+        "docs/nl/user/getting-started.md"
       ]
     },
     {
       "id": "docs-installation-parameters",
       "tier": "silver",
       "status": "done",
-      "reason": "Installation parameters are described.",
+      "reason": "Every setup field is described by its interface name in all complete user guides.",
       "evidence": [
-        "README.md"
+        "docs/en/user/getting-started.md",
+        "docs/it/user/getting-started.md",
+        "docs/fr/user/getting-started.md",
+        "docs/de/user/getting-started.md",
+        "docs/es/user/getting-started.md",
+        "docs/nl/user/getting-started.md"
       ]
     },
     {
@@ -310,7 +321,7 @@
       "id": "test-coverage",
       "tier": "silver",
       "status": "done",
-      "reason": "Measured integration coverage is 95.01%; above 95% is required.",
+      "reason": "Measured integration coverage is 99.07%; the lowest module is at 95.24% and above 95% is required in every module.",
       "evidence": [
         "docs/quality-scale/integration_coverage.json",
         "docs/quality-scale/INTEGRATION_COVERAGE_REPORT.md"

@@ -10,6 +10,8 @@ These results apply to that candidate, not automatically to this existing local 
 The authoritative scope, provenance, current workspace and next steps are in the [October validation status](OCTOBER_2026_VALIDATION_STATUS.md). Older results and resume instructions below are retained as historical context and are superseded where they conflict with this checkpoint.
 <!-- checkpoint-2026-10-30:end -->
 
+**Update, 23 December 2026:** version `1.1.0-rc.16` replaced that candidate on the installed system ([evidence](INSTALLATION_1.1.0-rc.16_2026-12-23.md)). The checkpoint above is history.
+
 | Validation domain | Current evidence | Status | Required next update |
 |---|---|---|---|
 | Repository integrity | `VALIDATION_REPORT_1.1.0-rc.15.md` | Current static evidence | Any repository structure or tooling change |
@@ -118,3 +120,19 @@ Evidence: [release channels](RELEASE_CHANNELS_2026-12-23.md), 415 tests, coverag
 ## Device model migration — 2026-12-23
 
 Evidence: [device model migration](DEVICE_MODEL_MIGRATION_2026-12-23.md), 416 tests, coverage 95.15%. Final remains BLOCKED.
+
+## Installation of 1.1.0-rc.16 — 2026-12-23
+
+Evidence: [installation](INSTALLATION_1.1.0-rc.16_2026-12-23.md) on Home Assistant 2026.12.3. The owner opened the gate on site. Other physical tests are still pending. Final remains BLOCKED.
+
+## YAML configuration schema — 2026-12-23
+
+417 tests on the complete tree. Hassfest not executed on this change: it runs on GitHub at the next publication. Final remains BLOCKED.
+
+## SIP server verification — 2026-12-24
+
+Evidence: [report](SIP_SERVER_VERIFICATION_2026-12-24.md). 427 tests on the complete tree; TLS handshake with the BTicino server verified. SIP registration with verification on, installation, HACS and Hassfest not executed. Final remains BLOCKED.
+
+## Quality gate alignment — 2026-12-24
+
+Evidence: [report](QUALITY_GATE_ALIGNMENT_2026-12-24.md). 522 tests, coverage 99.07%, every module above 95%, `config_flow.py` at 100%. Installation, HACS and Hassfest not executed. Final remains BLOCKED.

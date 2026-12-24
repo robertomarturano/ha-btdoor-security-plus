@@ -27,6 +27,12 @@
 
 - No historical normative document was deleted. Build/cache artifacts are excluded from the release package.
 
+## 1.1.0-rc.17
+
+- Added the release notes in six languages, the validation report, ADR-0095 and the evidence for SIP server verification.
+- Described the server verification option, every setup field and every option in the six getting-started guides.
+- Added ADR-0096, the quality gate report and the review sheet for the form descriptions.
+
 ## 1.1.0-rc.16
 
 - Added the release notes in six languages and the validation report of this version.

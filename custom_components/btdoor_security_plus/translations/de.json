@@ -13,8 +13,11 @@
           "verify_server": "SIP-Serverzertifikat prüfen"
         },
         "data_description": {
+          "email": "E-Mail-Adresse des MyHomeWeb-Kontos, das Sie in der offiziellen Door-Entry-App verwenden.",
+          "password": "Passwort desselben MyHomeWeb-Kontos. Home Assistant speichert es, um das SIP-Zertifikat zu erneuern.",
           "device_name": "In der BTicino-Cloud registrierter Name für diesen Home-Assistant-SIP-Client.",
-          "verify_server": "Wenn aktiviert, prüft Home Assistant das SIP-Serverzertifikat gegen den Speicher vertrauenswürdiger CAs. BTicino verwendet bei einigen Systemen eine private Zertifikatskette, daher kann das Aktivieren dieser Option die SIP-Verbindung verhindern. Die Client-Zertifikatsauthentifizierung bleibt auch bei deaktivierter Prüfung aktiv."
+          "server": "Adresse des SIP-Servers von BTicino. Behalten Sie den vorgeschlagenen Wert bei, sofern BTicino ihn nicht ändert.",
+          "verify_server": "Wenn aktiviert, prüft Home Assistant das SIP-Serverzertifikat anhand der vertrauenswürdigen CAs und der bei der Einrichtung erhaltenen BTicino-Zertifikatskette. Fehlt diese Kette oder ändert BTicino sie, funktioniert die SIP-Verbindung einschließlich der Toröffnung nicht, bis die Kette aktualisiert oder diese Option deaktiviert wird. Die Client-Zertifikatsauthentifizierung bleibt auch bei deaktivierter Prüfung aktiv."
         }
       },
       "select_gateway": {
@@ -22,6 +25,9 @@
         "description": "Wählen Sie die zu verbindende BTicino-Anlage bzw. das Gateway.",
         "data": {
           "gateway_id": "Gateway"
+        },
+        "data_description": {
+          "gateway_id": "Door-Entry-Gateway, das verbunden werden soll. Die Liste zeigt die mit Ihrem MyHomeWeb-Konto verknüpften Gateways."
         }
       },
       "reconfigure": {
@@ -35,7 +41,11 @@
           "verify_server": "SIP-Serverzertifikat prüfen"
         },
         "data_description": {
-          "verify_server": "Wenn aktiviert, prüft Home Assistant das SIP-Serverzertifikat gegen den Speicher vertrauenswürdiger CAs. BTicino verwendet bei einigen Systemen eine private Zertifikatskette, daher kann das Aktivieren dieser Option die SIP-Verbindung verhindern. Die Client-Zertifikatsauthentifizierung bleibt auch bei deaktivierter Prüfung aktiv."
+          "email": "E-Mail-Adresse des MyHomeWeb-Kontos, das Sie in der offiziellen Door-Entry-App verwenden.",
+          "password": "Passwort desselben MyHomeWeb-Kontos. Home Assistant speichert es, um das SIP-Zertifikat zu erneuern.",
+          "device_name": "In der BTicino-Cloud registrierter Name für diesen Home-Assistant-SIP-Client.",
+          "server": "Adresse des SIP-Servers von BTicino. Behalten Sie den vorgeschlagenen Wert bei, sofern BTicino ihn nicht ändert.",
+          "verify_server": "Wenn aktiviert, prüft Home Assistant das SIP-Serverzertifikat anhand der vertrauenswürdigen CAs und der bei der Einrichtung erhaltenen BTicino-Zertifikatskette. Fehlt diese Kette oder ändert BTicino sie, funktioniert die SIP-Verbindung einschließlich der Toröffnung nicht, bis die Kette aktualisiert oder diese Option deaktiviert wird. Die Client-Zertifikatsauthentifizierung bleibt auch bei deaktivierter Prüfung aktiv."
         }
       },
       "reauth_confirm": {
@@ -44,6 +54,10 @@
         "data": {
           "email": "MyHomeWeb-E-Mail",
           "password": "MyHomeWeb-Passwort"
+        },
+        "data_description": {
+          "email": "E-Mail-Adresse des MyHomeWeb-Kontos, das Sie in der offiziellen Door-Entry-App verwenden.",
+          "password": "Passwort desselben MyHomeWeb-Kontos. Home Assistant speichert es, um das SIP-Zertifikat zu erneuern."
         }
       }
     },
